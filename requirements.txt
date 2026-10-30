@@ -1,0 +1,6 @@
+# CPU data preparation, plots and analysis. Model execution needs the GPU environment.
+numpy>=2.0,<3
+pandas>=2.0,<4
+pyarrow>=19
+PyYAML>=6
+matplotlib>=3.8

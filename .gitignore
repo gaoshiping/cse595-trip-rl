@@ -1,0 +1,41 @@
+# Generated data, training outputs and model weights
+/data/orig/
+/data/rl/
+/data/rl_rf/
+/data/sft/
+/outputs/
+/checkpoints/
+/results/
+/logs/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.parquet
+
+# Local Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+*.pid
+*.lock
+.DS_Store
+
+# Personal settings, credentials and private review mappings
+.env
+.env.*
+.aws/
+.codex/
+.agents/
+.claude/
+.ssh/
+*.pem
+*.key
+human_audit_private_key.json
+
+# reports/ contains deliberately selected, dated result snapshots.

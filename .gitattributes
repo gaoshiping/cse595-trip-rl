@@ -1,0 +1,4 @@
+# Empty review columns are represented by trailing tab separators.
+*.tsv -whitespace
+# Python's CSV writer uses CRLF; keep the original snapshot bytes and hashes.
+*.csv whitespace=cr-at-eol

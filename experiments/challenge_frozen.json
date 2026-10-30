@@ -1,0 +1,14 @@
+{
+  "frozen_sha256": "8430e24f0dab361a884d154e89905897fbb828051777ab1c7e2f50ed916ebc98",
+  "frozen_at_utc": "2026-10-30T17:46:09.603942+00:00",
+  "pairs": 360,
+  "prompts_both_orders": 720,
+  "source_dev_pairs": 100,
+  "paraphrase_pairs": 100,
+  "distractor_pairs": 100,
+  "synthetic_context_groups": 30,
+  "review": "Independent AI review plus structural/scorer tests; human review pending",
+  "known_source_label_note": "221-C1 unplugged dryer can still be loaded",
+  "synthetic_scope": "Fixed sentence locations; controlled context sensitivity, not location generalization",
+  "review_file": "results/formal/analysis_a/challenge_review.json"
+}

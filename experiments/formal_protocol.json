@@ -1,0 +1,62 @@
+{
+  "model": "Qwen/Qwen3.5-2B",
+  "data": {
+    "train_pairs": 799,
+    "dev_pairs": 322,
+    "test_pairs": 351,
+    "test_used": false
+  },
+  "rl": {
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "steps": 200,
+    "kl_loss_coef": 0.001,
+    "kl_loss_type": "low_var_kl",
+    "param_offload": false,
+    "optimizer_offload": false,
+    "gpus_per_job": 2,
+    "learning_rate": 1e-06,
+    "rollouts_per_prompt": 8,
+    "format_bonus": 0.1,
+    "conflict_bonus": 0.5,
+    "state_bonus": 0.5,
+    "validation_every": 25,
+    "response_max_tokens": 512
+  },
+  "environment_versions": {
+    "torch": "2.13.0+cu129",
+    "transformers": "5.15.1",
+    "vllm": "0.28.0+cu129",
+    "verl": "0.9.0",
+    "ray": "2.58.0"
+  },
+  "sft": {
+    "epochs": 3,
+    "learning_rate": 2e-05,
+    "effective_batch": 16,
+    "complete_annotation_pairs": 429,
+    "training_rows_both_orders": 858,
+    "checkpoint_selection": "Final epoch; use each continuation\u2019s own step-0 and step-200 evaluation for retention."
+  },
+  "counts": {
+    "training_runs": 15,
+    "challenge_evaluations": 16,
+    "repeats_per_method": 3
+  },
+  "challenge": {
+    "frozen_sha256": "8430e24f0dab361a884d154e89905897fbb828051777ab1c7e2f50ed916ebc98",
+    "pairs": 360,
+    "prompts_both_orders": 720,
+    "source_dev_pairs": 100,
+    "paraphrase_pairs": 100,
+    "distractor_pairs": 100,
+    "synthetic_context_groups": 30,
+    "review": "Independent AI review plus structural/scorer tests; human review pending",
+    "known_source_label_note": "221-C1 unplugged dryer can still be loaded",
+    "synthetic_scope": "Fixed sentence locations; controlled context sensitivity, not location generalization"
+  },
+  "scoring": "Project adaptation: cumulative answer, conflict and state scores. See docs/EXPERIMENTS.md for fallback and location handling."
+}

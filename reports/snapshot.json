@@ -1,0 +1,215 @@
+{
+  "snapshot_at_utc": "2026-10-30T23:09:44.372488+00:00",
+  "challenge_models": [
+    "answer_s1",
+    "answer_s2",
+    "answer_s3",
+    "base",
+    "conflict_s1",
+    "conflict_s3",
+    "sft_s1",
+    "sft_s2",
+    "sft_s3"
+  ],
+  "challenge_evaluations_complete": 9,
+  "challenge_evaluations_planned": 16,
+  "test_used": false,
+  "files": [
+    {
+      "file": "reports/pilot/main_pilot_dynamics.png",
+      "source": "results/formal/analysis_a/main_pilot_dynamics.png",
+      "sha256": "e78232bdb483e4c1b394feadcbe69041574140c24c483f7e7059204719b9b39a"
+    },
+    {
+      "file": "reports/pilot/main_pilot_dynamics.pdf",
+      "source": "results/formal/analysis_a/main_pilot_dynamics.pdf",
+      "sha256": "baaee61429e31f697c4362b0e1e9a768479531f69cdafc32223c5e578cc7dd2a"
+    },
+    {
+      "file": "reports/pilot/final_error_breakdown.png",
+      "source": "results/formal/analysis_a/final_error_breakdown.png",
+      "sha256": "cf0afb32fd975921977904618effca4730dfefeecd500a75ece9497494912315"
+    },
+    {
+      "file": "reports/pilot/final_error_breakdown.pdf",
+      "source": "results/formal/analysis_a/final_error_breakdown.pdf",
+      "sha256": "4d41475727fb44af604f139d18be429ddd7437dbcf44df53bb723e03a41c6c42"
+    },
+    {
+      "file": "reports/pilot/final_summary.csv",
+      "source": "results/formal/analysis_a/final_summary.csv",
+      "sha256": "02549b0ec799c4537d8650a6995b4facfbed3c9e0df035dc09d91c8a37a6d244"
+    },
+    {
+      "file": "reports/pilot/learning_curves.csv",
+      "source": "results/formal/analysis_a/learning_curves.csv",
+      "sha256": "bd62eb7dcf6d9dc19f3fad5bbd636ea1a2a7d6414adfccd03059e3b3e5521f4c"
+    },
+    {
+      "file": "reports/pilot/results_report_zh.txt",
+      "source": "results/formal/analysis_a/results_report_zh.txt",
+      "sha256": "be55634b24d0c65e5aa128a002d825c5efef72e09f86fede65704ea2ce357edb"
+    },
+    {
+      "file": "reports/pilot/before_after_examples.txt",
+      "source": "results/formal/analysis_a/before_after_examples.txt",
+      "sha256": "2c817b3ae68f494c6184d959aeaf289cfbd5964d9f2105fd592c6f22ffff2e51",
+      "change": "Removed an extra trailing blank line; example text unchanged."
+    },
+    {
+      "file": "reports/formal/method_comparison.csv",
+      "source": "results/formal/method_comparison.csv",
+      "sha256": "41a7a86733073546a7d54b977538f4f6be5d91408769a22c7fb1e97de18a5176"
+    },
+    {
+      "file": "reports/formal/run_comparison.csv",
+      "source": "results/formal/run_comparison.csv",
+      "sha256": "525acf8bb9ed58bf2197ca55b0352e786798ce3603e156a8886b031aababed5a"
+    },
+    {
+      "file": "reports/sft/seed1_findings_zh.txt",
+      "source": "results/formal/sft_setup/seed1_findings_zh.txt",
+      "sha256": "12551209d8bbe303357752f5dee0734095cbf78f5f0b73e00ac11fb2e4234e05"
+    },
+    {
+      "file": "reports/sft/retention_summary.csv",
+      "source": "results/formal/sft_setup/retention_summary.csv",
+      "sha256": "d9a0621fbf4b067acaf692c4ad77e3cced018ba554e71b414d53499abf97e7f3"
+    },
+    {
+      "file": "reports/sft/retention_summary.json",
+      "source": "results/formal/sft_setup/retention_summary.json",
+      "sha256": "ac34a6bd36c5a34e654e16e5b1b7980277ae00dbdc28a7e00fcfa6585a4b00e0"
+    },
+    {
+      "file": "reports/sft/retention_curves.csv",
+      "source": "results/formal/sft_setup/retention_curves.csv",
+      "sha256": "f25fdfd289b81d3e7515bcfc0105bc96d8262603bccdb3d64646e8595a1212bb"
+    },
+    {
+      "file": "reports/challenge/aggregate_context.csv",
+      "source": "results/formal/challenge_analysis/aggregate_context.csv",
+      "sha256": "58ea9898043269aded1c02775106f770ae281344550e41d2ffe4bfa0f8068eae"
+    },
+    {
+      "file": "reports/challenge/aggregate_retention.csv",
+      "source": "results/formal/challenge_analysis/aggregate_retention.csv",
+      "sha256": "6c34d457df271a66cb54631e10f52fee58e80d4c0b90d884f2429dfe03efea1e"
+    },
+    {
+      "file": "reports/challenge/aggregate_runs.csv",
+      "source": "results/formal/challenge_analysis/aggregate_runs.csv",
+      "sha256": "7fea198b59c5b3997db089d4f59dd9fc129c9d548547695220e9cbccb870101f",
+      "change": "Source links point to the repository snapshot summaries."
+    },
+    {
+      "file": "reports/challenge/aggregate_variants.csv",
+      "source": "results/formal/challenge_analysis/aggregate_variants.csv",
+      "sha256": "de86ea9c2b08247bb4d87ed606ed10454d1ccdbaa20d04fca42e4b7cf6d03f04"
+    },
+    {
+      "file": "reports/challenge/report_zh.txt",
+      "source": "results/formal/challenge_analysis/report_zh.txt",
+      "sha256": "16097ccce48a872a22b51304ff3c7dad740080d7eaee329746f007b97ee436a3"
+    },
+    {
+      "file": "reports/challenge/predictions/answer_s1_challenge.jsonl",
+      "source": "results/formal/challenge_eval/answer_s1_challenge.jsonl",
+      "sha256": "0f57b58cf7184245b7f3342de4172f76eb7c50d25f73b477f2e6e1b2ae72e380"
+    },
+    {
+      "file": "reports/challenge/summaries/answer_s1_challenge.summary.json",
+      "source": "results/formal/challenge_eval/answer_s1_challenge.summary.json",
+      "sha256": "ce62dad161542d68c69f8347d2cdffea6112015199bfa3c86a85c037a0855cd1",
+      "change": "Personal checkout prefix removed from metadata paths; predictions and scores unchanged."
+    },
+    {
+      "file": "reports/challenge/predictions/answer_s2_challenge.jsonl",
+      "source": "results/formal/challenge_eval/answer_s2_challenge.jsonl",
+      "sha256": "f6818645d63e1e7c5f33fc998a0d4f44335e17e33b89cd535488e3f46fca6c81"
+    },
+    {
+      "file": "reports/challenge/summaries/answer_s2_challenge.summary.json",
+      "source": "results/formal/challenge_eval/answer_s2_challenge.summary.json",
+      "sha256": "c3de8863ed9620de7d7424e891ca81a479fd24833c0cb0fd50c6f4378fbe29d9",
+      "change": "Personal checkout prefix removed from metadata paths; predictions and scores unchanged."
+    },
+    {
+      "file": "reports/challenge/predictions/answer_s3_challenge.jsonl",
+      "source": "results/formal/challenge_eval/answer_s3_challenge.jsonl",
+      "sha256": "750a40439c163953c13d2fff45564e8d82512888f089c715f80ae006ebcb47ec"
+    },
+    {
+      "file": "reports/challenge/summaries/answer_s3_challenge.summary.json",
+      "source": "results/formal/challenge_eval/answer_s3_challenge.summary.json",
+      "sha256": "c2acac676995b298daa3d2d13ca734a26cd4b0211c189ba14bdf18ccb8e9db9a",
+      "change": "Personal checkout prefix removed from metadata paths; predictions and scores unchanged."
+    },
+    {
+      "file": "reports/challenge/predictions/base_challenge.jsonl",
+      "source": "results/formal/challenge_eval/base_challenge.jsonl",
+      "sha256": "df77947238d92ff39ec247c664b47eb87bf41331c5e72792c8281a88df34adbc"
+    },
+    {
+      "file": "reports/challenge/summaries/base_challenge.summary.json",
+      "source": "results/formal/challenge_eval/base_challenge.summary.json",
+      "sha256": "41e43948e14a489fea866682b7dd52b03a51c7b46d9ab1eda1d68202bf905005",
+      "change": "Personal checkout prefix removed from metadata paths; predictions and scores unchanged."
+    },
+    {
+      "file": "reports/challenge/predictions/conflict_s1_challenge.jsonl",
+      "source": "results/formal/challenge_eval/conflict_s1_challenge.jsonl",
+      "sha256": "1522738405617e7f74eeaee74981018fac245cfa8a7864d5ff1b0968b5288789"
+    },
+    {
+      "file": "reports/challenge/summaries/conflict_s1_challenge.summary.json",
+      "source": "results/formal/challenge_eval/conflict_s1_challenge.summary.json",
+      "sha256": "ab30ce6b6c0f1f9fe310b87f9c579b8eb6e2c6c4fd6e4f1d838ce0a10212f894",
+      "change": "Personal checkout prefix removed from metadata paths; predictions and scores unchanged."
+    },
+    {
+      "file": "reports/challenge/predictions/conflict_s3_challenge.jsonl",
+      "source": "results/formal/challenge_eval/conflict_s3_challenge.jsonl",
+      "sha256": "6d43f1335fda80dcda96c5f25f6c9c86c9b17041f906fa5b235f94d2101bca89"
+    },
+    {
+      "file": "reports/challenge/summaries/conflict_s3_challenge.summary.json",
+      "source": "results/formal/challenge_eval/conflict_s3_challenge.summary.json",
+      "sha256": "9f37944e9e2f8ee774b16bc3c1651e595c5c2a030afc41cce983ff3b07b6cd4d",
+      "change": "Personal checkout prefix removed from metadata paths; predictions and scores unchanged."
+    },
+    {
+      "file": "reports/challenge/predictions/sft_s1_challenge.jsonl",
+      "source": "results/formal/challenge_eval/sft_s1_challenge.jsonl",
+      "sha256": "a26bb3867e680a202aafb514ede5b48a99c2911c6f7bfab73598293d9b255135"
+    },
+    {
+      "file": "reports/challenge/summaries/sft_s1_challenge.summary.json",
+      "source": "results/formal/challenge_eval/sft_s1_challenge.summary.json",
+      "sha256": "43f396187da0139c2dde69d2dc848af84de8e3755ceb9005db42e7a1b0d94982",
+      "change": "Personal checkout prefix removed from metadata paths; predictions and scores unchanged."
+    },
+    {
+      "file": "reports/challenge/predictions/sft_s2_challenge.jsonl",
+      "source": "results/formal/challenge_eval/sft_s2_challenge.jsonl",
+      "sha256": "5744c1bf894aefc8a7bc8f4b21c184290350691bef4838cc79cf49dbda198a6a"
+    },
+    {
+      "file": "reports/challenge/summaries/sft_s2_challenge.summary.json",
+      "source": "results/formal/challenge_eval/sft_s2_challenge.summary.json",
+      "sha256": "5730abd9d33a7615f4ee646f00ac077684d36808bd1eee1384fb2032be0ad00f",
+      "change": "Personal checkout prefix removed from metadata paths; predictions and scores unchanged."
+    },
+    {
+      "file": "reports/challenge/predictions/sft_s3_challenge.jsonl",
+      "source": "results/formal/challenge_eval/sft_s3_challenge.jsonl",
+      "sha256": "c41a242377d27b41d6014e09f46109e183fc95450e21c8522300e32bb6721963"
+    },
+    {
+      "file": "reports/challenge/summaries/sft_s3_challenge.summary.json",
+      "source": "results/formal/challenge_eval/sft_s3_challenge.summary.json",
+      "sha256": "03a01d635998ff765dd2b83ae064f1fa52ee2e5a0e0840f862d98f1347de017c",
+      "change": "Personal checkout prefix removed from metadata paths; predictions and scores unchanged."
+    }
+  ]
+}

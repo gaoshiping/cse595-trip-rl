@@ -1,0 +1,16 @@
+method,run,complete,accuracy,consistency,verif_strict
+Answer reward,formal_answer_s1,True,0.8835403726708074,0.10248447204968944,0.0015527950310559005
+Answer reward,grpo_answer_kl_s2,True,0.90527950310559,0.0,0.0
+Answer reward,grpo_answer_kl_s3,True,0.8586956521739131,0.37577639751552794,0.004658385093167702
+Answer + conflict reward,formal_conflict_s1,True,0.922360248447205,0.7732919254658385,0.16459627329192547
+Answer + conflict reward,formal_conflict_s2,False,,,
+Answer + conflict reward,formal_conflict_s3,True,0.9006211180124224,0.7282608695652174,0.0
+Full explanation reward,formal_tiered_s1,False,,,
+Full explanation reward,formal_tiered_s2,False,,,
+Full explanation reward,formal_tiered_s3,False,,,
+SFT,formal_sft_s1,True,0.9270186335403726,0.7996894409937888,0.532608695652174
+SFT,formal_sft_s2,True,0.9161490683229814,0.7950310559006211,0.5170807453416149
+SFT,formal_sft_s3,True,0.9347826086956522,0.7950310559006211,0.5263975155279503
+SFT then answer RL,formal_sft_answer_s1,False,,,
+SFT then answer RL,formal_sft_answer_s2,False,,,
+SFT then answer RL,formal_sft_answer_s3,False,,,

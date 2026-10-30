@@ -1,0 +1,970 @@
+[
+  {
+    "entity": "water",
+    "attribute": "solid",
+    "setup": "Ada was working with water in a small bowl.",
+    "events": [
+      "Ada warmed the water until it was entirely liquid.",
+      "Ada froze all the water into one solid ice cube."
+    ],
+    "bridge": "Ada made no further changes to the water before the next event.",
+    "continuations": [
+      "Ada immediately poured the liquid water from the bowl into a bottle.",
+      "Ada immediately lifted the entire contents of the bowl as one solid ice cube."
+    ],
+    "closing": "Ada then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "509-C0"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [
+      "ice",
+      "cube"
+    ],
+    "rationales": [
+      "The continuation requires water to be fluid; story B establishes solid at sentence 2, with no intervening change.",
+      "The continuation requires water to be solid; story A establishes fluid at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "fluid",
+      "solid"
+    ],
+    "required_states": [
+      "fluid",
+      "solid"
+    ]
+  },
+  {
+    "entity": "wax",
+    "attribute": "solid",
+    "setup": "Ben had some candle wax in a metal dish.",
+    "events": [
+      "Ben heated all the wax until it was completely liquid.",
+      "Ben cooled all the wax until it formed one solid block."
+    ],
+    "bridge": "Ben made no further changes to the wax before the next event.",
+    "continuations": [
+      "Ben immediately poured the liquid wax into a mold.",
+      "Ben immediately lifted the whole piece of wax as a rigid solid block."
+    ],
+    "closing": "Ben then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "509-C0"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires wax to be fluid; story B establishes solid at sentence 2, with no intervening change.",
+      "The continuation requires wax to be solid; story A establishes fluid at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "fluid",
+      "solid"
+    ],
+    "required_states": [
+      "fluid",
+      "solid"
+    ]
+  },
+  {
+    "entity": "chocolate",
+    "attribute": "solid",
+    "setup": "Cara prepared chocolate in a small bowl.",
+    "events": [
+      "Cara melted all the chocolate into a liquid.",
+      "Cara cooled all the chocolate into a rigid solid slab."
+    ],
+    "bridge": "Cara made no further changes to the chocolate before the next event.",
+    "continuations": [
+      "Cara immediately poured the liquid chocolate from the bowl into a narrow mold.",
+      "Cara immediately picked up all the chocolate as one rigid slab."
+    ],
+    "closing": "Cara then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "509-C0"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires chocolate to be fluid; story B establishes solid at sentence 2, with no intervening change.",
+      "The continuation requires chocolate to be solid; story A establishes fluid at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "fluid",
+      "solid"
+    ],
+    "required_states": [
+      "fluid",
+      "solid"
+    ]
+  },
+  {
+    "entity": "butter",
+    "attribute": "solid",
+    "setup": "David placed butter in a small dish.",
+    "events": [
+      "David melted all the butter until it was entirely liquid.",
+      "David chilled all the butter until it was a solid block."
+    ],
+    "bridge": "David made no further changes to the butter before the next event.",
+    "continuations": [
+      "David immediately poured the liquid butter from the dish onto some toast.",
+      "David immediately lifted the entire butter block with a fork."
+    ],
+    "closing": "David then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "197-C2",
+      "820-C0"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires butter to be fluid; story B establishes solid at sentence 2, with no intervening change.",
+      "The continuation requires butter to be solid; story A establishes fluid at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "fluid",
+      "solid"
+    ],
+    "required_states": [
+      "fluid",
+      "solid"
+    ]
+  },
+  {
+    "entity": "paper",
+    "attribute": "pieces",
+    "setup": "Eva laid a single sheet of paper on a table.",
+    "events": [
+      "Eva left the paper intact as one unbroken sheet.",
+      "Eva tore the paper into several completely separate scraps."
+    ],
+    "bridge": "Eva made no further changes to the paper before the next event.",
+    "continuations": [
+      "Eva lifted the entire original paper as one unbroken sheet.",
+      "Eva picked up two detached scraps of the original paper, one in each hand."
+    ],
+    "closing": "Eva then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "129-C0"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [
+      "sheet"
+    ],
+    "rationales": [
+      "The continuation requires paper to be whole; story B establishes in pieces at sentence 2, with no intervening change.",
+      "The continuation requires paper to be in pieces; story A establishes whole at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "whole",
+      "in pieces"
+    ],
+    "required_states": [
+      "whole",
+      "in pieces"
+    ]
+  },
+  {
+    "entity": "plate",
+    "attribute": "pieces",
+    "setup": "Finn put a ceramic plate on a workbench.",
+    "events": [
+      "Finn kept the plate intact and unbroken.",
+      "Finn smashed the plate into separate fragments."
+    ],
+    "bridge": "Finn made no further changes to the plate before the next event.",
+    "continuations": [
+      "Finn lifted the entire original plate as one intact piece.",
+      "Finn lifted two detached fragments of the original plate, one in each hand."
+    ],
+    "closing": "Finn then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "216-C0"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires plate to be whole; story B establishes in pieces at sentence 2, with no intervening change.",
+      "The continuation requires plate to be in pieces; story A establishes whole at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "whole",
+      "in pieces"
+    ],
+    "required_states": [
+      "whole",
+      "in pieces"
+    ]
+  },
+  {
+    "entity": "stick",
+    "attribute": "pieces",
+    "setup": "Grace was examining a wooden stick.",
+    "events": [
+      "Grace kept the stick whole without cutting it.",
+      "Grace sawed completely through the stick, making two separate pieces."
+    ],
+    "bridge": "Grace made no further changes to the stick before the next event.",
+    "continuations": [
+      "Grace held the full original stick as one continuous piece of wood.",
+      "Grace held the two detached pieces of the original stick several inches apart."
+    ],
+    "closing": "Grace then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "323-C0"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires stick to be whole; story B establishes in pieces at sentence 2, with no intervening change.",
+      "The continuation requires stick to be in pieces; story A establishes whole at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "whole",
+      "in pieces"
+    ],
+    "required_states": [
+      "whole",
+      "in pieces"
+    ]
+  },
+  {
+    "entity": "cracker",
+    "attribute": "pieces",
+    "setup": "Hugo placed one cracker on a napkin.",
+    "events": [
+      "Hugo kept the cracker whole and unbroken.",
+      "Hugo crushed the cracker into separate crumbs."
+    ],
+    "bridge": "Hugo made no further changes to the cracker before the next event.",
+    "continuations": [
+      "Hugo picked up the entire original cracker as one unbroken piece.",
+      "Hugo picked up several detached crumbs from the original cracker."
+    ],
+    "closing": "Hugo then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "23-C0"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires cracker to be whole; story B establishes in pieces at sentence 2, with no intervening change.",
+      "The continuation requires cracker to be in pieces; story A establishes whole at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "whole",
+      "in pieces"
+    ],
+    "required_states": [
+      "whole",
+      "in pieces"
+    ]
+  },
+  {
+    "entity": "jar",
+    "attribute": "open",
+    "setup": "Iris placed an empty jar on a counter.",
+    "events": [
+      "Iris screwed the solid lid tightly onto the jar.",
+      "Iris removed the lid and left the jar open."
+    ],
+    "bridge": "Iris made no further changes to the jar before the next event.",
+    "continuations": [
+      "Iris pressed a fingertip against the lid covering the jar opening.",
+      "Iris lowered a spoon directly through the uncovered jar opening without moving any lid."
+    ],
+    "closing": "Iris then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "195-C1"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires jar to be closed; story B establishes open at sentence 2, with no intervening change.",
+      "The continuation requires jar to be open; story A establishes closed at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "closed",
+      "open"
+    ],
+    "required_states": [
+      "closed",
+      "open"
+    ]
+  },
+  {
+    "entity": "door",
+    "attribute": "open",
+    "setup": "Joel stood beside a doorway with one solid door.",
+    "events": [
+      "Joel shut the door completely across the doorway.",
+      "Joel opened the door wide and left the doorway clear."
+    ],
+    "bridge": "Joel made no further changes to the door before the next event.",
+    "continuations": [
+      "Joel pressed a palm against the closed door blocking the doorway.",
+      "Joel walked straight through the clear doorway without moving the door."
+    ],
+    "closing": "Joel then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "195-C1"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires door to be closed; story B establishes open at sentence 2, with no intervening change.",
+      "The continuation requires door to be open; story A establishes closed at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "closed",
+      "open"
+    ],
+    "required_states": [
+      "closed",
+      "open"
+    ]
+  },
+  {
+    "entity": "suitcase",
+    "attribute": "open",
+    "setup": "Kira laid a suitcase on a bed.",
+    "events": [
+      "Kira zipped the suitcase completely shut.",
+      "Kira unzipped the suitcase and lifted its lid fully open."
+    ],
+    "bridge": "Kira made no further changes to the suitcase before the next event.",
+    "continuations": [
+      "Kira ran a finger along the closed zipper that sealed the suitcase.",
+      "Kira placed a shirt directly inside the suitcase without opening or moving its lid."
+    ],
+    "closing": "Kira then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "485-C2"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [
+      "bag"
+    ],
+    "rationales": [
+      "The continuation requires suitcase to be closed; story B establishes open at sentence 2, with no intervening change.",
+      "The continuation requires suitcase to be open; story A establishes closed at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "closed",
+      "open"
+    ],
+    "required_states": [
+      "closed",
+      "open"
+    ]
+  },
+  {
+    "entity": "window",
+    "attribute": "open",
+    "setup": "Liam stood by a window with a sliding glass pane.",
+    "events": [
+      "Liam slid the pane fully shut across the window opening.",
+      "Liam slid the pane fully aside and left the window opening clear."
+    ],
+    "bridge": "Liam made no further changes to the window before the next event.",
+    "continuations": [
+      "Liam pressed a hand against the glass pane covering the window opening.",
+      "Liam passed a hand directly through the clear window opening without touching or moving any glass."
+    ],
+    "closing": "Liam then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "195-C1"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires window to be closed; story B establishes open at sentence 2, with no intervening change.",
+      "The continuation requires window to be open; story A establishes closed at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "closed",
+      "open"
+    ],
+    "required_states": [
+      "closed",
+      "open"
+    ]
+  },
+  {
+    "entity": "glass",
+    "attribute": "contain",
+    "setup": "Maya held a glass above a sink.",
+    "events": [
+      "Maya emptied all the water out of the glass.",
+      "Maya filled the glass with water."
+    ],
+    "bridge": "Maya made no further changes to the glass before the next event.",
+    "continuations": [
+      "Maya looked inside the glass and saw that it contained nothing.",
+      "Maya poured water from the glass into the sink."
+    ],
+    "closing": "Maya then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "476-C1"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires glass to be empty; story B establishes occupied at sentence 2, with no intervening change.",
+      "The continuation requires glass to be occupied; story A establishes empty at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "empty",
+      "occupied"
+    ],
+    "required_states": [
+      "empty",
+      "occupied"
+    ]
+  },
+  {
+    "entity": "bucket",
+    "attribute": "contain",
+    "setup": "Noah placed a bucket beside a table.",
+    "events": [
+      "Noah removed every stone from the bucket, leaving it empty.",
+      "Noah filled the bucket with small stones."
+    ],
+    "bridge": "Noah made no further changes to the bucket before the next event.",
+    "continuations": [
+      "Noah looked inside the bucket and saw an empty interior with no stones.",
+      "Noah took a handful of stones directly from inside the bucket."
+    ],
+    "closing": "Noah then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "176-C0"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires bucket to be empty; story B establishes occupied at sentence 2, with no intervening change.",
+      "The continuation requires bucket to be occupied; story A establishes empty at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "empty",
+      "occupied"
+    ],
+    "required_states": [
+      "empty",
+      "occupied"
+    ]
+  },
+  {
+    "entity": "box",
+    "attribute": "contain",
+    "setup": "Opal opened a box on the desk.",
+    "events": [
+      "Opal removed every pencil from the box and left it empty.",
+      "Opal placed several pencils inside the box."
+    ],
+    "bridge": "Opal made no further changes to the box before the next event.",
+    "continuations": [
+      "Opal looked into the box and saw that it contained nothing.",
+      "Opal took a pencil directly from inside the box."
+    ],
+    "closing": "Opal then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "374-C0"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires box to be empty; story B establishes occupied at sentence 2, with no intervening change.",
+      "The continuation requires box to be occupied; story A establishes empty at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "empty",
+      "occupied"
+    ],
+    "required_states": [
+      "empty",
+      "occupied"
+    ]
+  },
+  {
+    "entity": "towel",
+    "attribute": "wet",
+    "setup": "Paul held a small towel above an empty sink.",
+    "events": [
+      "Paul dried the towel completely until it contained no moisture.",
+      "Paul soaked the towel thoroughly in water."
+    ],
+    "bridge": "Paul made no further changes to the towel before the next event.",
+    "continuations": [
+      "Paul touched the towel and found it completely dry.",
+      "Paul wrung water out of the towel into the sink."
+    ],
+    "closing": "Paul then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "448-C1"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires towel to be dry; story B establishes wet at sentence 2, with no intervening change.",
+      "The continuation requires towel to be wet; story A establishes dry at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "dry",
+      "wet"
+    ],
+    "required_states": [
+      "dry",
+      "wet"
+    ]
+  },
+  {
+    "entity": "sponge",
+    "attribute": "wet",
+    "setup": "Quinn put a sponge on a tray.",
+    "events": [
+      "Quinn dried the sponge completely until it contained no water.",
+      "Quinn saturated the sponge with water."
+    ],
+    "bridge": "Quinn made no further changes to the sponge before the next event.",
+    "continuations": [
+      "Quinn felt the sponge and found that it contained no moisture.",
+      "Quinn squeezed water directly out of the sponge onto the tray."
+    ],
+    "closing": "Quinn then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "448-C1"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires sponge to be dry; story B establishes wet at sentence 2, with no intervening change.",
+      "The continuation requires sponge to be wet; story A establishes dry at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "dry",
+      "wet"
+    ],
+    "required_states": [
+      "dry",
+      "wet"
+    ]
+  },
+  {
+    "entity": "shirt",
+    "attribute": "wet",
+    "setup": "Rose held a cotton shirt over a basin.",
+    "events": [
+      "Rose dried the shirt completely.",
+      "Rose soaked the shirt thoroughly in water."
+    ],
+    "bridge": "Rose made no further changes to the shirt before the next event.",
+    "continuations": [
+      "Rose touched the shirt and found it completely dry.",
+      "Rose twisted the shirt and wrung water out of it into the basin."
+    ],
+    "closing": "Rose then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "448-C1"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires shirt to be dry; story B establishes wet at sentence 2, with no intervening change.",
+      "The continuation requires shirt to be wet; story A establishes dry at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "dry",
+      "wet"
+    ],
+    "required_states": [
+      "dry",
+      "wet"
+    ]
+  },
+  {
+    "entity": "plate",
+    "attribute": "clean",
+    "setup": "Sara inspected a plain white plate.",
+    "events": [
+      "Sara smeared mud over the plate.",
+      "Sara washed all the mud off the plate, leaving it spotless."
+    ],
+    "bridge": "Sara made no further changes to the plate before the next event.",
+    "continuations": [
+      "Sara looked at the plate and saw mud still covering its surface.",
+      "Sara looked at the plate and saw a spotless surface with no mud."
+    ],
+    "closing": "Sara then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "186-C0"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires plate to be dirty; story B establishes clean at sentence 2, with no intervening change.",
+      "The continuation requires plate to be clean; story A establishes dirty at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "dirty",
+      "clean"
+    ],
+    "required_states": [
+      "dirty",
+      "clean"
+    ]
+  },
+  {
+    "entity": "mirror",
+    "attribute": "clean",
+    "setup": "Theo stood in front of a mirror.",
+    "events": [
+      "Theo covered the mirror surface with a layer of mud.",
+      "Theo wiped all the mud off the mirror, leaving its surface spotless."
+    ],
+    "bridge": "Theo made no further changes to the mirror before the next event.",
+    "continuations": [
+      "Theo inspected the mirror and saw its surface covered with mud.",
+      "Theo inspected the mirror and saw a clean surface with no mud."
+    ],
+    "closing": "Theo then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "186-C0"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires mirror to be dirty; story B establishes clean at sentence 2, with no intervening change.",
+      "The continuation requires mirror to be clean; story A establishes dirty at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "dirty",
+      "clean"
+    ],
+    "required_states": [
+      "dirty",
+      "clean"
+    ]
+  },
+  {
+    "entity": "flashlight",
+    "attribute": "power",
+    "setup": "Uma examined a working battery-powered flashlight with no other power source.",
+    "events": [
+      "Uma removed all batteries from the flashlight.",
+      "Uma installed fully charged batteries correctly in the flashlight."
+    ],
+    "bridge": "Uma made no further changes to the flashlight before the next event.",
+    "continuations": [
+      "Uma pressed the flashlight switch, and it stayed dark because it had no electrical power.",
+      "Uma pressed the flashlight switch, and its bulb lit up using battery power."
+    ],
+    "closing": "Uma then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "309-C0"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires flashlight to be unpowered; story B establishes powered at sentence 2, with no intervening change.",
+      "The continuation requires flashlight to be powered; story A establishes unpowered at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "unpowered",
+      "powered"
+    ],
+    "required_states": [
+      "unpowered",
+      "powered"
+    ]
+  },
+  {
+    "entity": "lamp",
+    "attribute": "power",
+    "setup": "Vera used a working desk lamp that required power from its wall plug.",
+    "events": [
+      "Vera unplugged the lamp completely from the working wall socket.",
+      "Vera plugged the lamp securely into the working wall socket."
+    ],
+    "bridge": "Vera made no further changes to the lamp before the next event.",
+    "continuations": [
+      "Vera pressed the lamp switch, and it stayed dark because it had no electrical supply.",
+      "Vera pressed the lamp switch, and its bulb lit up using electricity from the wall socket."
+    ],
+    "closing": "Vera then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "268-C0"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires lamp to be unpowered; story B establishes powered at sentence 2, with no intervening change.",
+      "The continuation requires lamp to be powered; story A establishes unpowered at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "unpowered",
+      "powered"
+    ],
+    "required_states": [
+      "unpowered",
+      "powered"
+    ]
+  },
+  {
+    "entity": "radio",
+    "attribute": "power",
+    "setup": "Will held a working radio powered only by removable batteries.",
+    "events": [
+      "Will took every battery out of the radio.",
+      "Will fitted fresh charged batteries correctly into the radio."
+    ],
+    "bridge": "Will made no further changes to the radio before the next event.",
+    "continuations": [
+      "Will pressed the radio power button, and it stayed silent because it had no electrical supply.",
+      "Will pressed the radio power button, and it played a station using battery power."
+    ],
+    "closing": "Will then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "268-C0"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires radio to be unpowered; story B establishes powered at sentence 2, with no intervening change.",
+      "The continuation requires radio to be powered; story A establishes unpowered at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "unpowered",
+      "powered"
+    ],
+    "required_states": [
+      "unpowered",
+      "powered"
+    ]
+  },
+  {
+    "entity": "fan",
+    "attribute": "running",
+    "setup": "Xena stood beside an electric fan.",
+    "events": [
+      "Xena switched the fan off and waited until its blades stopped.",
+      "Xena switched the fan on and let its blades keep spinning."
+    ],
+    "bridge": "Xena made no further changes to the fan before the next event.",
+    "continuations": [
+      "Xena watched the fan and saw that its blades were completely stationary.",
+      "Xena watched the fan and saw its blades continuously spinning."
+    ],
+    "closing": "Xena then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "576-C0"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires fan to be turned off; story B establishes turned on at sentence 2, with no intervening change.",
+      "The continuation requires fan to be turned on; story A establishes turned off at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "turned off",
+      "turned on"
+    ],
+    "required_states": [
+      "turned off",
+      "turned on"
+    ]
+  },
+  {
+    "entity": "tap",
+    "attribute": "running",
+    "setup": "Yuri stood beside a tap over an empty sink.",
+    "events": [
+      "Yuri turned the tap off completely so that no water flowed.",
+      "Yuri turned the tap on and left water flowing continuously."
+    ],
+    "bridge": "Yuri made no further changes to the tap before the next event.",
+    "continuations": [
+      "Yuri watched the tap and saw that no water was coming out.",
+      "Yuri watched water continue flowing from the tap into the sink."
+    ],
+    "closing": "Yuri then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "576-C0"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires tap to be turned off; story B establishes turned on at sentence 2, with no intervening change.",
+      "The continuation requires tap to be turned on; story A establishes turned off at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "turned off",
+      "turned on"
+    ],
+    "required_states": [
+      "turned off",
+      "turned on"
+    ]
+  },
+  {
+    "entity": "washing machine",
+    "attribute": "running",
+    "setup": "Zoe stood beside a working washing machine.",
+    "events": [
+      "Zoe stopped the washing machine and waited for its drum to stop moving.",
+      "Zoe started the washing machine and left its drum turning continuously."
+    ],
+    "bridge": "Zoe made no further changes to the washing machine before the next event.",
+    "continuations": [
+      "Zoe watched the washing machine through its window and saw the drum completely motionless.",
+      "Zoe watched the washing machine through its window and saw the drum continuously turning."
+    ],
+    "closing": "Zoe then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "576-C0"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires washing machine to be turned off; story B establishes turned on at sentence 2, with no intervening change.",
+      "The continuation requires washing machine to be turned on; story A establishes turned off at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "turned off",
+      "turned on"
+    ],
+    "required_states": [
+      "turned off",
+      "turned on"
+    ]
+  },
+  {
+    "entity": "scissors",
+    "attribute": "functional",
+    "setup": "Amir examined a pair of scissors.",
+    "events": [
+      "Amir snapped both blades of the scissors so they could no longer cut.",
+      "Amir kept both blades of the scissors intact and working."
+    ],
+    "bridge": "Amir made no further changes to the scissors before the next event.",
+    "continuations": [
+      "Amir inspected the scissors and saw both blades snapped and unable to cut.",
+      "Amir used the same scissors to cut smoothly through a sheet of paper."
+    ],
+    "closing": "Amir then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "625-C0"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires scissors to be broken; story B establishes functional at sentence 2, with no intervening change.",
+      "The continuation requires scissors to be functional; story A establishes broken at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "broken",
+      "functional"
+    ],
+    "required_states": [
+      "broken",
+      "functional"
+    ]
+  },
+  {
+    "entity": "clock",
+    "attribute": "functional",
+    "setup": "Beth examined a mechanical clock.",
+    "events": [
+      "Beth smashed the clock mechanism so it could no longer run.",
+      "Beth kept the clock mechanism intact and running correctly."
+    ],
+    "bridge": "Beth made no further changes to the clock before the next event.",
+    "continuations": [
+      "Beth inspected the clock and saw its smashed, unusable mechanism.",
+      "Beth watched the clock keep accurate time as its intact mechanism operated."
+    ],
+    "closing": "Beth then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "63-C0"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires clock to be broken; story B establishes functional at sentence 2, with no intervening change.",
+      "The continuation requires clock to be functional; story A establishes broken at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "broken",
+      "functional"
+    ],
+    "required_states": [
+      "broken",
+      "functional"
+    ]
+  },
+  {
+    "entity": "chair",
+    "attribute": "functional",
+    "setup": "Cleo set a wooden chair on the floor.",
+    "events": [
+      "Cleo broke off all four legs of the chair so it could not stand.",
+      "Cleo kept all four chair legs intact and firmly attached."
+    ],
+    "bridge": "Cleo made no further changes to the chair before the next event.",
+    "continuations": [
+      "Cleo inspected the chair and saw that all four legs had broken off.",
+      "Cleo sat on the chair while it stood securely on its four attached legs."
+    ],
+    "closing": "Cleo then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "455-C1"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires chair to be broken; story B establishes functional at sentence 2, with no intervening change.",
+      "The continuation requires chair to be functional; story A establishes broken at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "broken",
+      "functional"
+    ],
+    "required_states": [
+      "broken",
+      "functional"
+    ]
+  },
+  {
+    "entity": "pencil",
+    "attribute": "functional",
+    "setup": "Drew held a wooden pencil above a blank sheet.",
+    "events": [
+      "Drew snapped off the pencil tip, leaving no exposed graphite to write with.",
+      "Drew sharpened the pencil to expose a working graphite tip."
+    ],
+    "bridge": "Drew made no further changes to the pencil before the next event.",
+    "continuations": [
+      "Drew inspected the pencil and saw the broken tip with no graphite exposed.",
+      "Drew immediately wrote a clear graphite line using the same pencil tip."
+    ],
+    "closing": "Drew then checked the time on a wristwatch.",
+    "inspiration_dev_ids": [
+      "332-C0"
+    ],
+    "alternate_attributes": [],
+    "entity_aliases": [],
+    "rationales": [
+      "The continuation requires pencil to be broken; story B establishes functional at sentence 2, with no intervening change.",
+      "The continuation requires pencil to be functional; story A establishes broken at sentence 2, with no intervening change."
+    ],
+    "established_states": [
+      "broken",
+      "functional"
+    ],
+    "required_states": [
+      "broken",
+      "functional"
+    ]
+  }
+]

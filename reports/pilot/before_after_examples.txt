@@ -1,0 +1,72 @@
+训练前后真实输出示例（按规则选取，不代表总体分布）
+
+选择规则：保留演示中的 625-C0；其余按 example_id 排序选取在答案奖励 s2 中 step0 完整正确、step200 答案仍对但完整解释错误的样本。
+
+样本 625-C0
+合理故事：B；冲突句：[[2, 3]]
+Story A
+1. Tom picked up the paper from the copier.
+2. Tom broke the scissors.
+3. Tom used the scissors to cut the paper.
+4. Tom picked up his pencil.
+5. Tom wrote his name on the paper.
+Story B
+1. Tom picked up the paper from the copier.
+2. Tom picked up the scissors.
+3. Tom used the scissors to cut the paper.
+4. Tom picked up his pencil.
+5. Tom wrote his name on the paper.
+grpo_answer_kl_s2 step 0 (A/C/V=1/1/0)
+{"plausible": "B", "conflict": [2, 3], "state": {"entity": "scissors", "attribute": "functional", "after_i": "broken", "needed_by_j": "cut"}}
+grpo_answer_kl_s2 step 100 (A/C/V=1/0/0)
+{"plausible": "B", "conflict": [3, 5], "state": {"entity": "scissors", "attribute": "power", "after_i": "picked up", "needed_by_j": "powered"}}
+grpo_answer_kl_s2 step 200 (A/C/V=1/0/0)
+{"plausible": "B", "conflict": [0, 1], "state": {"entity": "Person", "attribute": "wear", "after_i": "took off", "needed_by_j": "wear"}}
+grpo_tiered_s1 step 200 (A/C/V=1/1/1)
+{"plausible": "B", "conflict": [2, 3], "state": {"entity": "scissors", "attribute": "functional", "after_i": "broken", "needed_by_j": "functional"}}
+
+样本 154-C2
+合理故事：B；冲突句：[[3, 4]]
+Story A
+1. John put on a pair of shorts and a pair of shoes.
+2. John went to the park.
+3. John broke his skateboard in the park.
+4. John performed a kick flip.
+5. John talked with his friends and left for home.
+Story B
+1. John put on a pair of shorts and a pair of shoes.
+2. John went to the park.
+3. John broke his skateboard in the park.
+4. John leaned against the fence to rest.
+5. John talked with his friends and left for home.
+grpo_answer_kl_s2 step 0 (A/C/V=1/1/1)
+{"plausible": "B", "conflict": [3, 4], "state": {"entity": "skateboard", "attribute": "functional", "after_i": "broken", "needed_by_j": "functional"}}
+grpo_answer_kl_s2 step 100 (A/C/V=1/0/0)
+{"plausible": "B", "conflict": [3, 5], "state": {"entity": "skateboard", "attribute": "functional", "after_i": "broken", "needed_by_j": "broken"}}
+grpo_answer_kl_s2 step 200 (A/C/V=1/0/0)
+{"plausible": "B", "conflict": [0, 4], "state": {"entity": "Person", "attribute": "wear", "after_i": "took off", "needed_by_j": "wear"}}
+grpo_tiered_s1 step 200 (A/C/V=1/1/1)
+{"plausible": "B", "conflict": [3, 4], "state": {"entity": "skateboard", "attribute": "functional", "after_i": "broken", "needed_by_j": "functional"}}
+
+样本 595-C1
+合理故事：B；冲突句：[[3, 4], [3, 5]]
+Story A
+1. John was sitting on the couch.
+2. John looked out of the window.
+3. John left his house through the back door.
+4. John stood up and opened the door.
+5. The man greeted John and entered the house.
+Story B
+1. John was sitting on the couch.
+2. John looked out of the window.
+3. John saw a man walking towards his house.
+4. John stood up and opened the door.
+5. The man greeted John and entered the house.
+grpo_answer_kl_s2 step 0 (A/C/V=1/1/1)
+{"plausible": "B", "conflict": [3, 4], "state": {"entity": "John", "attribute": "h_location", "after_i": "sitting on the couch", "needed_by_j": "standing up"}}
+grpo_answer_kl_s2 step 100 (A/C/V=1/1/0)
+{"plausible": "B", "conflict": [3, 5], "state": {"entity": "man", "attribute": "open", "after_i": "approached", "needed_by_j": "open"}}
+grpo_answer_kl_s2 step 200 (A/C/V=1/0/0)
+{"plausible": "B", "conflict": [0, 1], "state": {"entity": "Person", "attribute": "wear", "after_i": "moved", "needed_by_j": "wear"}}
+grpo_tiered_s1 step 200 (A/C/V=1/1/0)
+{"plausible": "B", "conflict": [3, 5], "state": {"entity": "man", "attribute": "location", "after_i": "house", "needed_by_j": "outside"}}

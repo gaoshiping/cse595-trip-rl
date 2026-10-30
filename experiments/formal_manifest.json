@@ -1,0 +1,779 @@
+{
+  "description": "Commands and expected outputs for the 15 training runs and 16 challenge evaluations. Run each command on allocated GPUs; this file does not start jobs. All runs are trained from scratch in a fresh clone. See docs/EXPERIMENTS.md.",
+  "jobs": [
+    {
+      "id": "formal_answer_s2",
+      "kind": "train",
+      "gpus": 2,
+      "command": [
+        "bash",
+        "scripts/run_formal_rl.sh",
+        "--exp",
+        "formal_answer_s2",
+        "--seed",
+        "2",
+        "--mode",
+        "answer"
+      ],
+      "outputs": [
+        "outputs/formal_answer_s2/formal_completed.json",
+        "outputs/formal_answer_s2/val/200.jsonl"
+      ]
+    },
+    {
+      "id": "formal_answer_s3",
+      "kind": "train",
+      "gpus": 2,
+      "command": [
+        "bash",
+        "scripts/run_formal_rl.sh",
+        "--exp",
+        "formal_answer_s3",
+        "--seed",
+        "3",
+        "--mode",
+        "answer"
+      ],
+      "outputs": [
+        "outputs/formal_answer_s3/formal_completed.json",
+        "outputs/formal_answer_s3/val/200.jsonl"
+      ]
+    },
+    {
+      "id": "formal_answer_s1",
+      "kind": "train",
+      "gpus": 2,
+      "command": [
+        "bash",
+        "scripts/run_formal_rl.sh",
+        "--exp",
+        "formal_answer_s1",
+        "--seed",
+        "1",
+        "--mode",
+        "answer"
+      ],
+      "outputs": [
+        "outputs/formal_answer_s1/formal_completed.json",
+        "outputs/formal_answer_s1/val/200.jsonl"
+      ]
+    },
+    {
+      "id": "formal_conflict_s1",
+      "kind": "train",
+      "gpus": 2,
+      "command": [
+        "bash",
+        "scripts/run_formal_rl.sh",
+        "--exp",
+        "formal_conflict_s1",
+        "--seed",
+        "1",
+        "--mode",
+        "answer_conflict"
+      ],
+      "outputs": [
+        "outputs/formal_conflict_s1/formal_completed.json",
+        "outputs/formal_conflict_s1/val/200.jsonl"
+      ]
+    },
+    {
+      "id": "formal_conflict_s2",
+      "kind": "train",
+      "gpus": 2,
+      "command": [
+        "bash",
+        "scripts/run_formal_rl.sh",
+        "--exp",
+        "formal_conflict_s2",
+        "--seed",
+        "2",
+        "--mode",
+        "answer_conflict"
+      ],
+      "outputs": [
+        "outputs/formal_conflict_s2/formal_completed.json",
+        "outputs/formal_conflict_s2/val/200.jsonl"
+      ]
+    },
+    {
+      "id": "formal_conflict_s3",
+      "kind": "train",
+      "gpus": 2,
+      "command": [
+        "bash",
+        "scripts/run_formal_rl.sh",
+        "--exp",
+        "formal_conflict_s3",
+        "--seed",
+        "3",
+        "--mode",
+        "answer_conflict"
+      ],
+      "outputs": [
+        "outputs/formal_conflict_s3/formal_completed.json",
+        "outputs/formal_conflict_s3/val/200.jsonl"
+      ]
+    },
+    {
+      "id": "formal_tiered_s1",
+      "kind": "train",
+      "gpus": 2,
+      "command": [
+        "bash",
+        "scripts/run_formal_rl.sh",
+        "--exp",
+        "formal_tiered_s1",
+        "--seed",
+        "1",
+        "--mode",
+        "tiered"
+      ],
+      "outputs": [
+        "outputs/formal_tiered_s1/formal_completed.json",
+        "outputs/formal_tiered_s1/val/200.jsonl"
+      ]
+    },
+    {
+      "id": "formal_tiered_s2",
+      "kind": "train",
+      "gpus": 2,
+      "command": [
+        "bash",
+        "scripts/run_formal_rl.sh",
+        "--exp",
+        "formal_tiered_s2",
+        "--seed",
+        "2",
+        "--mode",
+        "tiered"
+      ],
+      "outputs": [
+        "outputs/formal_tiered_s2/formal_completed.json",
+        "outputs/formal_tiered_s2/val/200.jsonl"
+      ]
+    },
+    {
+      "id": "formal_tiered_s3",
+      "kind": "train",
+      "gpus": 2,
+      "command": [
+        "bash",
+        "scripts/run_formal_rl.sh",
+        "--exp",
+        "formal_tiered_s3",
+        "--seed",
+        "3",
+        "--mode",
+        "tiered"
+      ],
+      "outputs": [
+        "outputs/formal_tiered_s3/formal_completed.json",
+        "outputs/formal_tiered_s3/val/200.jsonl"
+      ]
+    },
+    {
+      "id": "formal_sft_s1",
+      "kind": "train",
+      "gpus": 1,
+      "command": [
+        "bash",
+        "scripts/run_sft_formal.sh",
+        "formal_sft_s1",
+        "--seed",
+        "1",
+        "--epochs",
+        "3",
+        "--lr",
+        "2e-5",
+        "--save-rule",
+        "final"
+      ],
+      "depends": [],
+      "outputs": [
+        "outputs/formal_sft_s1/evaluated.json",
+        "checkpoints/formal_sft_s1/hf_model/config.json"
+      ]
+    },
+    {
+      "id": "formal_sft_s2",
+      "kind": "train",
+      "gpus": 1,
+      "command": [
+        "bash",
+        "scripts/run_sft_formal.sh",
+        "formal_sft_s2",
+        "--seed",
+        "2",
+        "--epochs",
+        "3",
+        "--lr",
+        "2e-5",
+        "--save-rule",
+        "final"
+      ],
+      "depends": [],
+      "outputs": [
+        "outputs/formal_sft_s2/evaluated.json",
+        "checkpoints/formal_sft_s2/hf_model/config.json"
+      ]
+    },
+    {
+      "id": "formal_sft_s3",
+      "kind": "train",
+      "gpus": 1,
+      "command": [
+        "bash",
+        "scripts/run_sft_formal.sh",
+        "formal_sft_s3",
+        "--seed",
+        "3",
+        "--epochs",
+        "3",
+        "--lr",
+        "2e-5",
+        "--save-rule",
+        "final"
+      ],
+      "depends": [],
+      "outputs": [
+        "outputs/formal_sft_s3/evaluated.json",
+        "checkpoints/formal_sft_s3/hf_model/config.json"
+      ]
+    },
+    {
+      "id": "formal_sft_answer_s1",
+      "kind": "train",
+      "gpus": 2,
+      "command": [
+        "bash",
+        "scripts/run_formal_rl.sh",
+        "--exp",
+        "formal_sft_answer_s1",
+        "--seed",
+        "1",
+        "--mode",
+        "answer",
+        "--model",
+        "checkpoints/formal_sft_s1/hf_model"
+      ],
+      "depends": [
+        "formal_sft_s1"
+      ],
+      "outputs": [
+        "outputs/formal_sft_answer_s1/formal_completed.json",
+        "outputs/formal_sft_answer_s1/val/200.jsonl"
+      ]
+    },
+    {
+      "id": "formal_sft_answer_s2",
+      "kind": "train",
+      "gpus": 2,
+      "command": [
+        "bash",
+        "scripts/run_formal_rl.sh",
+        "--exp",
+        "formal_sft_answer_s2",
+        "--seed",
+        "2",
+        "--mode",
+        "answer",
+        "--model",
+        "checkpoints/formal_sft_s2/hf_model"
+      ],
+      "depends": [
+        "formal_sft_s2"
+      ],
+      "outputs": [
+        "outputs/formal_sft_answer_s2/formal_completed.json",
+        "outputs/formal_sft_answer_s2/val/200.jsonl"
+      ]
+    },
+    {
+      "id": "formal_sft_answer_s3",
+      "kind": "train",
+      "gpus": 2,
+      "command": [
+        "bash",
+        "scripts/run_formal_rl.sh",
+        "--exp",
+        "formal_sft_answer_s3",
+        "--seed",
+        "3",
+        "--mode",
+        "answer",
+        "--model",
+        "checkpoints/formal_sft_s3/hf_model"
+      ],
+      "depends": [
+        "formal_sft_s3"
+      ],
+      "outputs": [
+        "outputs/formal_sft_answer_s3/formal_completed.json",
+        "outputs/formal_sft_answer_s3/val/200.jsonl"
+      ]
+    },
+    {
+      "id": "challenge_base",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "Qwen/Qwen3.5-2B",
+        "--name",
+        "base",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "depends": [],
+      "outputs": [
+        "results/formal/challenge_eval/base_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_answer_s2",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_answer_s2/hf_step200",
+        "--name",
+        "answer_s2",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "depends": [
+        "formal_answer_s2"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/answer_s2_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_answer_s3",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_answer_s3/hf_step200",
+        "--name",
+        "answer_s3",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "depends": [
+        "formal_answer_s3"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/answer_s3_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_answer_s1",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_answer_s1/hf_step200",
+        "--name",
+        "answer_s1",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "depends": [
+        "formal_answer_s1"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/answer_s1_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_conflict_s1",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_conflict_s1/hf_step200",
+        "--name",
+        "conflict_s1",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "depends": [
+        "formal_conflict_s1"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/conflict_s1_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_conflict_s2",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_conflict_s2/hf_step200",
+        "--name",
+        "conflict_s2",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "depends": [
+        "formal_conflict_s2"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/conflict_s2_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_conflict_s3",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_conflict_s3/hf_step200",
+        "--name",
+        "conflict_s3",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "depends": [
+        "formal_conflict_s3"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/conflict_s3_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_tiered_s1",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_tiered_s1/hf_step200",
+        "--name",
+        "tiered_s1",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "depends": [
+        "formal_tiered_s1"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/tiered_s1_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_tiered_s2",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_tiered_s2/hf_step200",
+        "--name",
+        "tiered_s2",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "depends": [
+        "formal_tiered_s2"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/tiered_s2_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_tiered_s3",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_tiered_s3/hf_step200",
+        "--name",
+        "tiered_s3",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "depends": [
+        "formal_tiered_s3"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/tiered_s3_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_sft_s1",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_sft_s1/hf_model",
+        "--name",
+        "sft_s1",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "depends": [
+        "formal_sft_s1"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/sft_s1_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_sft_s2",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_sft_s2/hf_model",
+        "--name",
+        "sft_s2",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "depends": [
+        "formal_sft_s2"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/sft_s2_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_sft_s3",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_sft_s3/hf_model",
+        "--name",
+        "sft_s3",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "depends": [
+        "formal_sft_s3"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/sft_s3_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_sft_answer_s1",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_sft_answer_s1/hf_step200",
+        "--name",
+        "sft_answer_s1",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "depends": [
+        "formal_sft_answer_s1"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/sft_answer_s1_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_sft_answer_s2",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_sft_answer_s2/hf_step200",
+        "--name",
+        "sft_answer_s2",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "depends": [
+        "formal_sft_answer_s2"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/sft_answer_s2_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_sft_answer_s3",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_sft_answer_s3/hf_step200",
+        "--name",
+        "sft_answer_s3",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "depends": [
+        "formal_sft_answer_s3"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/sft_answer_s3_challenge.summary.json"
+      ]
+    }
+  ]
+}
