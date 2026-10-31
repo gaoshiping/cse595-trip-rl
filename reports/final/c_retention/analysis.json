@@ -19,7 +19,13 @@
           "split": "dev",
           "predictions": "results/final/evaluations/formal_sft_s1_full_dev.jsonl",
           "summary": "results/final/evaluations/formal_sft_s1_full_dev.summary.json",
-          "status": "pending"
+          "status": "complete",
+          "n": 644,
+          "prediction_sha256": "3f931bf20991a684a022132f728f8de914ff10556839da7098b7073a85f53549",
+          "summary_sha256": "6ca223caad6b53ca442d5c9db640a36d4f6d39a5b4ba027defb97bdf4f32617e",
+          "configured_max_tokens": 512,
+          "backend_recorded": "vllm",
+          "generation_metadata_complete": true
         },
         {
           "run": "ipc_check_sft_answer_s1",
@@ -33,7 +39,13 @@
           "split": "dev",
           "predictions": "results/final/evaluations/formal_sft_s2_full_dev.jsonl",
           "summary": "results/final/evaluations/formal_sft_s2_full_dev.summary.json",
-          "status": "pending"
+          "status": "complete",
+          "n": 644,
+          "prediction_sha256": "cd6a301f6e5db52cd4651d74a916a8837a58267b96612deb4c901a4ff60b7ad7",
+          "summary_sha256": "beda409c69e53af527990d4a4e1ce586a24cec58299a2d65ab6f722af1ac563c",
+          "configured_max_tokens": 512,
+          "backend_recorded": "vllm",
+          "generation_metadata_complete": true
         },
         {
           "run": "ipc_check_sft_answer_s2",
@@ -47,7 +59,13 @@
           "split": "dev",
           "predictions": "results/final/evaluations/formal_sft_s3_full_dev.jsonl",
           "summary": "results/final/evaluations/formal_sft_s3_full_dev.summary.json",
-          "status": "pending"
+          "status": "complete",
+          "n": 644,
+          "prediction_sha256": "d70ae91cf2435f5eedcbe78a74d121d4818e7c193fc03b9e507021ccabb28475",
+          "summary_sha256": "9dcc81aecd8d213005ac4be1d9b1e05a409d7c9740e5adf8b5c8e3040375bd56",
+          "configured_max_tokens": 512,
+          "backend_recorded": "vllm",
+          "generation_metadata_complete": true
         },
         {
           "run": "ipc_check_sft_answer_s3",

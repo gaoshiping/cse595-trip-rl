@@ -23,102 +23,102 @@ base,flagged_only,1,1,complete,percent,paraphrase,verif_strict,74,[3],1,0.0,,1,4
 base,flagged_only,1,1,complete,percent,distractor,accuracy,74,[37],1,0.0,,1,50.0,,1,100.0,
 base,flagged_only,1,1,complete,percent,distractor,consistency,74,[16],1,-8.108108108108109,,1,13.513513513513514,,1,62.5,
 base,flagged_only,1,1,complete,percent,distractor,verif_strict,74,[3],1,-1.3513513513513513,,1,2.7027027027027026,,1,66.66666666666666,
-answer,all,1,3,pending,percent,paraphrase,accuracy,200,[170],1,1.0,,1,83.5,,1,98.23529411764706,
-answer,all,1,3,pending,percent,paraphrase,consistency,200,[52],1,1.0,,1,25.0,,1,96.15384615384616,
-answer,all,1,3,pending,percent,paraphrase,verif_strict,200,[0],1,0.0,,1,0.0,,0,,
-answer,all,1,3,pending,percent,distractor,accuracy,200,[170],1,0.0,,1,81.0,,1,95.29411764705881,
-answer,all,1,3,pending,percent,distractor,consistency,200,[52],1,-8.0,,1,13.5,,1,51.92307692307693,
-answer,all,1,3,pending,percent,distractor,verif_strict,200,[0],1,0.0,,1,0.0,,0,,
-answer,exclude_label_ambiguity,1,3,pending,percent,paraphrase,accuracy,136,[114],1,1.4705882352941175,,1,82.35294117647058,,1,98.24561403508771,
-answer,exclude_label_ambiguity,1,3,pending,percent,paraphrase,consistency,136,[37],1,0.0,,1,25.735294117647058,,1,94.5945945945946,
-answer,exclude_label_ambiguity,1,3,pending,percent,paraphrase,verif_strict,136,[0],1,0.0,,1,0.0,,0,,
-answer,exclude_label_ambiguity,1,3,pending,percent,distractor,accuracy,136,[114],1,0.7352941176470588,,1,80.14705882352942,,1,95.6140350877193,
-answer,exclude_label_ambiguity,1,3,pending,percent,distractor,consistency,136,[37],1,-12.5,,1,13.23529411764706,,1,48.64864864864865,
-answer,exclude_label_ambiguity,1,3,pending,percent,distractor,verif_strict,136,[0],1,0.0,,1,0.0,,0,,
-answer,exclude_all_review_flags,1,3,pending,percent,paraphrase,accuracy,126,[106],1,0.7936507936507936,,1,82.53968253968253,,1,98.11320754716981,
-answer,exclude_all_review_flags,1,3,pending,percent,paraphrase,consistency,126,[35],1,0.0,,1,26.190476190476193,,1,94.28571428571428,
-answer,exclude_all_review_flags,1,3,pending,percent,paraphrase,verif_strict,126,[0],1,0.0,,1,0.0,,0,,
-answer,exclude_all_review_flags,1,3,pending,percent,distractor,accuracy,126,[106],1,0.0,,1,80.15873015873017,,1,95.28301886792453,
-answer,exclude_all_review_flags,1,3,pending,percent,distractor,consistency,126,[35],1,-11.904761904761903,,1,14.285714285714285,,1,51.42857142857142,
-answer,exclude_all_review_flags,1,3,pending,percent,distractor,verif_strict,126,[0],1,0.0,,1,0.0,,0,,
-answer,flagged_only,1,3,pending,percent,paraphrase,accuracy,74,[64],1,1.3513513513513513,,1,85.13513513513513,,1,98.4375,
-answer,flagged_only,1,3,pending,percent,paraphrase,consistency,74,[17],1,2.7027027027027026,,1,22.972972972972975,,1,100.0,
-answer,flagged_only,1,3,pending,percent,paraphrase,verif_strict,74,[0],1,0.0,,1,0.0,,0,,
-answer,flagged_only,1,3,pending,percent,distractor,accuracy,74,[64],1,0.0,,1,82.43243243243244,,1,95.3125,
-answer,flagged_only,1,3,pending,percent,distractor,consistency,74,[17],1,-1.3513513513513513,,1,12.162162162162163,,1,52.94117647058824,
-answer,flagged_only,1,3,pending,percent,distractor,verif_strict,74,[0],1,0.0,,1,0.0,,0,,
-conflict,all,0,3,pending,percent,paraphrase,accuracy,,[],0,,,0,,,0,,
-conflict,all,0,3,pending,percent,paraphrase,consistency,,[],0,,,0,,,0,,
-conflict,all,0,3,pending,percent,paraphrase,verif_strict,,[],0,,,0,,,0,,
-conflict,all,0,3,pending,percent,distractor,accuracy,,[],0,,,0,,,0,,
-conflict,all,0,3,pending,percent,distractor,consistency,,[],0,,,0,,,0,,
-conflict,all,0,3,pending,percent,distractor,verif_strict,,[],0,,,0,,,0,,
-conflict,exclude_label_ambiguity,0,3,pending,percent,paraphrase,accuracy,,[],0,,,0,,,0,,
-conflict,exclude_label_ambiguity,0,3,pending,percent,paraphrase,consistency,,[],0,,,0,,,0,,
-conflict,exclude_label_ambiguity,0,3,pending,percent,paraphrase,verif_strict,,[],0,,,0,,,0,,
-conflict,exclude_label_ambiguity,0,3,pending,percent,distractor,accuracy,,[],0,,,0,,,0,,
-conflict,exclude_label_ambiguity,0,3,pending,percent,distractor,consistency,,[],0,,,0,,,0,,
-conflict,exclude_label_ambiguity,0,3,pending,percent,distractor,verif_strict,,[],0,,,0,,,0,,
-conflict,exclude_all_review_flags,0,3,pending,percent,paraphrase,accuracy,,[],0,,,0,,,0,,
-conflict,exclude_all_review_flags,0,3,pending,percent,paraphrase,consistency,,[],0,,,0,,,0,,
-conflict,exclude_all_review_flags,0,3,pending,percent,paraphrase,verif_strict,,[],0,,,0,,,0,,
-conflict,exclude_all_review_flags,0,3,pending,percent,distractor,accuracy,,[],0,,,0,,,0,,
-conflict,exclude_all_review_flags,0,3,pending,percent,distractor,consistency,,[],0,,,0,,,0,,
-conflict,exclude_all_review_flags,0,3,pending,percent,distractor,verif_strict,,[],0,,,0,,,0,,
-conflict,flagged_only,0,3,pending,percent,paraphrase,accuracy,,[],0,,,0,,,0,,
-conflict,flagged_only,0,3,pending,percent,paraphrase,consistency,,[],0,,,0,,,0,,
-conflict,flagged_only,0,3,pending,percent,paraphrase,verif_strict,,[],0,,,0,,,0,,
-conflict,flagged_only,0,3,pending,percent,distractor,accuracy,,[],0,,,0,,,0,,
-conflict,flagged_only,0,3,pending,percent,distractor,consistency,,[],0,,,0,,,0,,
-conflict,flagged_only,0,3,pending,percent,distractor,verif_strict,,[],0,,,0,,,0,,
-tiered,all,0,3,pending,percent,paraphrase,accuracy,,[],0,,,0,,,0,,
-tiered,all,0,3,pending,percent,paraphrase,consistency,,[],0,,,0,,,0,,
-tiered,all,0,3,pending,percent,paraphrase,verif_strict,,[],0,,,0,,,0,,
-tiered,all,0,3,pending,percent,distractor,accuracy,,[],0,,,0,,,0,,
-tiered,all,0,3,pending,percent,distractor,consistency,,[],0,,,0,,,0,,
-tiered,all,0,3,pending,percent,distractor,verif_strict,,[],0,,,0,,,0,,
-tiered,exclude_label_ambiguity,0,3,pending,percent,paraphrase,accuracy,,[],0,,,0,,,0,,
-tiered,exclude_label_ambiguity,0,3,pending,percent,paraphrase,consistency,,[],0,,,0,,,0,,
-tiered,exclude_label_ambiguity,0,3,pending,percent,paraphrase,verif_strict,,[],0,,,0,,,0,,
-tiered,exclude_label_ambiguity,0,3,pending,percent,distractor,accuracy,,[],0,,,0,,,0,,
-tiered,exclude_label_ambiguity,0,3,pending,percent,distractor,consistency,,[],0,,,0,,,0,,
-tiered,exclude_label_ambiguity,0,3,pending,percent,distractor,verif_strict,,[],0,,,0,,,0,,
-tiered,exclude_all_review_flags,0,3,pending,percent,paraphrase,accuracy,,[],0,,,0,,,0,,
-tiered,exclude_all_review_flags,0,3,pending,percent,paraphrase,consistency,,[],0,,,0,,,0,,
-tiered,exclude_all_review_flags,0,3,pending,percent,paraphrase,verif_strict,,[],0,,,0,,,0,,
-tiered,exclude_all_review_flags,0,3,pending,percent,distractor,accuracy,,[],0,,,0,,,0,,
-tiered,exclude_all_review_flags,0,3,pending,percent,distractor,consistency,,[],0,,,0,,,0,,
-tiered,exclude_all_review_flags,0,3,pending,percent,distractor,verif_strict,,[],0,,,0,,,0,,
-tiered,flagged_only,0,3,pending,percent,paraphrase,accuracy,,[],0,,,0,,,0,,
-tiered,flagged_only,0,3,pending,percent,paraphrase,consistency,,[],0,,,0,,,0,,
-tiered,flagged_only,0,3,pending,percent,paraphrase,verif_strict,,[],0,,,0,,,0,,
-tiered,flagged_only,0,3,pending,percent,distractor,accuracy,,[],0,,,0,,,0,,
-tiered,flagged_only,0,3,pending,percent,distractor,consistency,,[],0,,,0,,,0,,
-tiered,flagged_only,0,3,pending,percent,distractor,verif_strict,,[],0,,,0,,,0,,
-sft,all,0,3,pending,percent,paraphrase,accuracy,,[],0,,,0,,,0,,
-sft,all,0,3,pending,percent,paraphrase,consistency,,[],0,,,0,,,0,,
-sft,all,0,3,pending,percent,paraphrase,verif_strict,,[],0,,,0,,,0,,
-sft,all,0,3,pending,percent,distractor,accuracy,,[],0,,,0,,,0,,
-sft,all,0,3,pending,percent,distractor,consistency,,[],0,,,0,,,0,,
-sft,all,0,3,pending,percent,distractor,verif_strict,,[],0,,,0,,,0,,
-sft,exclude_label_ambiguity,0,3,pending,percent,paraphrase,accuracy,,[],0,,,0,,,0,,
-sft,exclude_label_ambiguity,0,3,pending,percent,paraphrase,consistency,,[],0,,,0,,,0,,
-sft,exclude_label_ambiguity,0,3,pending,percent,paraphrase,verif_strict,,[],0,,,0,,,0,,
-sft,exclude_label_ambiguity,0,3,pending,percent,distractor,accuracy,,[],0,,,0,,,0,,
-sft,exclude_label_ambiguity,0,3,pending,percent,distractor,consistency,,[],0,,,0,,,0,,
-sft,exclude_label_ambiguity,0,3,pending,percent,distractor,verif_strict,,[],0,,,0,,,0,,
-sft,exclude_all_review_flags,0,3,pending,percent,paraphrase,accuracy,,[],0,,,0,,,0,,
-sft,exclude_all_review_flags,0,3,pending,percent,paraphrase,consistency,,[],0,,,0,,,0,,
-sft,exclude_all_review_flags,0,3,pending,percent,paraphrase,verif_strict,,[],0,,,0,,,0,,
-sft,exclude_all_review_flags,0,3,pending,percent,distractor,accuracy,,[],0,,,0,,,0,,
-sft,exclude_all_review_flags,0,3,pending,percent,distractor,consistency,,[],0,,,0,,,0,,
-sft,exclude_all_review_flags,0,3,pending,percent,distractor,verif_strict,,[],0,,,0,,,0,,
-sft,flagged_only,0,3,pending,percent,paraphrase,accuracy,,[],0,,,0,,,0,,
-sft,flagged_only,0,3,pending,percent,paraphrase,consistency,,[],0,,,0,,,0,,
-sft,flagged_only,0,3,pending,percent,paraphrase,verif_strict,,[],0,,,0,,,0,,
-sft,flagged_only,0,3,pending,percent,distractor,accuracy,,[],0,,,0,,,0,,
-sft,flagged_only,0,3,pending,percent,distractor,consistency,,[],0,,,0,,,0,,
-sft,flagged_only,0,3,pending,percent,distractor,verif_strict,,[],0,,,0,,,0,,
+answer,all,2,3,pending,percent,paraphrase,accuracy,200,"[170, 178]",2,0.75,0.3535533905932738,2,85.25,2.4748737341529186,2,97.99405155320555,0.3411685064548449
+answer,all,2,3,pending,percent,paraphrase,consistency,200,"[52, 0]",2,0.75,0.3535533905932738,2,12.5,17.67766952966369,1,96.15384615384616,
+answer,all,2,3,pending,percent,paraphrase,verif_strict,200,"[0, 0]",2,0.0,0.0,2,0.0,0.0,0,,
+answer,all,2,3,pending,percent,distractor,accuracy,200,"[170, 178]",2,-1.7500000000000002,2.474873734152917,2,82.75,2.4748737341529106,2,95.11896893588896,0.2476976827685827
+answer,all,2,3,pending,percent,distractor,consistency,200,"[52, 0]",2,-3.25,6.7175144212722016,2,6.75,9.545941546018392,1,51.92307692307693,
+answer,all,2,3,pending,percent,distractor,verif_strict,200,"[0, 0]",2,0.0,0.0,2,0.0,0.0,0,,
+answer,exclude_label_ambiguity,2,3,pending,percent,paraphrase,accuracy,136,"[114, 122]",2,0.0,2.0797258270192573,2,84.55882352941177,3.119588740528891,2,97.48346275524878,1.077844676528242
+answer,exclude_label_ambiguity,2,3,pending,percent,paraphrase,consistency,136,"[37, 0]",2,0.0,0.0,2,12.867647058823529,18.1976009864185,1,94.5945945945946,
+answer,exclude_label_ambiguity,2,3,pending,percent,paraphrase,verif_strict,136,"[0, 0]",2,0.0,0.0,2,0.0,0.0,0,,
+answer,exclude_label_ambiguity,2,3,pending,percent,distractor,accuracy,136,"[114, 122]",2,-1.102941176470588,2.5996572837740715,2,83.08823529411765,4.159451654038516,2,95.75783721599079,0.20336692009966711
+answer,exclude_label_ambiguity,2,3,pending,percent,distractor,consistency,136,"[37, 0]",2,-5.514705882352941,9.878697678341473,2,6.61764705882353,9.35876622158666,1,48.64864864864865,
+answer,exclude_label_ambiguity,2,3,pending,percent,distractor,verif_strict,136,"[0, 0]",2,0.0,0.0,2,0.0,0.0,0,,
+answer,exclude_all_review_flags,2,3,pending,percent,paraphrase,accuracy,126,"[106, 114]",2,-0.3968253968253968,1.6835875742536845,2,84.92063492063492,3.367175148507373,2,97.30221780867264,1.146912687128131
+answer,exclude_all_review_flags,2,3,pending,percent,paraphrase,consistency,126,"[35, 0]",2,0.0,0.0,2,13.095238095238097,18.51946331679053,1,94.28571428571428,
+answer,exclude_all_review_flags,2,3,pending,percent,paraphrase,verif_strict,126,"[0, 0]",2,0.0,0.0,2,0.0,0.0,0,,
+answer,exclude_all_review_flags,2,3,pending,percent,distractor,accuracy,126,"[106, 114]",2,-1.5873015873015872,2.244783432338246,2,83.33333333333334,4.489566864676492,2,95.44852697782191,0.23406381369961599
+answer,exclude_all_review_flags,2,3,pending,percent,distractor,consistency,126,"[35, 0]",2,-5.952380952380952,8.417937871268423,2,7.142857142857142,10.101525445522107,1,51.42857142857142,
+answer,exclude_all_review_flags,2,3,pending,percent,distractor,verif_strict,126,"[0, 0]",2,0.0,0.0,2,0.0,0.0,0,,
+answer,flagged_only,2,3,pending,percent,paraphrase,accuracy,74,"[64, 64]",2,2.7027027027027026,1.9110994086122908,2,85.8108108108108,0.9555497043061513,2,99.21875,1.1048543456039805
+answer,flagged_only,2,3,pending,percent,paraphrase,consistency,74,"[17, 0]",2,2.027027027027027,0.9555497043061454,2,11.486486486486488,16.244344973204473,1,100.0,
+answer,flagged_only,2,3,pending,percent,paraphrase,verif_strict,74,"[0, 0]",2,0.0,0.0,2,0.0,0.0,0,,
+answer,flagged_only,2,3,pending,percent,distractor,accuracy,74,"[64, 64]",2,-2.027027027027027,2.866649112918436,2,81.75675675675676,0.9555497043061434,2,94.53125,1.1048543456039805
+answer,flagged_only,2,3,pending,percent,distractor,consistency,74,"[17, 0]",2,1.3513513513513513,3.8221988172245815,2,6.081081081081082,8.599947338755308,1,52.94117647058824,
+answer,flagged_only,2,3,pending,percent,distractor,verif_strict,74,"[0, 0]",2,0.0,0.0,2,0.0,0.0,0,,
+conflict,all,2,3,pending,percent,paraphrase,accuracy,200,"[164, 164]",2,-0.25,1.0606601717798214,2,80.5,0.0,2,98.17073170731707,0.0
+conflict,all,2,3,pending,percent,paraphrase,consistency,200,"[138, 134]",2,-0.75,0.3535533905932738,2,65.0,2.1213203435596446,2,95.57646549859398,1.1318603030024763
+conflict,all,2,3,pending,percent,paraphrase,verif_strict,200,"[14, 0]",2,-0.75,1.0606601717798212,2,2.5,3.5355339059327378,1,71.42857142857143,
+conflict,all,2,3,pending,percent,distractor,accuracy,200,"[164, 164]",2,-0.5,0.7071067811865476,2,79.75000000000001,0.35355339059327406,2,97.2560975609756,0.4311626714552123
+conflict,all,2,3,pending,percent,distractor,consistency,200,"[138, 134]",2,-2.25,1.0606601717798212,2,61.74999999999999,1.7677669529663704,2,90.80142764438676,0.711236541751549
+conflict,all,2,3,pending,percent,distractor,verif_strict,200,"[14, 0]",2,0.0,0.0,2,2.5,3.5355339059327378,1,71.42857142857143,
+conflict,exclude_label_ambiguity,2,3,pending,percent,paraphrase,accuracy,136,"[116, 115]",2,-0.3676470588235294,1.559794370264443,2,83.45588235294117,0.5199314567548124,2,98.27211394302849,1.2138489722017978
+conflict,exclude_label_ambiguity,2,3,pending,percent,paraphrase,consistency,136,"[103, 95]",2,-0.7352941176470588,0.0,2,69.85294117647058,4.159451654038516,2,95.95298926928973,0.231245958078383
+conflict,exclude_label_ambiguity,2,3,pending,percent,paraphrase,verif_strict,136,"[9, 0]",2,-0.7352941176470588,1.0398629135096287,2,2.5735294117647056,3.6395201972837,1,77.77777777777779,
+conflict,exclude_label_ambiguity,2,3,pending,percent,distractor,accuracy,136,"[116, 115]",2,-0.7352941176470588,1.0398629135096287,2,83.08823529411765,0.0,2,97.83733133433283,0.5989735103004478
+conflict,exclude_label_ambiguity,2,3,pending,percent,distractor,consistency,136,"[103, 95]",2,-3.308823529411765,2.5996572837740715,2,66.54411764705883,2.59965728377407,2,91.46142054164538,1.6548538874984062
+conflict,exclude_label_ambiguity,2,3,pending,percent,distractor,verif_strict,136,"[9, 0]",2,0.0,0.0,2,2.5735294117647056,3.6395201972837,1,77.77777777777779,
+conflict,exclude_all_review_flags,2,3,pending,percent,paraphrase,accuracy,126,"[109, 106]",2,-0.3968253968253968,1.6835875742536845,2,83.73015873015873,0.5611958580845595,2,98.15215509780163,1.2790835837630952
+conflict,exclude_all_review_flags,2,3,pending,percent,paraphrase,consistency,126,"[98, 88]",2,0.0,0.0,2,71.42857142857143,5.611958580845611,2,96.76484230055658,0.24597870403056626
+conflict,exclude_all_review_flags,2,3,pending,percent,paraphrase,verif_strict,126,"[9, 0]",2,-0.7936507936507936,1.122391716169123,2,2.7777777777777777,3.9283710065919304,1,77.77777777777779,
+conflict,exclude_all_review_flags,2,3,pending,percent,distractor,accuracy,126,"[109, 106]",2,-0.3968253968253968,1.6835875742536845,2,83.73015873015873,0.5611958580845595,2,98.15215509780163,1.2790835837630952
+conflict,exclude_all_review_flags,2,3,pending,percent,distractor,consistency,126,"[98, 88]",2,-2.380952380952381,3.367175148507369,2,68.25396825396825,3.367175148507373,2,92.56725417439704,2.4761856205744155
+conflict,exclude_all_review_flags,2,3,pending,percent,distractor,verif_strict,126,"[9, 0]",2,0.0,0.0,2,2.7777777777777777,3.9283710065919304,1,77.77777777777779,
+conflict,flagged_only,2,3,pending,percent,paraphrase,accuracy,74,"[55, 58]",2,0.0,0.0,2,75.0,0.9555497043061513,2,98.27586206896552,2.4382992454708505
+conflict,flagged_only,2,3,pending,percent,paraphrase,consistency,74,"[40, 46]",2,-2.027027027027027,0.9555497043061454,2,54.054054054054056,3.8221988172245815,2,93.15217391304347,2.6132207130807195
+conflict,flagged_only,2,3,pending,percent,paraphrase,verif_strict,74,"[5, 0]",2,-0.6756756756756757,0.9555497043061454,2,2.027027027027027,2.866649112918436,1,60.0,
+conflict,flagged_only,2,3,pending,percent,distractor,accuracy,74,"[55, 58]",2,-0.6756756756756757,0.9555497043061454,2,72.97297297297297,1.9110994086122868,2,95.59561128526646,1.0861514820733786
+conflict,flagged_only,2,3,pending,percent,distractor,consistency,74,"[40, 46]",2,-2.027027027027027,2.866649112918436,2,50.67567567567568,0.9555497043061434,2,87.55434782608695,6.9942083791278105
+conflict,flagged_only,2,3,pending,percent,distractor,verif_strict,74,"[5, 0]",2,0.0,0.0,2,2.027027027027027,2.866649112918436,1,60.0,
+tiered,all,2,3,pending,percent,paraphrase,accuracy,200,"[177, 100]",2,0.75,1.0606601717798212,2,69.0,26.870057685088806,2,99.7175141242938,0.3994953566025655
+tiered,all,2,3,pending,percent,paraphrase,consistency,200,"[131, 53]",2,-0.75,0.3535533905932738,2,44.25,27.22361107568208,2,95.6430937635028,1.843386538884701
+tiered,all,2,3,pending,percent,paraphrase,verif_strict,200,"[72, 25]",2,0.5,2.121320343559643,2,23.25,16.617009357883866,2,94.61111111111111,3.692668746196411
+tiered,all,2,3,pending,percent,distractor,accuracy,200,"[177, 100]",2,-1.25,1.7677669529663689,2,67.0,24.041630560342615,2,97.45762711864407,3.5954582094231213
+tiered,all,2,3,pending,percent,distractor,consistency,200,"[131, 53]",2,-2.2500000000000004,1.767766952966369,2,40.25,25.809397513308983,2,86.16592251188247,4.450607278964731
+tiered,all,2,3,pending,percent,distractor,verif_strict,200,"[72, 25]",2,-2.25,0.3535533905932738,2,20.0,15.556349186104047,2,79.05555555555556,9.978062356743509
+tiered,exclude_label_ambiguity,2,3,pending,percent,paraphrase,accuracy,136,"[122, 68]",2,1.4705882352941175,2.0797258270192573,2,69.85294117647058,28.07629866475998,2,100.0,0.0
+tiered,exclude_label_ambiguity,2,3,pending,percent,paraphrase,consistency,136,"[93, 37]",2,-0.7352941176470589,2.0797258270192573,2,45.955882352941174,29.636093035024413,2,94.87067712874165,4.2126384813496704
+tiered,exclude_label_ambiguity,2,3,pending,percent,paraphrase,verif_strict,136,"[52, 18]",2,1.102941176470588,2.5996572837740715,2,25.36764705882353,18.1976009864185,2,97.22222222222221,3.9283710065919326
+tiered,exclude_label_ambiguity,2,3,pending,percent,distractor,accuracy,136,"[122, 68]",2,-1.8382352941176472,2.599657283774072,2,66.91176470588236,23.91684701072146,2,96.72131147540983,4.63676577827244
+tiered,exclude_label_ambiguity,2,3,pending,percent,distractor,consistency,136,"[93, 37]",2,-2.941176470588235,2.0797258270192573,2,41.911764705882355,27.036435751250348,2,86.51554780587038,3.863297729237748
+tiered,exclude_label_ambiguity,2,3,pending,percent,distractor,verif_strict,136,"[52, 18]",2,-2.205882352941176,1.0398629135096287,2,21.323529411764707,15.597943702644432,2,81.19658119658119,4.834918161959298
+tiered,exclude_all_review_flags,2,3,pending,percent,paraphrase,accuracy,126,"[114, 63]",2,1.1904761904761905,1.6835875742536845,2,70.23809523809523,28.62098876231264,2,100.0,0.0
+tiered,exclude_all_review_flags,2,3,pending,percent,paraphrase,consistency,126,"[88, 36]",2,-0.3968253968253968,2.8059792904228074,2,47.61904761904761,30.30457633656632,2,95.26515151515152,5.089026076721368
+tiered,exclude_all_review_flags,2,3,pending,percent,paraphrase,verif_strict,126,"[51, 17]",2,1.1904761904761905,2.8059792904228074,2,26.58730158730159,19.641855032959654,2,97.05882352941177,4.159451654038516
+tiered,exclude_all_review_flags,2,3,pending,percent,distractor,accuracy,126,"[114, 63]",2,-2.7777777777777777,3.9283710065919304,2,67.06349206349206,24.131421897636145,2,96.49122807017544,4.962152850431912
+tiered,exclude_all_review_flags,2,3,pending,percent,distractor,consistency,126,"[88, 36]",2,-3.968253968253968,3.367175148507369,2,42.85714285714286,26.937401188058956,2,85.98484848484848,3.749808688110476
+tiered,exclude_all_review_flags,2,3,pending,percent,distractor,verif_strict,126,"[51, 17]",2,-3.1746031746031744,2.244783432338246,2,22.22222222222222,16.835875742536846,2,80.3921568627451,5.545935538718023
+tiered,flagged_only,2,3,pending,percent,paraphrase,accuracy,74,"[63, 37]",2,0.0,0.0,2,66.89189189189189,23.888742607653633,2,99.20634920634922,1.122391716169127
+tiered,flagged_only,2,3,pending,percent,paraphrase,consistency,74,"[43, 17]",2,-1.3513513513513513,3.8221988172245815,2,38.513513513513516,21.977643199041346,2,96.51162790697674,4.933303124557309
+tiered,flagged_only,2,3,pending,percent,paraphrase,verif_strict,74,"[21, 8]",2,-0.6756756756756757,0.9555497043061454,2,17.567567567567565,11.466596451673743,2,88.98809523809523,2.104484467817106
+tiered,flagged_only,2,3,pending,percent,distractor,accuracy,74,"[63, 37]",2,1.3513513513513513,1.9110994086122908,2,66.89189189189189,23.888742607653633,2,99.20634920634922,1.122391716169127
+tiered,flagged_only,2,3,pending,percent,distractor,consistency,74,"[43, 17]",2,0.6756756756756757,0.9555497043061454,2,35.810810810810814,23.88874260765363,2,86.52530779753762,5.9006174627057995
+tiered,flagged_only,2,3,pending,percent,distractor,verif_strict,74,"[21, 8]",2,-0.6756756756756757,4.777748521530727,2,16.216216216216218,13.377695860286032,2,76.48809523809523,19.782153997480794
+sft,all,3,3,complete,percent,paraphrase,accuracy,200,"[188, 182, 193]",3,-0.16666666666666669,1.7559422921421233,3,92.16666666666666,2.254624876411443,3,98.2336334888424,0.5786986527607214
+sft,all,3,3,complete,percent,paraphrase,consistency,200,"[155, 152, 159]",3,-1.3333333333333333,1.5275252316519468,3,74.5,1.7320508075688787,3,95.92521702918282,0.971578400213001
+sft,all,3,3,complete,percent,paraphrase,verif_strict,200,"[99, 100, 101]",3,-0.5,0.8660254037844386,3,48.0,1.9999999999999991,3,95.97973130646398,3.040354701714623
+sft,all,3,3,complete,percent,distractor,accuracy,200,"[188, 182, 193]",3,-2.891205793294678e-17,2.29128784747792,3,91.83333333333333,2.0816659994661344,3,97.88236512688061,0.8587842745629419
+sft,all,3,3,complete,percent,distractor,consistency,200,"[155, 152, 159]",3,-5.5,2.29128784747792,3,69.83333333333333,0.28867513459481314,3,89.94008784387424,1.7305257731874863
+sft,all,3,3,complete,percent,distractor,verif_strict,200,"[99, 100, 101]",3,-4.5,0.5000000000000001,3,43.833333333333336,1.7559422921421246,3,87.65906590659066,3.109861801008507
+sft,exclude_label_ambiguity,3,3,complete,percent,paraphrase,accuracy,136,"[129, 123, 131]",3,0.24509803921568626,2.246360634782275,3,91.91176470588235,2.6511406437235245,3,97.91944200287023,0.3940447884389008
+sft,exclude_label_ambiguity,3,3,complete,percent,paraphrase,consistency,136,"[111, 106, 109]",3,-0.7352941176470588,1.9454053757827872,3,76.7156862745098,1.5306367643133336,3,96.01739527306431,0.4549519373310522
+sft,exclude_label_ambiguity,3,3,complete,percent,paraphrase,verif_strict,136,"[77, 79, 75]",3,-0.7352941176470588,0.7352941176470588,3,54.41176470588235,1.470588235294118,3,96.12523060624326,2.5809549296246104
+sft,exclude_label_ambiguity,3,3,complete,percent,distractor,accuracy,136,"[129, 123, 131]",3,0.49019607843137253,3.061273528626666,3,92.15686274509804,2.1226112837853877,3,98.19438971950521,1.1418109439825979
+sft,exclude_label_ambiguity,3,3,complete,percent,distractor,consistency,136,"[111, 106, 109]",3,-4.901960784313726,4.669744824327855,3,73.0392156862745,3.3961780540566227,3,91.45227969877442,5.008432468049283
+sft,exclude_label_ambiguity,3,3,complete,percent,distractor,verif_strict,136,"[77, 79, 75]",3,-4.166666666666667,1.8504496164879285,3,50.49019607843137,4.181059340498037,3,89.09434306902662,5.128863193164877
+sft,exclude_all_review_flags,3,3,complete,percent,paraphrase,accuracy,126,"[121, 115, 121]",3,-0.26455026455026454,1.997310697161574,3,92.32804232804233,2.2910724967842278,3,97.76739729308899,0.42735952372642183
+sft,exclude_all_review_flags,3,3,complete,percent,paraphrase,consistency,126,"[104, 98, 101]",3,-0.7936507936507936,2.0998026278290403,3,76.98412698412699,1.5873015873015872,3,96.05689572096927,0.873362303671699
+sft,exclude_all_review_flags,3,3,complete,percent,paraphrase,verif_strict,126,"[72, 74, 69]",3,-0.7936507936507936,0.7936507936507936,3,54.4973544973545,1.6521158725921692,3,95.85074204639422,2.7488213196122233
+sft,exclude_all_review_flags,3,3,complete,percent,distractor,accuracy,126,"[121, 115, 121]",3,0.5291005291005291,3.3042317451843375,3,92.85714285714286,2.380952380952378,3,98.33273445921668,1.4191633552999525
+sft,exclude_all_review_flags,3,3,complete,percent,distractor,consistency,126,"[104, 98, 101]",3,-5.026455026455026,4.6503692675256465,3,73.28042328042328,3.6657159948547666,3,91.47451440591469,5.401224882850745
+sft,exclude_all_review_flags,3,3,complete,percent,distractor,verif_strict,126,"[72, 74, 69]",3,-4.497354497354497,1.8328579974273833,3,50.52910052910053,4.512889446886769,3,88.73765069417243,5.081240699263509
+sft,flagged_only,3,3,complete,percent,paraphrase,accuracy,74,"[67, 67, 72]",3,0.0,1.3513513513513513,3,91.89189189189189,3.5753396095467433,3,99.0395245992261,0.8334089605928536
+sft,flagged_only,3,3,complete,percent,paraphrase,consistency,74,"[51, 54, 58]",3,-2.2522522522522523,2.0642232860161442,3,70.27027027027027,5.405405405405405,3,95.65522249768362,1.3376899933130613
+sft,flagged_only,3,3,complete,percent,paraphrase,verif_strict,74,"[27, 26, 32]",3,0.0,1.3513513513513513,3,36.93693693693694,5.461421465307273,3,96.24881291547959,3.704616733103424
+sft,flagged_only,3,3,complete,percent,distractor,accuracy,74,"[67, 67, 72]",3,-0.9009009009009009,0.7802030664724673,3,90.09009009009009,3.901015332362335,3,97.0840243228303,0.11968289162305461
+sft,flagged_only,3,3,complete,percent,distractor,consistency,74,"[51, 54, 58]",3,-6.306306306306307,3.9010153323623364,3,63.96396396396396,6.6660579220489815,3,87.03202864798537,5.057434121655167
+sft,flagged_only,3,3,complete,percent,distractor,verif_strict,74,"[27, 26, 32]",3,-4.504504504504505,2.0642232860161442,3,32.432432432432435,5.890403977757667,3,84.29190408357074,5.496171684390422
 sft_answer,all,0,3,pending,percent,paraphrase,accuracy,,[],0,,,0,,,0,,
 sft_answer,all,0,3,pending,percent,paraphrase,consistency,,[],0,,,0,,,0,,
 sft_answer,all,0,3,pending,percent,paraphrase,verif_strict,,[],0,,,0,,,0,,

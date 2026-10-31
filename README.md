@@ -25,7 +25,7 @@ TRIP 每道题给出两段相近的故事，其中一段被标注为不合理。
 - [Overleaf 上传包](final_paper/downloads/CSE595_Group2_FinalPaper_Overleaf.zip)
 - [论文源码](final_paper/main.tex) · [最终实验与复现说明](docs/FINAL_STUDY.md)
 
-Overleaf 新项目地址和个人分工映射尚待补充；原 proposal 工程未修改。
+[独立 Overleaf 论文项目](https://www.overleaf.com/project/6ae65207374fe1802dbdf3c5)；按小组要求保留 A–D 分工，原 proposal 工程保持独立。
 <!-- final-study:end -->
 
 ## 实验收尾报告 · 2026-10-31

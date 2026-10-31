@@ -101,7 +101,7 @@ def final_text(root, paper):
         lines.append('| ' + labels[method] + ' | ' + ' | '.join(cells) + ' |')
     lines += ['', f'完整解释奖励相对答案奖励的 V 差为 **{v-a:+.2f} 个百分点**。SFT 继续训练前后 V 为 **{s:.2f}% → {sr:.2f}%**。', '',
               'V 是本项目固定评分器的通过率。旧并行通信存在问题的 RL 运行未混入此表；逐条语义审阅仍标记为助手审阅。', '',
-              '论文为独立文档，proposal 保持独立。实验完成不等于已提交课程作业；成员分工署名及提交前通读由小组确认。', '']
+              '论文为独立文档，proposal 保持独立。分工按小组要求保留 A–D；最终提交前由小组共同通读。', '']
     (root / 'results/final/README_section.md').write_text('\n'.join(lines))
 
 
@@ -172,7 +172,8 @@ def main():
     marker = dict(status='draft_partial_results' if args.preview else 'results_complete_manuscript_draft',
                   built_at_utc=dt.datetime.now(dt.timezone.utc).isoformat(), main_text_pages=pages,
                   source_zip=str(package) if package else None, proposal_modified=False,
-                  submitted=False, individual_role_mapping_confirmed=False)
+                  submitted=False, individual_role_mapping_confirmed=False,
+                  contribution_policy='A-D work packages retained at the group request')
     if package:
         marker.update(pdf_sha256=sha(paper / 'main.pdf'), zip_sha256=sha(package),
                       source_files={str(p.relative_to(paper)): sha(p) for p in paper_sources(paper)})

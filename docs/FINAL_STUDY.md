@@ -1,6 +1,6 @@
 # 最终实验与独立论文
 
-论文源码位于 [`final_paper/`](../final_paper/main.tex)，与 proposal 分开。作者为 Annie Huang、Chengxuan Chen、Harry Jieliang Liuson、Shiping Gao，Group 2。老师要求正文最多 11 页，参考文献和附录不计入；不需要凑满 11 页。
+论文源码位于 [`final_paper/`](../final_paper/main.tex)，与 proposal 分开。共享编辑使用[独立 Overleaf 论文项目](https://www.overleaf.com/project/6ae65207374fe1802dbdf3c5)。作者为 Annie Huang、Chengxuan Chen、Harry Jieliang Liuson、Shiping Gao，Group 2。老师要求正文最多 11 页，参考文献和附录不计入；不需要凑满 11 页。
 
 ## 为什么还要补跑
 
@@ -64,7 +64,8 @@ python scripts/analyze_final_challenge.py \
 - 打开 `final_paper/main.tex`；正文按任务分在 `sections/` 中。
 - A/B：`ab_results.tex`；C：`c_retention.tex`；D：`d_robustness.tex`。
 - `generated/`、`tables/`、`figures/` 由统计脚本生成。修改正文即可，不要手改表格里的分数。
-- 用 `final_paper/downloads/CSE595_Group2_FinalPaper_Overleaf.zip` 创建独立 Overleaf 项目，主文件选择 `main.tex`，使用 pdfLaTeX。
-- 最终提交前确认每位成员实际负责的工作，填写 `sections/work_division.tex`，共同通读结果和结论。
+- 独立 Overleaf 项目已建立；主文件为 `main.tex`，使用 pdfLaTeX。下载目录中的 ZIP 是可单独编译的源码备份。
+- 分工按小组要求保留 A–D，写在 `sections/work_division.tex`。最终提交前共同通读结果和结论。
+- 后续同步会先拉回 Overleaf 上修改的正文，再生成最终结果表；自动上传仅更新 `generated/`、`tables/`、`figures/`。如果生成文件也被手工改过，同步会停止并保留双方内容。
 
 此仓库中的 PDF 是论文草稿；同步到 GitHub 或 Overleaf 不代表已经提交 Canvas/OpenReview。逐条语义审阅由助手完成，尚未被写成同学签署的真人审核。
