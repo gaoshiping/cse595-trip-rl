@@ -1,0 +1,19 @@
+{
+  "recorded_at_utc": "2026-10-31T05:25:17.890402+00:00",
+  "confirmed_issue": "Independent Ray clusters reused VERL_RAY_JOB_ID=01000000 and the same IPC paths. tiered_s3 reported a malformed IPC message; tiered_s3 and sft_answer_s2 stopped advancing at the same time.",
+  "affected_stalled_runs": [
+    "formal_tiered_s3",
+    "formal_sft_answer_s2"
+  ],
+  "recovery": "Preserved logs; checkpoint 50 containers verified; resumed metrics archive records post-checkpoint replay.",
+  "fix": "Sender/receiver socket addresses are namespaced by each job RAY_TMPDIR. Existing model, data, reward and optimizer settings unchanged.",
+  "completed_results_status": "Preserved, with pre-fix concurrent RL comparisons pending reproducibility checks. Exposure does not prove that completed runs received wrong weights.",
+  "evidence_limits": "Completed runs showed no logged IPC transfer failure or unusually large sustained rollout-policy probability mismatch. Protocol lacks per-message run identity, so silent cross-run delivery cannot be excluded from logs alone.",
+  "unaffected_scope": "SFT training and independent single-model evaluations do not use the affected RL weight-transfer protocol. Their scores remain measurements of those frozen models; this does not certify the provenance of earlier RL training.",
+  "additional_checks": [
+    "ipc_check_answer_s1",
+    "ipc_check_conflict_s1",
+    "ipc_check_tiered_s1"
+  ],
+  "comparison_rule": "Compare each verification against its original seed-1 run; do not count verification reruns as additional random seeds."
+}

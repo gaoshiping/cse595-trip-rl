@@ -40,6 +40,8 @@ python scripts/validate_challenge.py
 
 ## 先看已有结果
 
+2026-10-31 更新：发现并修复了并行 RL 的通信地址冲突，正在做同种子复跑核对。现有 RL 方法比较暂作为待复核结果；SFT 训练不使用这一通信机制。见[运行问题与复核安排](reports/runtime_integrity_note.txt)。
+
 - [结果快照说明](reports/README.md)：快照时间、已完成范围、文件位置。
 - `reports/pilot/`：已有训练曲线、错误分类和真实输出案例。
 - `reports/formal/method_comparison.csv`：不同方法的完整开发集结果。

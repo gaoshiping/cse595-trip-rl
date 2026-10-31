@@ -32,6 +32,8 @@ source scripts/env.sh
 
 `scripts/env.sh` 使用当前激活环境中的 Python，支持提前设置 `PY` 覆盖解释器。模型默认使用 Hugging Face 的缓存位置，也可以设置 `HF_HOME`。首次运行默认允许下载模型；已经缓存齐全后，可用 `HF_HUB_OFFLINE=1` 离线运行。
 
+并行 RL 需要每个实验使用独立的 `RAY_TMPDIR`，训练入口会自动设置。`sitecustomize.py` 根据这个目录给权重传输地址加入命名空间，避免独立 Ray 集群重复使用相同 job ID 时互相干扰。使用自己的启动脚本时，也应为每个并行任务分别设置该变量。
+
 先运行 [B 指南](B_REWARDS.md)中的两步训练检查，或 [D 指南](D_CHALLENGE.md)中的 5 对样本评测，确认环境正常后再运行完整实验。
 
 ## 服务器目录与 GitHub
