@@ -15,5 +15,16 @@
     "ipc_check_conflict_s1",
     "ipc_check_tiered_s1"
   ],
-  "comparison_rule": "Compare each verification against its original seed-1 run; do not count verification reruns as additional random seeds."
+  "comparison_rule": "Compare each verification against its original seed-1 run; do not count verification reruns as additional random seeds.",
+  "independent_export_check": "reports/rechecks/sft_answer_s1_comparison.json",
+  "recovery_verified_at_utc": "2026-10-31T05:35:36.570968+00:00",
+  "recovery_verified_steps": {
+    "formal_tiered_s3": 54,
+    "formal_sft_answer_s2": 54,
+    "formal_sft_answer_s3": 127
+  },
+  "observed_distinct_socket_namespaces": {
+    "formal_tiered_s3": "ns-a385d81f3de6a95b",
+    "formal_sft_answer_s2": "ns-03269c9499f335e5"
+  }
 }

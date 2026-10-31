@@ -1,0 +1,21 @@
+{
+  "at_utc": "2026-10-31T05:34:02.559569+00:00",
+  "run": "formal_sft_answer_s1",
+  "n": 644,
+  "original": {
+    "accuracy": 0.9301242236024845,
+    "consistency": 0.7732919254658385,
+    "verif_strict": 0.5077639751552795
+  },
+  "independent_export_evaluation": {
+    "accuracy": 0.9316770186335404,
+    "consistency": 0.7732919254658385,
+    "verif_strict": 0.5062111801242236
+  },
+  "difference_percentage_points": {
+    "accuracy": 0.15527950310558758,
+    "consistency": 0.0,
+    "verif_strict": -0.15527950310558758
+  },
+  "note": "Independent loading of the exported model reproduces aggregate scores within one input equivalent out of 644. Different batching/engines can change individual generations. This checks current exported-model performance, not whether earlier training traffic was isolated."
+}
