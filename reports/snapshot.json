@@ -1,215 +1,767 @@
 {
-  "snapshot_at_utc": "2026-10-30T23:09:44.372488+00:00",
-  "challenge_models": [
-    "answer_s1",
-    "answer_s2",
-    "answer_s3",
-    "base",
-    "conflict_s1",
-    "conflict_s3",
-    "sft_s1",
-    "sft_s2",
-    "sft_s3"
-  ],
-  "challenge_evaluations_complete": 9,
-  "challenge_evaluations_planned": 16,
+  "snapshot_at_utc": "2026-10-31T14:09:29.439964+00:00",
+  "primary_training_completed": 15,
+  "post_fix_training_completed": 3,
+  "historical_challenge_models": 16,
+  "post_fix_challenge_models": 3,
+  "challenge_prediction_rows": 13680,
+  "development_final_rows_audited": 11592,
+  "independent_C_export_checks": 3,
+  "assistant_review_A_rows": 120,
+  "assistant_review_D_pairs": 360,
+  "assistant_review_only": true,
   "test_used": false,
+  "scope": "Completed-result snapshot. Historical RL and post-fix single-seed runs are separate evidence groups.",
   "files": [
     {
       "file": "reports/pilot/main_pilot_dynamics.png",
       "source": "results/formal/analysis_a/main_pilot_dynamics.png",
+      "source_sha256": "e78232bdb483e4c1b394feadcbe69041574140c24c483f7e7059204719b9b39a",
       "sha256": "e78232bdb483e4c1b394feadcbe69041574140c24c483f7e7059204719b9b39a"
     },
     {
       "file": "reports/pilot/main_pilot_dynamics.pdf",
       "source": "results/formal/analysis_a/main_pilot_dynamics.pdf",
-      "sha256": "baaee61429e31f697c4362b0e1e9a768479531f69cdafc32223c5e578cc7dd2a"
+      "source_sha256": "869fa04cfaedbd3ca4d4ac221d9ae4a403147f342ede7c885263d7adb267b0a8",
+      "sha256": "869fa04cfaedbd3ca4d4ac221d9ae4a403147f342ede7c885263d7adb267b0a8"
+    },
+    {
+      "file": "reports/pilot/all_pilot_learning_curves.png",
+      "source": "results/formal/analysis_a/all_pilot_learning_curves.png",
+      "source_sha256": "89f36080cecb122c874e8c2cbb94d878de3d2583236ec277ce92309f877536ae",
+      "sha256": "89f36080cecb122c874e8c2cbb94d878de3d2583236ec277ce92309f877536ae"
     },
     {
       "file": "reports/pilot/final_error_breakdown.png",
       "source": "results/formal/analysis_a/final_error_breakdown.png",
-      "sha256": "cf0afb32fd975921977904618effca4730dfefeecd500a75ece9497494912315"
+      "source_sha256": "d433f0f9f0195e6bb942bb7ff3651863dffb9cd3507410f0cacab77c5b83783d",
+      "sha256": "d433f0f9f0195e6bb942bb7ff3651863dffb9cd3507410f0cacab77c5b83783d"
     },
     {
       "file": "reports/pilot/final_error_breakdown.pdf",
       "source": "results/formal/analysis_a/final_error_breakdown.pdf",
-      "sha256": "4d41475727fb44af604f139d18be429ddd7437dbcf44df53bb723e03a41c6c42"
+      "source_sha256": "aa97292bc5ecb0840122fd3a3397aaadb368760f32c5493f42237db7e9cd1f28",
+      "sha256": "aa97292bc5ecb0840122fd3a3397aaadb368760f32c5493f42237db7e9cd1f28"
     },
     {
       "file": "reports/pilot/final_summary.csv",
       "source": "results/formal/analysis_a/final_summary.csv",
-      "sha256": "02549b0ec799c4537d8650a6995b4facfbed3c9e0df035dc09d91c8a37a6d244"
+      "source_sha256": "3d06f122ab4b54ac0f288a0682fc36556026b8f662b198b263d385b9631fd670",
+      "sha256": "3d06f122ab4b54ac0f288a0682fc36556026b8f662b198b263d385b9631fd670"
     },
     {
       "file": "reports/pilot/learning_curves.csv",
       "source": "results/formal/analysis_a/learning_curves.csv",
-      "sha256": "bd62eb7dcf6d9dc19f3fad5bbd636ea1a2a7d6414adfccd03059e3b3e5521f4c"
+      "source_sha256": "768c7ee93acc59b4dc199727e8672be2bdfd83a10025b81c78dca0bd5047bb89",
+      "sha256": "768c7ee93acc59b4dc199727e8672be2bdfd83a10025b81c78dca0bd5047bb89"
     },
     {
       "file": "reports/pilot/results_report_zh.txt",
       "source": "results/formal/analysis_a/results_report_zh.txt",
-      "sha256": "be55634b24d0c65e5aa128a002d825c5efef72e09f86fede65704ea2ce357edb"
+      "source_sha256": "35064efe55ff2498f29783a2cdf82ede2f62565142827cf26b3924a9fea4c158",
+      "sha256": "800b31591f985668923f6b5fde45e3119c4e67d191f04a151642c1cf2639b54b",
+      "change": "Removed the personal experiment checkout prefix where present. Updated historical report completion wording and links; numerical results unchanged. Scores and actual model text unchanged."
     },
     {
       "file": "reports/pilot/before_after_examples.txt",
       "source": "results/formal/analysis_a/before_after_examples.txt",
+      "source_sha256": "4d8bc7181d95011938b76a805cf27a91af6e1559e43c83c647cfdd1d18593a33",
       "sha256": "2c817b3ae68f494c6184d959aeaf289cfbd5964d9f2105fd592c6f22ffff2e51",
-      "change": "Removed an extra trailing blank line; example text unchanged."
+      "change": "Removed the personal experiment checkout prefix where present. Removed extra blank line at the end; example content unchanged. Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/pilot/completion.json",
+      "source": "results/formal/analysis_a/completion.json",
+      "source_sha256": "8d2a65410d0a19956c5ab89c443aabd67f4fa86ab26784c4594e572ad18aa5b9",
+      "sha256": "8d2a65410d0a19956c5ab89c443aabd67f4fa86ab26784c4594e572ad18aa5b9"
     },
     {
       "file": "reports/formal/method_comparison.csv",
       "source": "results/formal/method_comparison.csv",
-      "sha256": "41a7a86733073546a7d54b977538f4f6be5d91408769a22c7fb1e97de18a5176"
+      "source_sha256": "d03d75cbebda7be23868c74cc621300fac72d6e6acbf313de88ecb0cfbc5f933",
+      "sha256": "d03d75cbebda7be23868c74cc621300fac72d6e6acbf313de88ecb0cfbc5f933"
     },
     {
       "file": "reports/formal/run_comparison.csv",
       "source": "results/formal/run_comparison.csv",
-      "sha256": "525acf8bb9ed58bf2197ca55b0352e786798ce3603e156a8886b031aababed5a"
+      "source_sha256": "5893fd9b16b55cdf8eb66bbb9dd2fe06ca966693901a6b2bcd572446dd486d63",
+      "sha256": "5893fd9b16b55cdf8eb66bbb9dd2fe06ca966693901a6b2bcd572446dd486d63"
     },
     {
-      "file": "reports/sft/seed1_findings_zh.txt",
-      "source": "results/formal/sft_setup/seed1_findings_zh.txt",
-      "sha256": "12551209d8bbe303357752f5dee0734095cbf78f5f0b73e00ac11fb2e4234e05"
+      "file": "reports/formal/runtime_verification.csv",
+      "source": "results/formal/runtime_verification.csv",
+      "source_sha256": "5365c2f313f5fa14e107cff1936af55ee8d7d4c26eb9a2c0e4e4217b4e47b517",
+      "sha256": "5365c2f313f5fa14e107cff1936af55ee8d7d4c26eb9a2c0e4e4217b4e47b517"
     },
     {
       "file": "reports/sft/retention_summary.csv",
       "source": "results/formal/sft_setup/retention_summary.csv",
-      "sha256": "d9a0621fbf4b067acaf692c4ad77e3cced018ba554e71b414d53499abf97e7f3"
-    },
-    {
-      "file": "reports/sft/retention_summary.json",
-      "source": "results/formal/sft_setup/retention_summary.json",
-      "sha256": "ac34a6bd36c5a34e654e16e5b1b7980277ae00dbdc28a7e00fcfa6585a4b00e0"
+      "source_sha256": "873abb0e6762307af0e344a5aa6f2a78e06a83d3755b9a467db5d8302713da17",
+      "sha256": "873abb0e6762307af0e344a5aa6f2a78e06a83d3755b9a467db5d8302713da17"
     },
     {
       "file": "reports/sft/retention_curves.csv",
       "source": "results/formal/sft_setup/retention_curves.csv",
-      "sha256": "f25fdfd289b81d3e7515bcfc0105bc96d8262603bccdb3d64646e8595a1212bb"
+      "source_sha256": "6c473a5ee6889f66d560d1f52bf567c9132db91c365e59e478ae08aa5325b87b",
+      "sha256": "6c473a5ee6889f66d560d1f52bf567c9132db91c365e59e478ae08aa5325b87b"
     },
     {
-      "file": "reports/challenge/aggregate_context.csv",
-      "source": "results/formal/challenge_analysis/aggregate_context.csv",
-      "sha256": "58ea9898043269aded1c02775106f770ae281344550e41d2ffe4bfa0f8068eae"
+      "file": "reports/sft/retention_summary.json",
+      "source": "results/formal/sft_setup/retention_summary.json",
+      "source_sha256": "b407b22a2afcea1cfc5cb3f247b30777bcc1c158c1fe71bbde14bed7bf05c7cd",
+      "sha256": "b407b22a2afcea1cfc5cb3f247b30777bcc1c158c1fe71bbde14bed7bf05c7cd"
     },
     {
-      "file": "reports/challenge/aggregate_retention.csv",
-      "source": "results/formal/challenge_analysis/aggregate_retention.csv",
-      "sha256": "6c34d457df271a66cb54631e10f52fee58e80d4c0b90d884f2429dfe03efea1e"
+      "file": "reports/sft/retention_seed1_findings_zh.txt",
+      "source": "results/formal/sft_setup/retention_seed1_findings_zh.txt",
+      "source_sha256": "8646ecd75898bdbc024d2418d921ddf556db4bde50b8cf1482d3ec7ca567c4bc",
+      "sha256": "8646ecd75898bdbc024d2418d921ddf556db4bde50b8cf1482d3ec7ca567c4bc"
     },
     {
-      "file": "reports/challenge/aggregate_runs.csv",
-      "source": "results/formal/challenge_analysis/aggregate_runs.csv",
-      "sha256": "7fea198b59c5b3997db089d4f59dd9fc129c9d548547695220e9cbccb870101f",
-      "change": "Source links point to the repository snapshot summaries."
+      "file": "reports/runtime_integrity_note.json",
+      "source": "results/formal/runtime_integrity_note.json",
+      "source_sha256": "55f80fc74dc3917f7bc6ebec1515695b914cb8606a658387233bae93603f2c06",
+      "sha256": "55f80fc74dc3917f7bc6ebec1515695b914cb8606a658387233bae93603f2c06"
+    },
+    {
+      "file": "reports/runtime_integrity_note.txt",
+      "source": "results/formal/runtime_integrity_note.txt",
+      "source_sha256": "002137b4e6cf32d14a7560c18367e034ee1a0f6efdb71952bcd6789538f63578",
+      "sha256": "002137b4e6cf32d14a7560c18367e034ee1a0f6efdb71952bcd6789538f63578"
     },
     {
       "file": "reports/challenge/aggregate_variants.csv",
       "source": "results/formal/challenge_analysis/aggregate_variants.csv",
-      "sha256": "de86ea9c2b08247bb4d87ed606ed10454d1ccdbaa20d04fca42e4b7cf6d03f04"
+      "source_sha256": "1b3ebc8b5fc894efd47d93c29e0f1dffaf3bd4b9c555b395c54914fb168ee113",
+      "sha256": "1b3ebc8b5fc894efd47d93c29e0f1dffaf3bd4b9c555b395c54914fb168ee113"
+    },
+    {
+      "file": "reports/challenge/aggregate_runs.csv",
+      "source": "results/formal/challenge_analysis/aggregate_runs.csv",
+      "source_sha256": "10ea0e44a2cb2102a03be5e4cde7420be9da338ce68aebae91ea3894cc0922af",
+      "sha256": "1d0bc3f092247fccd025a1af8a155c228040d484508a94a11ca8e1273243ed34",
+      "change": "Removed the personal experiment checkout prefix where present. Summary paths point to the published summary directory. Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/challenge/aggregate_context.csv",
+      "source": "results/formal/challenge_analysis/aggregate_context.csv",
+      "source_sha256": "592cc4482e38a94df22ac1c0e2529f52d063bd186a514536fa8fc2a433cfa282",
+      "sha256": "592cc4482e38a94df22ac1c0e2529f52d063bd186a514536fa8fc2a433cfa282"
+    },
+    {
+      "file": "reports/challenge/aggregate_retention.csv",
+      "source": "results/formal/challenge_analysis/aggregate_retention.csv",
+      "source_sha256": "4b073cbdacdd97ba5a095440cb1e3196f50052f8d8b67c55aea5e394725a1608",
+      "sha256": "4b073cbdacdd97ba5a095440cb1e3196f50052f8d8b67c55aea5e394725a1608"
     },
     {
       "file": "reports/challenge/report_zh.txt",
       "source": "results/formal/challenge_analysis/report_zh.txt",
-      "sha256": "16097ccce48a872a22b51304ff3c7dad740080d7eaee329746f007b97ee436a3"
+      "source_sha256": "354da0ba4d776712ac124586a0098c8ce96d0ed46bf15e101aa68d1f64e3a11e",
+      "sha256": "354da0ba4d776712ac124586a0098c8ce96d0ed46bf15e101aa68d1f64e3a11e"
     },
     {
       "file": "reports/challenge/predictions/answer_s1_challenge.jsonl",
       "source": "results/formal/challenge_eval/answer_s1_challenge.jsonl",
+      "source_sha256": "0f57b58cf7184245b7f3342de4172f76eb7c50d25f73b477f2e6e1b2ae72e380",
       "sha256": "0f57b58cf7184245b7f3342de4172f76eb7c50d25f73b477f2e6e1b2ae72e380"
-    },
-    {
-      "file": "reports/challenge/summaries/answer_s1_challenge.summary.json",
-      "source": "results/formal/challenge_eval/answer_s1_challenge.summary.json",
-      "sha256": "ce62dad161542d68c69f8347d2cdffea6112015199bfa3c86a85c037a0855cd1",
-      "change": "Personal checkout prefix removed from metadata paths; predictions and scores unchanged."
     },
     {
       "file": "reports/challenge/predictions/answer_s2_challenge.jsonl",
       "source": "results/formal/challenge_eval/answer_s2_challenge.jsonl",
+      "source_sha256": "f6818645d63e1e7c5f33fc998a0d4f44335e17e33b89cd535488e3f46fca6c81",
       "sha256": "f6818645d63e1e7c5f33fc998a0d4f44335e17e33b89cd535488e3f46fca6c81"
-    },
-    {
-      "file": "reports/challenge/summaries/answer_s2_challenge.summary.json",
-      "source": "results/formal/challenge_eval/answer_s2_challenge.summary.json",
-      "sha256": "c3de8863ed9620de7d7424e891ca81a479fd24833c0cb0fd50c6f4378fbe29d9",
-      "change": "Personal checkout prefix removed from metadata paths; predictions and scores unchanged."
     },
     {
       "file": "reports/challenge/predictions/answer_s3_challenge.jsonl",
       "source": "results/formal/challenge_eval/answer_s3_challenge.jsonl",
+      "source_sha256": "750a40439c163953c13d2fff45564e8d82512888f089c715f80ae006ebcb47ec",
       "sha256": "750a40439c163953c13d2fff45564e8d82512888f089c715f80ae006ebcb47ec"
-    },
-    {
-      "file": "reports/challenge/summaries/answer_s3_challenge.summary.json",
-      "source": "results/formal/challenge_eval/answer_s3_challenge.summary.json",
-      "sha256": "c2acac676995b298daa3d2d13ca734a26cd4b0211c189ba14bdf18ccb8e9db9a",
-      "change": "Personal checkout prefix removed from metadata paths; predictions and scores unchanged."
     },
     {
       "file": "reports/challenge/predictions/base_challenge.jsonl",
       "source": "results/formal/challenge_eval/base_challenge.jsonl",
+      "source_sha256": "df77947238d92ff39ec247c664b47eb87bf41331c5e72792c8281a88df34adbc",
       "sha256": "df77947238d92ff39ec247c664b47eb87bf41331c5e72792c8281a88df34adbc"
-    },
-    {
-      "file": "reports/challenge/summaries/base_challenge.summary.json",
-      "source": "results/formal/challenge_eval/base_challenge.summary.json",
-      "sha256": "41e43948e14a489fea866682b7dd52b03a51c7b46d9ab1eda1d68202bf905005",
-      "change": "Personal checkout prefix removed from metadata paths; predictions and scores unchanged."
     },
     {
       "file": "reports/challenge/predictions/conflict_s1_challenge.jsonl",
       "source": "results/formal/challenge_eval/conflict_s1_challenge.jsonl",
+      "source_sha256": "1522738405617e7f74eeaee74981018fac245cfa8a7864d5ff1b0968b5288789",
       "sha256": "1522738405617e7f74eeaee74981018fac245cfa8a7864d5ff1b0968b5288789"
     },
     {
-      "file": "reports/challenge/summaries/conflict_s1_challenge.summary.json",
-      "source": "results/formal/challenge_eval/conflict_s1_challenge.summary.json",
-      "sha256": "ab30ce6b6c0f1f9fe310b87f9c579b8eb6e2c6c4fd6e4f1d838ce0a10212f894",
-      "change": "Personal checkout prefix removed from metadata paths; predictions and scores unchanged."
+      "file": "reports/challenge/predictions/conflict_s2_challenge.jsonl",
+      "source": "results/formal/challenge_eval/conflict_s2_challenge.jsonl",
+      "source_sha256": "f243bd1f8421920ee0a2bc069a6266178b6dd67b0018dc7a7d73c09fc743ab35",
+      "sha256": "f243bd1f8421920ee0a2bc069a6266178b6dd67b0018dc7a7d73c09fc743ab35"
     },
     {
       "file": "reports/challenge/predictions/conflict_s3_challenge.jsonl",
       "source": "results/formal/challenge_eval/conflict_s3_challenge.jsonl",
+      "source_sha256": "6d43f1335fda80dcda96c5f25f6c9c86c9b17041f906fa5b235f94d2101bca89",
       "sha256": "6d43f1335fda80dcda96c5f25f6c9c86c9b17041f906fa5b235f94d2101bca89"
     },
     {
-      "file": "reports/challenge/summaries/conflict_s3_challenge.summary.json",
-      "source": "results/formal/challenge_eval/conflict_s3_challenge.summary.json",
-      "sha256": "9f37944e9e2f8ee774b16bc3c1651e595c5c2a030afc41cce983ff3b07b6cd4d",
-      "change": "Personal checkout prefix removed from metadata paths; predictions and scores unchanged."
+      "file": "reports/challenge/predictions/sft_answer_s1_challenge.jsonl",
+      "source": "results/formal/challenge_eval/sft_answer_s1_challenge.jsonl",
+      "source_sha256": "808316dddd9028e04c22cf877659e90a816e875c566fea672339b75b6532299e",
+      "sha256": "808316dddd9028e04c22cf877659e90a816e875c566fea672339b75b6532299e"
+    },
+    {
+      "file": "reports/challenge/predictions/sft_answer_s2_challenge.jsonl",
+      "source": "results/formal/challenge_eval/sft_answer_s2_challenge.jsonl",
+      "source_sha256": "66cc66b8b45636c365ec4d128a120d134076d7df68f6237158296ddaeb842388",
+      "sha256": "66cc66b8b45636c365ec4d128a120d134076d7df68f6237158296ddaeb842388"
+    },
+    {
+      "file": "reports/challenge/predictions/sft_answer_s3_challenge.jsonl",
+      "source": "results/formal/challenge_eval/sft_answer_s3_challenge.jsonl",
+      "source_sha256": "8d0f4fe590e5668b2bbb594a0c623169d2fbab62e46e3fcfc9cf3c8213177da2",
+      "sha256": "8d0f4fe590e5668b2bbb594a0c623169d2fbab62e46e3fcfc9cf3c8213177da2"
     },
     {
       "file": "reports/challenge/predictions/sft_s1_challenge.jsonl",
       "source": "results/formal/challenge_eval/sft_s1_challenge.jsonl",
+      "source_sha256": "a26bb3867e680a202aafb514ede5b48a99c2911c6f7bfab73598293d9b255135",
       "sha256": "a26bb3867e680a202aafb514ede5b48a99c2911c6f7bfab73598293d9b255135"
-    },
-    {
-      "file": "reports/challenge/summaries/sft_s1_challenge.summary.json",
-      "source": "results/formal/challenge_eval/sft_s1_challenge.summary.json",
-      "sha256": "43f396187da0139c2dde69d2dc848af84de8e3755ceb9005db42e7a1b0d94982",
-      "change": "Personal checkout prefix removed from metadata paths; predictions and scores unchanged."
     },
     {
       "file": "reports/challenge/predictions/sft_s2_challenge.jsonl",
       "source": "results/formal/challenge_eval/sft_s2_challenge.jsonl",
+      "source_sha256": "5744c1bf894aefc8a7bc8f4b21c184290350691bef4838cc79cf49dbda198a6a",
       "sha256": "5744c1bf894aefc8a7bc8f4b21c184290350691bef4838cc79cf49dbda198a6a"
-    },
-    {
-      "file": "reports/challenge/summaries/sft_s2_challenge.summary.json",
-      "source": "results/formal/challenge_eval/sft_s2_challenge.summary.json",
-      "sha256": "5730abd9d33a7615f4ee646f00ac077684d36808bd1eee1384fb2032be0ad00f",
-      "change": "Personal checkout prefix removed from metadata paths; predictions and scores unchanged."
     },
     {
       "file": "reports/challenge/predictions/sft_s3_challenge.jsonl",
       "source": "results/formal/challenge_eval/sft_s3_challenge.jsonl",
+      "source_sha256": "c41a242377d27b41d6014e09f46109e183fc95450e21c8522300e32bb6721963",
       "sha256": "c41a242377d27b41d6014e09f46109e183fc95450e21c8522300e32bb6721963"
+    },
+    {
+      "file": "reports/challenge/predictions/tiered_s1_challenge.jsonl",
+      "source": "results/formal/challenge_eval/tiered_s1_challenge.jsonl",
+      "source_sha256": "3c84fc07bbaa924943431c1691031c4b5616521ad114cb457ff4ae88049ccc2f",
+      "sha256": "3c84fc07bbaa924943431c1691031c4b5616521ad114cb457ff4ae88049ccc2f"
+    },
+    {
+      "file": "reports/challenge/predictions/tiered_s2_challenge.jsonl",
+      "source": "results/formal/challenge_eval/tiered_s2_challenge.jsonl",
+      "source_sha256": "7478dda61674961d0300bdb1a0547fc090059b51d214aaf58f6312fec8138e59",
+      "sha256": "7478dda61674961d0300bdb1a0547fc090059b51d214aaf58f6312fec8138e59"
+    },
+    {
+      "file": "reports/challenge/predictions/tiered_s3_challenge.jsonl",
+      "source": "results/formal/challenge_eval/tiered_s3_challenge.jsonl",
+      "source_sha256": "b0e012bcf7ec30223d4619cfe155e8b8cc70b93ea28be3800e0e04dee7f47eed",
+      "sha256": "b0e012bcf7ec30223d4619cfe155e8b8cc70b93ea28be3800e0e04dee7f47eed"
+    },
+    {
+      "file": "reports/challenge/summaries/answer_s1_challenge.summary.json",
+      "source": "results/formal/challenge_eval/answer_s1_challenge.summary.json",
+      "source_sha256": "a95583464b8c78b2a1a8ab1081773e81a0b0b7df183ffeb988d5b7fb34a51221",
+      "sha256": "ce62dad161542d68c69f8347d2cdffea6112015199bfa3c86a85c037a0855cd1",
+      "change": "Removed the personal experiment checkout prefix where present.  Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/challenge/summaries/answer_s2_challenge.summary.json",
+      "source": "results/formal/challenge_eval/answer_s2_challenge.summary.json",
+      "source_sha256": "ed450cf1987efcfed8b037fe9b6b54f39f0643e0c6b3cfa6a7dcfffd77031823",
+      "sha256": "c3de8863ed9620de7d7424e891ca81a479fd24833c0cb0fd50c6f4378fbe29d9",
+      "change": "Removed the personal experiment checkout prefix where present.  Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/challenge/summaries/answer_s3_challenge.summary.json",
+      "source": "results/formal/challenge_eval/answer_s3_challenge.summary.json",
+      "source_sha256": "9990b0159e77ea3772b9852914d0bc5767d1b2765cadc0dfceeb550dcb2dfdc7",
+      "sha256": "c2acac676995b298daa3d2d13ca734a26cd4b0211c189ba14bdf18ccb8e9db9a",
+      "change": "Removed the personal experiment checkout prefix where present.  Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/challenge/summaries/base_challenge.summary.json",
+      "source": "results/formal/challenge_eval/base_challenge.summary.json",
+      "source_sha256": "7466626a1be6e771e54ad52502fa0bb12a566190613717e7828c02fe3ec70dd1",
+      "sha256": "41e43948e14a489fea866682b7dd52b03a51c7b46d9ab1eda1d68202bf905005",
+      "change": "Removed the personal experiment checkout prefix where present.  Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/challenge/summaries/conflict_s1_challenge.summary.json",
+      "source": "results/formal/challenge_eval/conflict_s1_challenge.summary.json",
+      "source_sha256": "efb6fdb9dc07d7cd2e3a968da18941d0699e11708712c22ce50d0c87ca63e09b",
+      "sha256": "ab30ce6b6c0f1f9fe310b87f9c579b8eb6e2c6c4fd6e4f1d838ce0a10212f894",
+      "change": "Removed the personal experiment checkout prefix where present.  Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/challenge/summaries/conflict_s2_challenge.summary.json",
+      "source": "results/formal/challenge_eval/conflict_s2_challenge.summary.json",
+      "source_sha256": "9b4aa941be64046bb909fed598d5e86805e3daa37e244caad65576696fdbb9f0",
+      "sha256": "ba53c02970364ead79131e3dc1344080783f64a9426c2415296e753e2ca2eef7",
+      "change": "Removed the personal experiment checkout prefix where present.  Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/challenge/summaries/conflict_s3_challenge.summary.json",
+      "source": "results/formal/challenge_eval/conflict_s3_challenge.summary.json",
+      "source_sha256": "72e44d99d910c929bd5ae99c50861d7e1f22c0e99d2ce80cb9f6db2ac47b8e02",
+      "sha256": "9f37944e9e2f8ee774b16bc3c1651e595c5c2a030afc41cce983ff3b07b6cd4d",
+      "change": "Removed the personal experiment checkout prefix where present.  Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/challenge/summaries/sft_answer_s1_challenge.summary.json",
+      "source": "results/formal/challenge_eval/sft_answer_s1_challenge.summary.json",
+      "source_sha256": "7cf9ac7b5208037d19a3fcfc257ea8f5d8f83c27e04ac53a074e542bda3491e7",
+      "sha256": "51f193707185d183933cd38ff7ace7efa810392a5a0d8e9c3eb651ef0cf23e03",
+      "change": "Removed the personal experiment checkout prefix where present.  Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/challenge/summaries/sft_answer_s2_challenge.summary.json",
+      "source": "results/formal/challenge_eval/sft_answer_s2_challenge.summary.json",
+      "source_sha256": "934959d4d84f1918281d3c078ad5377073e79acef7a1ae07b7f08dd21599e9cd",
+      "sha256": "ac7ecf916db27310eb5dc13eb289cc6b514576d8218f7ecc0b2b568d9369f590",
+      "change": "Removed the personal experiment checkout prefix where present.  Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/challenge/summaries/sft_answer_s3_challenge.summary.json",
+      "source": "results/formal/challenge_eval/sft_answer_s3_challenge.summary.json",
+      "source_sha256": "f5ae73fe803b596058196f08637054600d82603edf9d4de66d460715347ed446",
+      "sha256": "74ebb4b6063e84937280a3416450aa62e4b52c181ea13789fa9bc57e274b4c05",
+      "change": "Removed the personal experiment checkout prefix where present.  Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/challenge/summaries/sft_s1_challenge.summary.json",
+      "source": "results/formal/challenge_eval/sft_s1_challenge.summary.json",
+      "source_sha256": "bce5cd118f574ea51a88911d9e894fde4699275cbd5b0bf92311919f93ced81f",
+      "sha256": "43f396187da0139c2dde69d2dc848af84de8e3755ceb9005db42e7a1b0d94982",
+      "change": "Removed the personal experiment checkout prefix where present.  Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/challenge/summaries/sft_s2_challenge.summary.json",
+      "source": "results/formal/challenge_eval/sft_s2_challenge.summary.json",
+      "source_sha256": "bd7b0456b444ff2b006ba375943cbd674f3f3983daafdbe7c7024a9aeac29299",
+      "sha256": "5730abd9d33a7615f4ee646f00ac077684d36808bd1eee1384fb2032be0ad00f",
+      "change": "Removed the personal experiment checkout prefix where present.  Scores and actual model text unchanged."
     },
     {
       "file": "reports/challenge/summaries/sft_s3_challenge.summary.json",
       "source": "results/formal/challenge_eval/sft_s3_challenge.summary.json",
+      "source_sha256": "2a15a3e4fb9dbbfb463f4ada521ba5d9d79b832123cc8b05857c8f46a6814711",
       "sha256": "03a01d635998ff765dd2b83ae064f1fa52ee2e5a0e0840f862d98f1347de017c",
-      "change": "Personal checkout prefix removed from metadata paths; predictions and scores unchanged."
+      "change": "Removed the personal experiment checkout prefix where present.  Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/challenge/summaries/tiered_s1_challenge.summary.json",
+      "source": "results/formal/challenge_eval/tiered_s1_challenge.summary.json",
+      "source_sha256": "e4cd9c35187302b227079d773c91f03e847762cea6c9dac3db54704ddb27cf35",
+      "sha256": "ecd5bee38b8195d27a05cbdd9faa149aed2946a97305725a461f351fe5536c42",
+      "change": "Removed the personal experiment checkout prefix where present.  Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/challenge/summaries/tiered_s2_challenge.summary.json",
+      "source": "results/formal/challenge_eval/tiered_s2_challenge.summary.json",
+      "source_sha256": "aeb48920bd0e3845e9a5e23bc34d0db70714ea4e0e53f021348c56996599c3b0",
+      "sha256": "c02459280ee116a143284bb23e798ed004365358daa2dbc203d2fdbcae6258ff",
+      "change": "Removed the personal experiment checkout prefix where present.  Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/challenge/summaries/tiered_s3_challenge.summary.json",
+      "source": "results/formal/challenge_eval/tiered_s3_challenge.summary.json",
+      "source_sha256": "d6e794f6fe7bce448a38d01b42a240c09bc3531535a2cdd7b88f64c5905afdfd",
+      "sha256": "710fb0e900f9b48ad77c682b47f3dcc3326665fdf20c018be4c499fe623a3f82",
+      "change": "Removed the personal experiment checkout prefix where present.  Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/challenge_clean/predictions/ipc_check_answer_s1_challenge.jsonl",
+      "source": "results/formal/clean_challenge_eval/ipc_check_answer_s1_challenge.jsonl",
+      "source_sha256": "e6d80b408b761300b4b9789807afec9a4aa5d15e01948a143775774c62e66469",
+      "sha256": "e6d80b408b761300b4b9789807afec9a4aa5d15e01948a143775774c62e66469"
+    },
+    {
+      "file": "reports/challenge_clean/predictions/ipc_check_conflict_s1_challenge.jsonl",
+      "source": "results/formal/clean_challenge_eval/ipc_check_conflict_s1_challenge.jsonl",
+      "source_sha256": "289d7cf16db153ce477aafe53d485df8774b9b86d59cd5c7c1c21e99a4860714",
+      "sha256": "289d7cf16db153ce477aafe53d485df8774b9b86d59cd5c7c1c21e99a4860714"
+    },
+    {
+      "file": "reports/challenge_clean/predictions/ipc_check_tiered_s1_challenge.jsonl",
+      "source": "results/formal/clean_challenge_eval/ipc_check_tiered_s1_challenge.jsonl",
+      "source_sha256": "9d24172edc0360ea297133cf58eddef1ee4c88922d8d3fe5f4a5ffce7093f1ea",
+      "sha256": "9d24172edc0360ea297133cf58eddef1ee4c88922d8d3fe5f4a5ffce7093f1ea"
+    },
+    {
+      "file": "reports/challenge_clean/summaries/ipc_check_answer_s1_challenge.summary.json",
+      "source": "results/formal/clean_challenge_eval/ipc_check_answer_s1_challenge.summary.json",
+      "source_sha256": "154490045c11b971a79767a145cbfc7cac130e481548946583c6aacaa92f56ae",
+      "sha256": "fb49b2697dfd9dde6135fc613089de71aa007b11bcbc495826ebff1e77d311e3",
+      "change": "Removed the personal experiment checkout prefix where present.  Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/challenge_clean/summaries/ipc_check_conflict_s1_challenge.summary.json",
+      "source": "results/formal/clean_challenge_eval/ipc_check_conflict_s1_challenge.summary.json",
+      "source_sha256": "6abfbe4066387c4f3a1587c977fb85138c78ba937d3bfffacf395f5799e59717",
+      "sha256": "dfb0732278b05a1cb46e1f174a405707d83310fece0df4eab831a32972101da9",
+      "change": "Removed the personal experiment checkout prefix where present.  Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/challenge_clean/summaries/ipc_check_tiered_s1_challenge.summary.json",
+      "source": "results/formal/clean_challenge_eval/ipc_check_tiered_s1_challenge.summary.json",
+      "source_sha256": "f5ea48e6c2a6f092ba51c171e15bf437ef576c3cf8faf198bf27cf0e874a5416",
+      "sha256": "811330ab193f1217774bf960d859ba54ed94c7945569517dfc1c7596ccd36b23",
+      "change": "Removed the personal experiment checkout prefix where present.  Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/closeout/a/assistant_review.json",
+      "source": "results/formal/closeout_a/assistant_review.json",
+      "source_sha256": "59c8b38b0ca43e698598d6d86f5cab22379a335a44748fe2be5fe256516a13a8",
+      "sha256": "59c8b38b0ca43e698598d6d86f5cab22379a335a44748fe2be5fe256516a13a8"
+    },
+    {
+      "file": "reports/closeout/a/assistant_review.tsv",
+      "source": "results/formal/closeout_a/assistant_review.tsv",
+      "source_sha256": "679d9bb914b0a98b1cdea67d3fb90ddf41856e71458b7b4c1926067b8423825a",
+      "sha256": "679d9bb914b0a98b1cdea67d3fb90ddf41856e71458b7b4c1926067b8423825a"
+    },
+    {
+      "file": "reports/closeout/a/assistant_review_report_zh.txt",
+      "source": "results/formal/closeout_a/assistant_review_report_zh.txt",
+      "source_sha256": "1bee4da848e46a55ad33f0f05a96174cbed91ae733af53ac80a789962cc18c92",
+      "sha256": "1bee4da848e46a55ad33f0f05a96174cbed91ae733af53ac80a789962cc18c92"
+    },
+    {
+      "file": "reports/closeout/a/assistant_review_summary.json",
+      "source": "results/formal/closeout_a/assistant_review_summary.json",
+      "source_sha256": "94fc4cdf71a552db4b308c6d2361bc46caf5a1265f7d68cf24c48942c4ffa770",
+      "sha256": "94fc4cdf71a552db4b308c6d2361bc46caf5a1265f7d68cf24c48942c4ffa770"
+    },
+    {
+      "file": "reports/closeout/a/current/before_after_cases.json",
+      "source": "results/formal/closeout_a/current/before_after_cases.json",
+      "source_sha256": "e2ffa1c115a5354b1a20a8b9daf54cd0e45b3c40b9e0a41d8cdc3401d1a1c678",
+      "sha256": "e2ffa1c115a5354b1a20a8b9daf54cd0e45b3c40b9e0a41d8cdc3401d1a1c678"
+    },
+    {
+      "file": "reports/closeout/a/current/before_after_cases.txt",
+      "source": "results/formal/closeout_a/current/before_after_cases.txt",
+      "source_sha256": "cfd74326af0e348383b5cd802189701f8bdb14b2fd1f810a4f26367b7e350270",
+      "sha256": "efe89b6ad262d4ed1210f0d474d89338704d64793b868ee5ef3f20d2fce28d61",
+      "change": "Removed the personal experiment checkout prefix where present. Removed extra blank line at the end; example content unchanged. Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/closeout/a/current/completion.json",
+      "source": "results/formal/closeout_a/current/completion.json",
+      "source_sha256": "ebb95f335a2b0a8008f575e8995a7398dd0030bb57292d1bc85a3f6da41c3754",
+      "sha256": "ebb95f335a2b0a8008f575e8995a7398dd0030bb57292d1bc85a3f6da41c3754"
+    },
+    {
+      "file": "reports/closeout/a/current/final_by_subset.csv",
+      "source": "results/formal/closeout_a/current/final_by_subset.csv",
+      "source_sha256": "ac3e4c4b3839bca7c4614e275b38b0f75f033e5386c555c08810d47a436a8037",
+      "sha256": "ac3e4c4b3839bca7c4614e275b38b0f75f033e5386c555c08810d47a436a8037"
+    },
+    {
+      "file": "reports/closeout/a/current/final_summary.csv",
+      "source": "results/formal/closeout_a/current/final_summary.csv",
+      "source_sha256": "8bae6fd53cb355c597cc686fe314bff847e6d812096223e453ed720745811981",
+      "sha256": "8bae6fd53cb355c597cc686fe314bff847e6d812096223e453ed720745811981"
+    },
+    {
+      "file": "reports/closeout/a/current/learning_curves.csv",
+      "source": "results/formal/closeout_a/current/learning_curves.csv",
+      "source_sha256": "c375481435d27a3835a1c6caaad74ee4d392aa964b4243552260f50d8bb846cf",
+      "sha256": "c375481435d27a3835a1c6caaad74ee4d392aa964b4243552260f50d8bb846cf"
+    },
+    {
+      "file": "reports/closeout/a/current/learning_curves.pdf",
+      "source": "results/formal/closeout_a/current/learning_curves.pdf",
+      "source_sha256": "7c89a02b640bc8f8111ecb302bf18079e46dd9b0aad74c0cc74804bb3dbb2428",
+      "sha256": "7c89a02b640bc8f8111ecb302bf18079e46dd9b0aad74c0cc74804bb3dbb2428"
+    },
+    {
+      "file": "reports/closeout/a/current/learning_curves.png",
+      "source": "results/formal/closeout_a/current/learning_curves.png",
+      "source_sha256": "ab0191657f9e0023bb0a3a8b6edb921f6ff212ac6c55b7506bfb0c62c601c086",
+      "sha256": "ab0191657f9e0023bb0a3a8b6edb921f6ff212ac6c55b7506bfb0c62c601c086"
+    },
+    {
+      "file": "reports/closeout/a/current/per_output_diagnostics.csv.gz",
+      "source": "results/formal/closeout_a/current/per_output_diagnostics.csv.gz",
+      "source_sha256": "0486c3dd3704e6b18e97e21f1f7a69e46bbf87a398ca267174cb78ebf18f2d37",
+      "sha256": "0486c3dd3704e6b18e97e21f1f7a69e46bbf87a398ca267174cb78ebf18f2d37"
+    },
+    {
+      "file": "reports/closeout/a/current/provenance.json",
+      "source": "results/formal/closeout_a/current/provenance.json",
+      "source_sha256": "7c84dd00226a79847348f2fa447ff7c8a1da9475cd304d3cf2abb4dd03c9786f",
+      "sha256": "7c84dd00226a79847348f2fa447ff7c8a1da9475cd304d3cf2abb4dd03c9786f"
+    },
+    {
+      "file": "reports/closeout/a/current/results_report_zh.txt",
+      "source": "results/formal/closeout_a/current/results_report_zh.txt",
+      "source_sha256": "e0713f4c15304ad37b0daf1b3a2fcfd494163e1e89b65c4466fccd3f257381da",
+      "sha256": "e0713f4c15304ad37b0daf1b3a2fcfd494163e1e89b65c4466fccd3f257381da"
+    },
+    {
+      "file": "reports/closeout/b/final_predictions.jsonl",
+      "source": "results/formal/closeout_b/final_predictions.jsonl",
+      "source_sha256": "cce1f1a8e876672eb03c009b8ead6ae94ae58de61a9358b8740a2cc3f0b27ada",
+      "sha256": "cce1f1a8e876672eb03c009b8ead6ae94ae58de61a9358b8740a2cc3f0b27ada"
+    },
+    {
+      "file": "reports/closeout/b/historical_comparison.csv",
+      "source": "results/formal/closeout_b/historical_comparison.csv",
+      "source_sha256": "311b8a39424bb08dec5cf73939da1d1a65d7f22554c7a2a7fa09326f1006b962",
+      "sha256": "311b8a39424bb08dec5cf73939da1d1a65d7f22554c7a2a7fa09326f1006b962"
+    },
+    {
+      "file": "reports/closeout/b/integrity_audit.json",
+      "source": "results/formal/closeout_b/integrity_audit.json",
+      "source_sha256": "d60f7e7ca5194983a3723a8502d96e9ae3d11efcdb3160bbfebcfcbd87040ed1",
+      "sha256": "d60f7e7ca5194983a3723a8502d96e9ae3d11efcdb3160bbfebcfcbd87040ed1"
+    },
+    {
+      "file": "reports/closeout/b/post_fix_comparison.csv",
+      "source": "results/formal/closeout_b/post_fix_comparison.csv",
+      "source_sha256": "5060b12a13320c5dd913b7ea34291c6f71347b44cb12e6da39b992b0d0196f4d",
+      "sha256": "5060b12a13320c5dd913b7ea34291c6f71347b44cb12e6da39b992b0d0196f4d"
+    },
+    {
+      "file": "reports/closeout/b/post_fix_comparison.pdf",
+      "source": "results/formal/closeout_b/post_fix_comparison.pdf",
+      "source_sha256": "4b0ba03f2a12d3b53d4cb76e1946036234508c79c4567ad39cfd2ae0ca3806ad",
+      "sha256": "4b0ba03f2a12d3b53d4cb76e1946036234508c79c4567ad39cfd2ae0ca3806ad"
+    },
+    {
+      "file": "reports/closeout/b/post_fix_comparison.png",
+      "source": "results/formal/closeout_b/post_fix_comparison.png",
+      "source_sha256": "a330770d8db9f63f97ea0aa6d3a2e13ddf81ad56380ed3fc347ee094924a04ce",
+      "sha256": "a330770d8db9f63f97ea0aa6d3a2e13ddf81ad56380ed3fc347ee094924a04ce"
+    },
+    {
+      "file": "reports/closeout/b/run_audit.csv",
+      "source": "results/formal/closeout_b/run_audit.csv",
+      "source_sha256": "9c8128932665d9782516b4a02b3131175efca5d5469d5fb72a99c19c9985445c",
+      "sha256": "9c8128932665d9782516b4a02b3131175efca5d5469d5fb72a99c19c9985445c"
+    },
+    {
+      "file": "reports/closeout/c/audit.json",
+      "source": "results/formal/closeout_c/audit.json",
+      "source_sha256": "1a9adb6a0ad2203e40de4afc7e5c0dcbb4d670de291701cef76989aee10a1c1f",
+      "sha256": "1a9adb6a0ad2203e40de4afc7e5c0dcbb4d670de291701cef76989aee10a1c1f"
+    },
+    {
+      "file": "reports/closeout/c/export_recheck_comparison.pdf",
+      "source": "results/formal/closeout_c/export_recheck_comparison.pdf",
+      "source_sha256": "8fecd40cb312dd52f677d885a3c9a97b1ec3b75bdf519f7be776cb6d4ffed8f5",
+      "sha256": "8fecd40cb312dd52f677d885a3c9a97b1ec3b75bdf519f7be776cb6d4ffed8f5"
+    },
+    {
+      "file": "reports/closeout/c/export_recheck_comparison.png",
+      "source": "results/formal/closeout_c/export_recheck_comparison.png",
+      "source_sha256": "6629f2b8f5ba5d8e3ad8788222421f3a1bb00ef8f31e081ac0516cb5b5e50912",
+      "sha256": "6629f2b8f5ba5d8e3ad8788222421f3a1bb00ef8f31e081ac0516cb5b5e50912"
+    },
+    {
+      "file": "reports/closeout/c/independent_rechecks.csv",
+      "source": "results/formal/closeout_c/independent_rechecks.csv",
+      "source_sha256": "301cee6adb36caacf7ee0523ec0d39af096197f5ee4182c1819c91d17c9727b6",
+      "sha256": "301cee6adb36caacf7ee0523ec0d39af096197f5ee4182c1819c91d17c9727b6"
+    },
+    {
+      "file": "reports/closeout/c/report_zh.txt",
+      "source": "results/formal/closeout_c/report_zh.txt",
+      "source_sha256": "0542132b3b16425bd1b3ab60fb00d7fabad8ae2b1a9f4ea63175d4f918e33a43",
+      "sha256": "0542132b3b16425bd1b3ab60fb00d7fabad8ae2b1a9f4ea63175d4f918e33a43"
+    },
+    {
+      "file": "reports/closeout/c/retention_curves.csv",
+      "source": "results/formal/closeout_c/retention_curves.csv",
+      "source_sha256": "9e85accff7c488fbb3146b60856a1ca674149e1f64b77369365f8aaf02a712b6",
+      "sha256": "9e85accff7c488fbb3146b60856a1ca674149e1f64b77369365f8aaf02a712b6"
+    },
+    {
+      "file": "reports/closeout/c/retention_curves.pdf",
+      "source": "results/formal/closeout_c/retention_curves.pdf",
+      "source_sha256": "77af4c1a062c6fefe39de23658332723400db86c5265906bd1eed2179d84abeb",
+      "sha256": "77af4c1a062c6fefe39de23658332723400db86c5265906bd1eed2179d84abeb"
+    },
+    {
+      "file": "reports/closeout/c/retention_curves.png",
+      "source": "results/formal/closeout_c/retention_curves.png",
+      "source_sha256": "3587baa3786d9fa7a625426c9574a06e64762cae6f6da1eb9bbab0e3eac5228a",
+      "sha256": "3587baa3786d9fa7a625426c9574a06e64762cae6f6da1eb9bbab0e3eac5228a"
+    },
+    {
+      "file": "reports/closeout/c/retention_runs.csv",
+      "source": "results/formal/closeout_c/retention_runs.csv",
+      "source_sha256": "caee5087d06380549ad25b5b3904f1adff48c31fed24d84e1c53ce541b900bb9",
+      "sha256": "caee5087d06380549ad25b5b3904f1adff48c31fed24d84e1c53ce541b900bb9"
+    },
+    {
+      "file": "reports/closeout/c/sft_baselines.csv",
+      "source": "results/formal/closeout_c/sft_baselines.csv",
+      "source_sha256": "cbe9159f7b3d36dad8108b4ed3d0ed72425cfbd1c65e8188141b4756655c056c",
+      "sha256": "cbe9159f7b3d36dad8108b4ed3d0ed72425cfbd1c65e8188141b4756655c056c"
+    },
+    {
+      "file": "reports/closeout/c/sft_baselines.pdf",
+      "source": "results/formal/closeout_c/sft_baselines.pdf",
+      "source_sha256": "39d4fc27d07a10a771731428bffb0d2b470be4c4de2916da09d8c845689c2ce1",
+      "sha256": "39d4fc27d07a10a771731428bffb0d2b470be4c4de2916da09d8c845689c2ce1"
+    },
+    {
+      "file": "reports/closeout/c/sft_baselines.png",
+      "source": "results/formal/closeout_c/sft_baselines.png",
+      "source_sha256": "4d5bbb570089bcbb31fecb796453f8891e77773eef46d466319953ebdc6068df",
+      "sha256": "4d5bbb570089bcbb31fecb796453f8891e77773eef46d466319953ebdc6068df"
+    },
+    {
+      "file": "reports/closeout/d/README.txt",
+      "source": "results/formal/closeout_d/README.txt",
+      "source_sha256": "008282486bbd1ab0a4208e8a8cb0d9b59138c914f7bd3d4486764ab1ad01576d",
+      "sha256": "008282486bbd1ab0a4208e8a8cb0d9b59138c914f7bd3d4486764ab1ad01576d"
+    },
+    {
+      "file": "reports/closeout/d/assistant_review.tsv",
+      "source": "results/formal/closeout_d/assistant_review.tsv",
+      "source_sha256": "2b1d9c747de87a8b9a0f0c5d7009c9e3296b93dddef4ae90bca57a110a6969e7",
+      "sha256": "2b1d9c747de87a8b9a0f0c5d7009c9e3296b93dddef4ae90bca57a110a6969e7"
+    },
+    {
+      "file": "reports/closeout/d/comparison.json",
+      "source": "results/formal/closeout_d/comparison.json",
+      "source_sha256": "7605287db1cbd210e81ea1efaaa59579474f60b17d671f684a0b6515f7d85d21",
+      "sha256": "4d449bc1f42d72d20c06af3781eb1736ea3c57de8185a08b3adbbb7f04a0a935",
+      "change": "Removed the personal experiment checkout prefix where present.  Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/closeout/d/context_comparison.csv",
+      "source": "results/formal/closeout_d/context_comparison.csv",
+      "source_sha256": "cfa5721e5091b23283cd9eb2b6b4899b68e8af2cc6ff50aee49ac4cc976ae661",
+      "sha256": "cfa5721e5091b23283cd9eb2b6b4899b68e8af2cc6ff50aee49ac4cc976ae661"
+    },
+    {
+      "file": "reports/closeout/d/input_audit.csv",
+      "source": "results/formal/closeout_d/input_audit.csv",
+      "source_sha256": "3bf225c90a8d9912036272f93f043a0761d105f82e8f03a967f52299aea9825b",
+      "sha256": "81670c4163faf4b77b7113b5006169a18c53996748fd2f1c08349289bc12719a",
+      "change": "Removed the personal experiment checkout prefix where present.  Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/closeout/d/ipc_fixed_challenge_v.pdf",
+      "source": "results/formal/closeout_d/ipc_fixed_challenge_v.pdf",
+      "source_sha256": "15e5e6abf4d2253c13fb803d2881fa3b960530e77cdddf5f576f0f1010ea24ad",
+      "sha256": "15e5e6abf4d2253c13fb803d2881fa3b960530e77cdddf5f576f0f1010ea24ad"
+    },
+    {
+      "file": "reports/closeout/d/ipc_fixed_challenge_v.png",
+      "source": "results/formal/closeout_d/ipc_fixed_challenge_v.png",
+      "source_sha256": "2b56658d8a1eb83ac42827e2dd16cdaef005db360b7c997d7582b6a450b5f21a",
+      "sha256": "2b56658d8a1eb83ac42827e2dd16cdaef005db360b7c997d7582b6a450b5f21a"
+    },
+    {
+      "file": "reports/closeout/d/method_comparison.csv",
+      "source": "results/formal/closeout_d/method_comparison.csv",
+      "source_sha256": "8a7ac6b9dadf677dabf7f4d34a6d39f3383a068ac738f5bee49c783f5cf0fc0c",
+      "sha256": "8a7ac6b9dadf677dabf7f4d34a6d39f3383a068ac738f5bee49c783f5cf0fc0c"
+    },
+    {
+      "file": "reports/closeout/d/results_report_zh.txt",
+      "source": "results/formal/closeout_d/results_report_zh.txt",
+      "source_sha256": "c1f04dde0e682c9a8effb63fe1e715711810266038e5ff134ebb35181a62de12",
+      "sha256": "c1f04dde0e682c9a8effb63fe1e715711810266038e5ff134ebb35181a62de12"
+    },
+    {
+      "file": "reports/closeout/d/retention_comparison.csv",
+      "source": "results/formal/closeout_d/retention_comparison.csv",
+      "source_sha256": "7dae660b109c83301a2c09d4be05f7e91c541eb58e982257735f118d065b838f",
+      "sha256": "7dae660b109c83301a2c09d4be05f7e91c541eb58e982257735f118d065b838f"
+    },
+    {
+      "file": "reports/closeout/d/review_report_zh.txt",
+      "source": "results/formal/closeout_d/review_report_zh.txt",
+      "source_sha256": "6cf070f524b207fa5aab08bdc93f5e1006874188c113c555964451cbed79e544",
+      "sha256": "6cf070f524b207fa5aab08bdc93f5e1006874188c113c555964451cbed79e544"
+    },
+    {
+      "file": "reports/closeout/d/review_summary.json",
+      "source": "results/formal/closeout_d/review_summary.json",
+      "source_sha256": "80ac65b80759f1fc4212d785129481cdcf0d6787b05e690982bfff736e4cc381",
+      "sha256": "80ac65b80759f1fc4212d785129481cdcf0d6787b05e690982bfff736e4cc381"
+    },
+    {
+      "file": "reports/closeout/d/run_comparison.csv",
+      "source": "results/formal/closeout_d/run_comparison.csv",
+      "source_sha256": "9eca62cadcca604546f934e0841666d38f8bbb7903af7164d327fe14e5f8299e",
+      "sha256": "9eca62cadcca604546f934e0841666d38f8bbb7903af7164d327fe14e5f8299e"
+    },
+    {
+      "file": "reports/closeout/d/sensitivity_comparison.csv",
+      "source": "results/formal/closeout_d/sensitivity_comparison.csv",
+      "source_sha256": "d620f54f8a14e0b4027731e11e1d652b5ce6689bccbfac59e31de965ae7c20bc",
+      "sha256": "d620f54f8a14e0b4027731e11e1d652b5ce6689bccbfac59e31de965ae7c20bc"
+    },
+    {
+      "file": "reports/closeout/d/source_review_notes.txt",
+      "source": "results/formal/closeout_d/source_review_notes.txt",
+      "source_sha256": "b421a777ccfe6b526cf9b0973c4d246dc8a2685953b9c8735c1c0dc7e5410588",
+      "sha256": "b421a777ccfe6b526cf9b0973c4d246dc8a2685953b9c8735c1c0dc7e5410588"
+    },
+    {
+      "file": "reports/rechecks/ipc_recheck_sft_answer_s1_full_dev.jsonl",
+      "source": "results/formal/rechecks/ipc_recheck_sft_answer_s1_full_dev.jsonl",
+      "source_sha256": "3591532c572597dcfa13374c3fa4a1d0bf60ae256bc69f5ee786b19bf6ef2790",
+      "sha256": "3591532c572597dcfa13374c3fa4a1d0bf60ae256bc69f5ee786b19bf6ef2790"
+    },
+    {
+      "file": "reports/rechecks/ipc_recheck_sft_answer_s1_full_dev.summary.json",
+      "source": "results/formal/rechecks/ipc_recheck_sft_answer_s1_full_dev.summary.json",
+      "source_sha256": "06297de58bbe345c9a309a01a5a7606c861b92d8b04ea056dc110ef3fece51f0",
+      "sha256": "855515af52ccbae24533854ae470c4d8b011f8121a544961a66651782cbe262e",
+      "change": "Removed the personal experiment checkout prefix where present.  Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/rechecks/ipc_recheck_sft_answer_s2_full_dev.jsonl",
+      "source": "results/formal/rechecks/ipc_recheck_sft_answer_s2_full_dev.jsonl",
+      "source_sha256": "ab9adf9a8ccfff5aea466335a8e78227a71aba7ed1c010f0da3eb622873733a4",
+      "sha256": "ab9adf9a8ccfff5aea466335a8e78227a71aba7ed1c010f0da3eb622873733a4"
+    },
+    {
+      "file": "reports/rechecks/ipc_recheck_sft_answer_s2_full_dev.summary.json",
+      "source": "results/formal/rechecks/ipc_recheck_sft_answer_s2_full_dev.summary.json",
+      "source_sha256": "0952334923ee2255a954d97bc235e59544134ba957c9fc89025bdf1fba0acb8e",
+      "sha256": "1a684cecd8ecb4ee9f769b95fbda8acc7ec6ae6f18b4548797f54f256dded701",
+      "change": "Removed the personal experiment checkout prefix where present.  Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/rechecks/ipc_recheck_sft_answer_s3_full_dev.jsonl",
+      "source": "results/formal/rechecks/ipc_recheck_sft_answer_s3_full_dev.jsonl",
+      "source_sha256": "b44868f17b477045961480ae8383439feb460d6e9a1bf602fa5989d738d8221e",
+      "sha256": "b44868f17b477045961480ae8383439feb460d6e9a1bf602fa5989d738d8221e"
+    },
+    {
+      "file": "reports/rechecks/ipc_recheck_sft_answer_s3_full_dev.summary.json",
+      "source": "results/formal/rechecks/ipc_recheck_sft_answer_s3_full_dev.summary.json",
+      "source_sha256": "847065a827fe38b0b17b8cb2419aba0253c807464ab3e5d042cec2ff420473fe",
+      "sha256": "0d18dc8c908d2f841beef11aa6bde2186557372edafeb00ef18a3d3df0156215",
+      "change": "Removed the personal experiment checkout prefix where present.  Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/closeout/recorded_protocol.json",
+      "source": "experiments/formal_protocol.json",
+      "source_sha256": "37e80dbecd4cad286f68d1653ad8be7d6f80d703f8a92cb0fa224d163f8e43c9",
+      "sha256": "37e80dbecd4cad286f68d1653ad8be7d6f80d703f8a92cb0fa224d163f8e43c9"
+    },
+    {
+      "file": "reports/closeout/recorded_manifest.json",
+      "source": "experiments/formal_manifest.json",
+      "source_sha256": "2a73107051055591e87a770871b0f7317c09bb7522aefe3bb55f2f0eb306d2c2",
+      "sha256": "c4d00da836ab8a1ef556bf2380210d697627b9a9cfd3a4e33cd6add15029bfb0",
+      "change": "Removed the personal experiment checkout prefix where present.  Scores and actual model text unchanged."
+    },
+    {
+      "file": "reports/closeout/evaluation_manifest.json",
+      "source": "experiments/closeout_manifest.json",
+      "source_sha256": "95ad26be3532c6dc4661913e596093ccc53b0ffcf1e3e68dfced661d9a7c21c2",
+      "sha256": "6ad8a49757f2d616716581d4c2b6e7e7df0bdedb71dea95702d1d465e632fb2c",
+      "change": "Removed the personal experiment checkout prefix where present.  Scores and actual model text unchanged."
     }
   ]
 }

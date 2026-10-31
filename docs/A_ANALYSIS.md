@@ -1,5 +1,7 @@
 # A：分析解释在训练中怎样变化
 
+2026-10-31 的收尾报告与助手逐条审阅记录放在 [`reports/closeout/a/`](../reports/closeout/a/)。修复后的三条运行单独分析；历史轨迹仍保留在下述 `pilot/` 中。原 120 条审阅样本由助手逐条阅读，不能称为同学完成的人工标注。
+
 先看仓库 `reports/pilot/` 中的现有结果快照：`learning_curves.csv` 是训练过程表，`final_summary.csv` 是第 200 步结果，`main_pilot_dynamics.png` 和 `final_error_breakdown.png` 是过程图和错误分布图。
 
 Git 仓库没有上传 A 所需的完整历史训练各检查点输出、模型权重或运行环境；已有图表是结果快照。重新分析需要本地保存的开发集预测，或者先运行自己的实验产生这些预测。D 的逐题预测另放在 `reports/challenge/predictions/`，不是这里所需的训练过程记录。

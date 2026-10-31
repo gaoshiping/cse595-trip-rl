@@ -1,0 +1,19 @@
+{
+ "name": "ipc_recheck_sft_answer_s1",
+ "model": "checkpoints/formal_sft_answer_s1/hf_step200",
+ "mode": "full",
+ "split": "dev",
+ "thinking": false,
+ "n": 644,
+ "seconds": 16.6,
+ "accuracy": 0.9316770186335404,
+ "consistency": 0.7732919254658385,
+ "verif_lenient": 0.5900621118012422,
+ "verif_strict": 0.5062111801242236,
+ "parse_fail": 0.0,
+ "truncated": 0.0,
+ "mean_tokens": 49.5916149068323,
+ "mean_think_chars": 0.0,
+ "frac_pred_A": 0.5372670807453416,
+ "pair_acc_both_orders": 0.8726708074534162
+}

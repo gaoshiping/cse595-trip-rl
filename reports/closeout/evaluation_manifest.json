@@ -1,0 +1,151 @@
+{
+  "description": "Closeout: three post-fix models on the frozen challenge and two independent SFT-continuation export checks. Evaluation only.",
+  "jobs": [
+    {
+      "id": "closeout_d_answer_s1",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "/data3/shiping/miniconda3/envs/verl/bin/python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/ipc_check_answer_s1/hf_step200",
+        "--name",
+        "ipc_check_answer_s1",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/clean_challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "requires": [
+        "outputs/ipc_check_answer_s1/formal_completed.json",
+        "experiments/challenge_frozen.json"
+      ],
+      "outputs": [
+        "results/formal/clean_challenge_eval/ipc_check_answer_s1_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "closeout_d_conflict_s1",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "/data3/shiping/miniconda3/envs/verl/bin/python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/ipc_check_conflict_s1/hf_step200",
+        "--name",
+        "ipc_check_conflict_s1",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/clean_challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "requires": [
+        "outputs/ipc_check_conflict_s1/formal_completed.json",
+        "experiments/challenge_frozen.json"
+      ],
+      "outputs": [
+        "results/formal/clean_challenge_eval/ipc_check_conflict_s1_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "closeout_d_tiered_s1",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "/data3/shiping/miniconda3/envs/verl/bin/python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/ipc_check_tiered_s1/hf_step200",
+        "--name",
+        "ipc_check_tiered_s1",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/clean_challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "requires": [
+        "outputs/ipc_check_tiered_s1/formal_completed.json",
+        "experiments/challenge_frozen.json"
+      ],
+      "outputs": [
+        "results/formal/clean_challenge_eval/ipc_check_tiered_s1_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "closeout_c_s2",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "/data3/shiping/miniconda3/envs/verl/bin/python",
+        "scripts/run_eval.py",
+        "--model",
+        "checkpoints/formal_sft_answer_s2/hf_step200",
+        "--name",
+        "ipc_recheck_sft_answer_s2",
+        "--mode",
+        "full",
+        "--split",
+        "dev",
+        "--max_tokens",
+        "512",
+        "--out_dir",
+        "results/formal/rechecks"
+      ],
+      "requires": [
+        "outputs/formal_sft_answer_s2/formal_completed.json"
+      ],
+      "outputs": [
+        "results/formal/rechecks/ipc_recheck_sft_answer_s2_full_dev.summary.json",
+        "results/formal/rechecks/ipc_recheck_sft_answer_s2_full_dev.jsonl"
+      ]
+    },
+    {
+      "id": "closeout_c_s3",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "/data3/shiping/miniconda3/envs/verl/bin/python",
+        "scripts/run_eval.py",
+        "--model",
+        "checkpoints/formal_sft_answer_s3/hf_step200",
+        "--name",
+        "ipc_recheck_sft_answer_s3",
+        "--mode",
+        "full",
+        "--split",
+        "dev",
+        "--max_tokens",
+        "512",
+        "--out_dir",
+        "results/formal/rechecks"
+      ],
+      "requires": [
+        "outputs/formal_sft_answer_s3/formal_completed.json"
+      ],
+      "outputs": [
+        "results/formal/rechecks/ipc_recheck_sft_answer_s3_full_dev.summary.json",
+        "results/formal/rechecks/ipc_recheck_sft_answer_s3_full_dev.jsonl"
+      ]
+    }
+  ]
+}

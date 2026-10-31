@@ -52,7 +52,7 @@ bash scripts/run_formal_rl.sh --exp formal_tiered_s1 --mode tiered --seed 1
 - `outputs/formal_conflict_s1/formal_completed.json`：完整训练、644 条评测和权重导出都完成后才生成。
 - `checkpoints/formal_conflict_s1/hf_step200/`：可供 D 直接评测的 Hugging Face 权重。
 
-已有结果见 `reports/formal/`。分析自己新跑的模型可以使用 A 的脚本：
+最新的修复后单次比较见 `reports/closeout/b/post_fix_comparison.csv`；旧三次重复保留在 `reports/formal/`，其中 RL 训练包含通信修复前阶段。两组结果应分别展示。分析自己新跑的模型可以使用 A 的脚本：
 
 ```bash
 python scripts/analyze_degradation.py --runs 'formal_answer_*' 'formal_conflict_*' 'formal_tiered_*'

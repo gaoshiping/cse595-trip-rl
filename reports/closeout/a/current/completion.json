@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "completed_at": "2026-10-31T14:08:08.799801+00:00",
+  "run_ids": [
+    "ipc_check_answer_s1",
+    "ipc_check_conflict_s1",
+    "ipc_check_tiered_s1"
+  ],
+  "run_max_steps": {
+    "ipc_check_answer_s1": 200,
+    "ipc_check_conflict_s1": 200,
+    "ipc_check_tiered_s1": 200
+  },
+  "output_count": 17388,
+  "checkpoint_count": 27
+}

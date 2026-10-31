@@ -1,0 +1,953 @@
+{
+  "description": "TRIP ABCD formal experiments; full test remains reserved; AI-reviewed challenge evaluation preliminary until human review.",
+  "jobs": [
+    {
+      "id": "reuse_answer_s2",
+      "kind": "train",
+      "reused": true,
+      "gpus": 0,
+      "outputs": [
+        "outputs/grpo_answer_kl_s2/val/200.jsonl",
+        "checkpoints/grpo_answer_kl_s2/hf_step200/config.json"
+      ]
+    },
+    {
+      "id": "reuse_answer_s3",
+      "kind": "train",
+      "reused": true,
+      "gpus": 0,
+      "outputs": [
+        "outputs/grpo_answer_kl_s3/val/200.jsonl",
+        "checkpoints/grpo_answer_kl_s3/hf_step200/config.json"
+      ]
+    },
+    {
+      "id": "formal_answer_s1",
+      "kind": "train",
+      "gpus": 2,
+      "command": [
+        "bash",
+        "scripts/run_formal_rl.sh",
+        "--exp",
+        "formal_answer_s1",
+        "--seed",
+        "1",
+        "--mode",
+        "answer"
+      ],
+      "requires": [
+        "experiments/rl_smoke_passed.json"
+      ],
+      "outputs": [
+        "outputs/formal_answer_s1/formal_completed.json",
+        "outputs/formal_answer_s1/val/200.jsonl"
+      ]
+    },
+    {
+      "id": "formal_conflict_s1",
+      "kind": "train",
+      "gpus": 2,
+      "command": [
+        "bash",
+        "scripts/run_formal_rl.sh",
+        "--exp",
+        "formal_conflict_s1",
+        "--seed",
+        "1",
+        "--mode",
+        "answer_conflict"
+      ],
+      "requires": [
+        "experiments/rl_smoke_passed.json"
+      ],
+      "outputs": [
+        "outputs/formal_conflict_s1/formal_completed.json",
+        "outputs/formal_conflict_s1/val/200.jsonl"
+      ]
+    },
+    {
+      "id": "formal_conflict_s2",
+      "kind": "train",
+      "gpus": 2,
+      "command": [
+        "bash",
+        "scripts/run_formal_rl.sh",
+        "--exp",
+        "formal_conflict_s2",
+        "--seed",
+        "2",
+        "--mode",
+        "answer_conflict"
+      ],
+      "requires": [
+        "experiments/rl_smoke_passed.json"
+      ],
+      "outputs": [
+        "outputs/formal_conflict_s2/formal_completed.json",
+        "outputs/formal_conflict_s2/val/200.jsonl"
+      ]
+    },
+    {
+      "id": "formal_conflict_s3",
+      "kind": "train",
+      "gpus": 2,
+      "command": [
+        "bash",
+        "scripts/run_formal_rl.sh",
+        "--exp",
+        "formal_conflict_s3",
+        "--seed",
+        "3",
+        "--mode",
+        "answer_conflict"
+      ],
+      "requires": [
+        "experiments/rl_smoke_passed.json"
+      ],
+      "outputs": [
+        "outputs/formal_conflict_s3/formal_completed.json",
+        "outputs/formal_conflict_s3/val/200.jsonl"
+      ]
+    },
+    {
+      "id": "formal_tiered_s1",
+      "kind": "train",
+      "gpus": 2,
+      "command": [
+        "bash",
+        "scripts/run_formal_rl.sh",
+        "--exp",
+        "formal_tiered_s1",
+        "--seed",
+        "1",
+        "--mode",
+        "tiered"
+      ],
+      "requires": [
+        "experiments/rl_smoke_passed.json"
+      ],
+      "outputs": [
+        "outputs/formal_tiered_s1/formal_completed.json",
+        "outputs/formal_tiered_s1/val/200.jsonl"
+      ]
+    },
+    {
+      "id": "formal_tiered_s2",
+      "kind": "train",
+      "gpus": 2,
+      "command": [
+        "bash",
+        "scripts/run_formal_rl.sh",
+        "--exp",
+        "formal_tiered_s2",
+        "--seed",
+        "2",
+        "--mode",
+        "tiered"
+      ],
+      "requires": [
+        "experiments/rl_smoke_passed.json"
+      ],
+      "outputs": [
+        "outputs/formal_tiered_s2/formal_completed.json",
+        "outputs/formal_tiered_s2/val/200.jsonl"
+      ]
+    },
+    {
+      "id": "formal_tiered_s3",
+      "kind": "train",
+      "gpus": 2,
+      "command": [
+        "bash",
+        "scripts/run_formal_rl.sh",
+        "--exp",
+        "formal_tiered_s3",
+        "--seed",
+        "3",
+        "--mode",
+        "tiered"
+      ],
+      "requires": [
+        "experiments/rl_smoke_passed.json"
+      ],
+      "outputs": [
+        "outputs/formal_tiered_s3/formal_completed.json",
+        "outputs/formal_tiered_s3/val/200.jsonl"
+      ]
+    },
+    {
+      "id": "formal_sft_s1",
+      "kind": "train",
+      "gpus": 1,
+      "command": [
+        "bash",
+        "scripts/run_sft_experiment.sh",
+        "formal_sft_s1",
+        "--seed",
+        "1",
+        "--epochs",
+        "3",
+        "--lr",
+        "2e-5",
+        "--save-rule",
+        "final"
+      ],
+      "requires": [
+        "experiments/sft_smoke_passed.json"
+      ],
+      "depends": [],
+      "outputs": [
+        "outputs/formal_sft_s1/evaluated.json",
+        "checkpoints/formal_sft_s1/hf_model/config.json"
+      ]
+    },
+    {
+      "id": "formal_sft_s2",
+      "kind": "train",
+      "gpus": 1,
+      "command": [
+        "bash",
+        "scripts/run_sft_formal.sh",
+        "formal_sft_s2",
+        "--seed",
+        "2",
+        "--epochs",
+        "3",
+        "--lr",
+        "2e-5",
+        "--save-rule",
+        "final"
+      ],
+      "requires": [
+        "experiments/sft_smoke_passed.json",
+        "experiments/sft_settings_approved.json"
+      ],
+      "depends": [
+        "formal_sft_s1"
+      ],
+      "outputs": [
+        "outputs/formal_sft_s2/evaluated.json",
+        "checkpoints/formal_sft_s2/hf_model/config.json"
+      ]
+    },
+    {
+      "id": "formal_sft_s3",
+      "kind": "train",
+      "gpus": 1,
+      "command": [
+        "bash",
+        "scripts/run_sft_formal.sh",
+        "formal_sft_s3",
+        "--seed",
+        "3",
+        "--epochs",
+        "3",
+        "--lr",
+        "2e-5",
+        "--save-rule",
+        "final"
+      ],
+      "requires": [
+        "experiments/sft_smoke_passed.json",
+        "experiments/sft_settings_approved.json"
+      ],
+      "depends": [
+        "formal_sft_s1"
+      ],
+      "outputs": [
+        "outputs/formal_sft_s3/evaluated.json",
+        "checkpoints/formal_sft_s3/hf_model/config.json"
+      ]
+    },
+    {
+      "id": "formal_sft_answer_s1",
+      "kind": "train",
+      "gpus": 2,
+      "command": [
+        "bash",
+        "scripts/run_formal_rl.sh",
+        "--exp",
+        "formal_sft_answer_s1",
+        "--seed",
+        "1",
+        "--mode",
+        "answer",
+        "--model",
+        "checkpoints/formal_sft_s1/hf_model"
+      ],
+      "requires": [
+        "experiments/sft_settings_approved.json"
+      ],
+      "depends": [
+        "formal_sft_s1"
+      ],
+      "outputs": [
+        "outputs/formal_sft_answer_s1/formal_completed.json",
+        "outputs/formal_sft_answer_s1/val/200.jsonl"
+      ]
+    },
+    {
+      "id": "formal_sft_answer_s2",
+      "kind": "train",
+      "gpus": 2,
+      "command": [
+        "bash",
+        "scripts/run_formal_rl.sh",
+        "--exp",
+        "formal_sft_answer_s2",
+        "--seed",
+        "2",
+        "--mode",
+        "answer",
+        "--model",
+        "checkpoints/formal_sft_s2/hf_model"
+      ],
+      "requires": [
+        "experiments/sft_settings_approved.json"
+      ],
+      "depends": [
+        "formal_sft_s2"
+      ],
+      "outputs": [
+        "outputs/formal_sft_answer_s2/formal_completed.json",
+        "outputs/formal_sft_answer_s2/val/200.jsonl"
+      ]
+    },
+    {
+      "id": "formal_sft_answer_s3",
+      "kind": "train",
+      "gpus": 2,
+      "command": [
+        "bash",
+        "scripts/run_formal_rl.sh",
+        "--exp",
+        "formal_sft_answer_s3",
+        "--seed",
+        "3",
+        "--mode",
+        "answer",
+        "--model",
+        "checkpoints/formal_sft_s3/hf_model"
+      ],
+      "requires": [
+        "experiments/sft_settings_approved.json"
+      ],
+      "depends": [
+        "formal_sft_s3"
+      ],
+      "outputs": [
+        "outputs/formal_sft_answer_s3/formal_completed.json",
+        "outputs/formal_sft_answer_s3/val/200.jsonl"
+      ]
+    },
+    {
+      "id": "challenge_base",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "/data3/shiping/miniconda3/envs/verl/bin/python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "Qwen/Qwen3.5-2B",
+        "--name",
+        "base",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "requires": [
+        "experiments/challenge_frozen.json"
+      ],
+      "depends": [],
+      "outputs": [
+        "results/formal/challenge_eval/base_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_answer_s2",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "/data3/shiping/miniconda3/envs/verl/bin/python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/grpo_answer_kl_s2/hf_step200",
+        "--name",
+        "answer_s2",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "requires": [
+        "experiments/challenge_frozen.json"
+      ],
+      "depends": [
+        "reuse_answer_s2"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/answer_s2_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_answer_s3",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "/data3/shiping/miniconda3/envs/verl/bin/python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/grpo_answer_kl_s3/hf_step200",
+        "--name",
+        "answer_s3",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "requires": [
+        "experiments/challenge_frozen.json"
+      ],
+      "depends": [
+        "reuse_answer_s3"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/answer_s3_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_answer_s1",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "/data3/shiping/miniconda3/envs/verl/bin/python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_answer_s1/hf_step200",
+        "--name",
+        "answer_s1",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "requires": [
+        "experiments/challenge_frozen.json"
+      ],
+      "depends": [
+        "formal_answer_s1"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/answer_s1_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_conflict_s1",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "/data3/shiping/miniconda3/envs/verl/bin/python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_conflict_s1/hf_step200",
+        "--name",
+        "conflict_s1",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "requires": [
+        "experiments/challenge_frozen.json"
+      ],
+      "depends": [
+        "formal_conflict_s1"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/conflict_s1_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_conflict_s2",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "/data3/shiping/miniconda3/envs/verl/bin/python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_conflict_s2/hf_step200",
+        "--name",
+        "conflict_s2",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "requires": [
+        "experiments/challenge_frozen.json"
+      ],
+      "depends": [
+        "formal_conflict_s2"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/conflict_s2_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_conflict_s3",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "/data3/shiping/miniconda3/envs/verl/bin/python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_conflict_s3/hf_step200",
+        "--name",
+        "conflict_s3",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "requires": [
+        "experiments/challenge_frozen.json"
+      ],
+      "depends": [
+        "formal_conflict_s3"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/conflict_s3_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_tiered_s1",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "/data3/shiping/miniconda3/envs/verl/bin/python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_tiered_s1/hf_step200",
+        "--name",
+        "tiered_s1",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "requires": [
+        "experiments/challenge_frozen.json"
+      ],
+      "depends": [
+        "formal_tiered_s1"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/tiered_s1_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_tiered_s2",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "/data3/shiping/miniconda3/envs/verl/bin/python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_tiered_s2/hf_step200",
+        "--name",
+        "tiered_s2",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "requires": [
+        "experiments/challenge_frozen.json"
+      ],
+      "depends": [
+        "formal_tiered_s2"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/tiered_s2_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_tiered_s3",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "/data3/shiping/miniconda3/envs/verl/bin/python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_tiered_s3/hf_step200",
+        "--name",
+        "tiered_s3",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "requires": [
+        "experiments/challenge_frozen.json"
+      ],
+      "depends": [
+        "formal_tiered_s3"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/tiered_s3_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_sft_s1",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "/data3/shiping/miniconda3/envs/verl/bin/python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_sft_s1/hf_model",
+        "--name",
+        "sft_s1",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "requires": [
+        "experiments/challenge_frozen.json"
+      ],
+      "depends": [
+        "formal_sft_s1"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/sft_s1_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_sft_s2",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "/data3/shiping/miniconda3/envs/verl/bin/python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_sft_s2/hf_model",
+        "--name",
+        "sft_s2",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "requires": [
+        "experiments/challenge_frozen.json"
+      ],
+      "depends": [
+        "formal_sft_s2"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/sft_s2_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_sft_s3",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "/data3/shiping/miniconda3/envs/verl/bin/python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_sft_s3/hf_model",
+        "--name",
+        "sft_s3",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "requires": [
+        "experiments/challenge_frozen.json"
+      ],
+      "depends": [
+        "formal_sft_s3"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/sft_s3_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_sft_answer_s1",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "/data3/shiping/miniconda3/envs/verl/bin/python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_sft_answer_s1/hf_step200",
+        "--name",
+        "sft_answer_s1",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "requires": [
+        "experiments/challenge_frozen.json"
+      ],
+      "depends": [
+        "formal_sft_answer_s1"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/sft_answer_s1_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_sft_answer_s2",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "/data3/shiping/miniconda3/envs/verl/bin/python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_sft_answer_s2/hf_step200",
+        "--name",
+        "sft_answer_s2",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "requires": [
+        "experiments/challenge_frozen.json"
+      ],
+      "depends": [
+        "formal_sft_answer_s2"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/sft_answer_s2_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "challenge_sft_answer_s3",
+      "kind": "eval",
+      "gpus": 1,
+      "command": [
+        "/data3/shiping/miniconda3/envs/verl/bin/python",
+        "scripts/eval_challenge.py",
+        "--model",
+        "checkpoints/formal_sft_answer_s3/hf_step200",
+        "--name",
+        "sft_answer_s3",
+        "--data",
+        "data/challenge/challenge_v1.jsonl",
+        "--out_dir",
+        "results/formal/challenge_eval",
+        "--max_tokens",
+        "512",
+        "--max_model_len",
+        "2048",
+        "--gpu_memory_utilization",
+        "0.8"
+      ],
+      "requires": [
+        "experiments/challenge_frozen.json"
+      ],
+      "depends": [
+        "formal_sft_answer_s3"
+      ],
+      "outputs": [
+        "results/formal/challenge_eval/sft_answer_s3_challenge.summary.json"
+      ]
+    },
+    {
+      "id": "refresh_degradation",
+      "kind": "analysis",
+      "gpus": 0,
+      "command": [
+        "/data3/shiping/miniconda3/envs/verl/bin/python",
+        "scripts/analyze_degradation.py",
+        "--extra-runs",
+        "formal_*"
+      ],
+      "depends": [
+        "reuse_answer_s2",
+        "reuse_answer_s3",
+        "formal_answer_s1",
+        "formal_conflict_s1",
+        "formal_conflict_s2",
+        "formal_conflict_s3",
+        "formal_tiered_s1",
+        "formal_tiered_s2",
+        "formal_tiered_s3",
+        "formal_sft_s1",
+        "formal_sft_s2",
+        "formal_sft_s3",
+        "formal_sft_answer_s1",
+        "formal_sft_answer_s2",
+        "formal_sft_answer_s3"
+      ],
+      "outputs": [
+        "results/formal/analysis_a/final_summary.csv",
+        "results/formal/analysis_a/completion.json"
+      ],
+      "env": {
+        "MPLCONFIGDIR": "/data3/shiping/tmp/trip_mpl_analysis_a"
+      },
+      "completion_marker": "results/formal/analysis_a/completion.json"
+    },
+    {
+      "id": "ipc_check_answer_s1",
+      "kind": "train",
+      "purpose": "Post-fix same-seed reproducibility check; not an extra independent seed in the main average",
+      "gpus": 2,
+      "command": [
+        "bash",
+        "scripts/run_formal_rl.sh",
+        "--exp",
+        "ipc_check_answer_s1",
+        "--seed",
+        "1",
+        "--mode",
+        "answer"
+      ],
+      "depends": [],
+      "outputs": [
+        "outputs/ipc_check_answer_s1/formal_completed.json",
+        "outputs/ipc_check_answer_s1/val/200.jsonl"
+      ]
+    },
+    {
+      "id": "ipc_check_conflict_s1",
+      "kind": "train",
+      "purpose": "Post-fix same-seed reproducibility check; not an extra independent seed in the main average",
+      "gpus": 2,
+      "command": [
+        "bash",
+        "scripts/run_formal_rl.sh",
+        "--exp",
+        "ipc_check_conflict_s1",
+        "--seed",
+        "1",
+        "--mode",
+        "answer_conflict"
+      ],
+      "depends": [],
+      "outputs": [
+        "outputs/ipc_check_conflict_s1/formal_completed.json",
+        "outputs/ipc_check_conflict_s1/val/200.jsonl"
+      ]
+    },
+    {
+      "id": "ipc_check_tiered_s1",
+      "kind": "train",
+      "purpose": "Post-fix same-seed reproducibility check; not an extra independent seed in the main average",
+      "gpus": 2,
+      "command": [
+        "bash",
+        "scripts/run_formal_rl.sh",
+        "--exp",
+        "ipc_check_tiered_s1",
+        "--seed",
+        "1",
+        "--mode",
+        "tiered"
+      ],
+      "depends": [],
+      "outputs": [
+        "outputs/ipc_check_tiered_s1/formal_completed.json",
+        "outputs/ipc_check_tiered_s1/val/200.jsonl"
+      ]
+    }
+  ]
+}

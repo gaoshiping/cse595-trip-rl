@@ -98,7 +98,7 @@ CUDA_VISIBLE_DEVICES=0,1 bash scripts/run_formal_rl.sh \
 "$PY" scripts/analyze_sft_retention.py
 ```
 
-输出位于 `results/formal/sft_setup/`：`retention_summary.csv`、`retention_curves.csv` 和 `retention_summary.json`。未完成的实验标记为 pending，不会被写成零分。
+输出位于 `results/formal/sft_setup/`：`retention_summary.csv`、`retention_curves.csv` 和 `retention_summary.json`。未完成的实验标记为 pending，不会被写成零分。已完成结果的收尾审计见 [`reports/closeout/c/report_zh.txt`](../reports/closeout/c/report_zh.txt)，分别列出独立 SFT、继续训练过程和导出模型独立评测。
 
 ## 5. 看哪些指标
 

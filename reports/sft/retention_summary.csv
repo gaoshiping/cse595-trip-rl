@@ -1,7 +1,7 @@
 method,seed,status,accuracy,consistency,verif_strict,n,source
 SFT,1,complete,0.9270186335403726,0.7996894409937888,0.532608695652174,644,results/formal/sft/formal_sft_s1_full_dev.summary.json
-SFT_then_answer_RL,1,pending,,,,,
+SFT_then_answer_RL,1,complete,0.9301242236024845,0.7732919254658385,0.5077639751552795,644,outputs/formal_sft_answer_s1/val/200.jsonl
 SFT,2,complete,0.9161490683229814,0.7950310559006211,0.5170807453416149,644,results/formal/sft/formal_sft_s2_full_dev.summary.json
-SFT_then_answer_RL,2,pending,,,,,
+SFT_then_answer_RL,2,complete,0.90527950310559,0.6972049689440993,0.45652173913043476,644,outputs/formal_sft_answer_s2/val/200.jsonl
 SFT,3,complete,0.9347826086956522,0.7950310559006211,0.5263975155279503,644,results/formal/sft/formal_sft_s3_full_dev.summary.json
-SFT_then_answer_RL,3,pending,,,,,
+SFT_then_answer_RL,3,complete,0.9239130434782609,0.7142857142857143,0.44875776397515527,644,outputs/formal_sft_answer_s3/val/200.jsonl

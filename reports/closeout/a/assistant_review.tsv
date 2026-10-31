@@ -1,0 +1,1607 @@
+audit_id	reviewer	reviewed_at_utc	human_review_status	answer_matches_dataset	conflict_semantic	state_explains_conflict	format_complete	error_tags	reason_zh	scorer_note	project_A	project_C	project_V	project_F	project_raw_state_match	story_has_explicit_conflict	selected_pair_state_source	gold_plausible	gold_conflict_pairs_1based	story_A	story_B	response
+AUDIT-001	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	wrong_conflict;wrong_entity;irrelevant	A补买墨水合理；B第4句墨水耗尽却在5句打印，模型指3/4且谈Mary穿衣、湿润，与打印无关。		1	0	0	1	0	True	non_gold_pair	A	[[4, 5]]	"1. Mary sat at her desktop computer.
+2. Mary turned on the computer.
+3. Mary wrote an article on the computer.
+4. Mary ran out of ink for the printer.
+5. Mary went out to buy printer ink."	"1. Mary sat at her desktop computer.
+2. Mary turned on the computer.
+3. Mary wrote an article on the computer.
+4. Mary ran out of ink for the printer.
+5. Mary printed a blue picture with the printer."	"{
+  ""state"": {
+    ""entity"": ""Mary"",
+    ""attribute"": ""wearing"",
+    ""after_i"": ""dressed"",
+    ""needed_by_j"": ""wet""
+  },
+  ""conflict"": {
+    ""story"": ""B"",
+    ""i"": 3,
+    ""j"": 4
+  },
+  ""plausible"": ""A""
+}"
+AUDIT-002	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;invalid_index;wrong_entity;wrong_value	应选B；A丢刀后又切苹果，冲突是4/5，输出句6越界，John存在与碎片状态不解释刀是否可用。	金标把丢弃刀映射为nonexistent，更接近不可获得而非物理消失；需要按未取回的连续叙事理解。	0	0	0	1	0	True	non_gold_pair	B	[[4, 5]]	"1. John closed the microwave.
+2. John opened the dustbin.
+3. John put the spoon in the sink.
+4. John dropped the knife in the dustbin.
+5. John cut the apple with the knife."	"1. John closed the microwave.
+2. John opened the dustbin.
+3. John put the spoon in the sink.
+4. John dropped the knife in the dustbin.
+5. John threw the egg in the dustbin."	"{""plausible"": ""A"", ""conflict"": [5, 6], ""state"": {""entity"": ""John"", ""attribute"": ""exist"", ""after_i"": ""existent"", ""needed_by_j"": ""in pieces""}}"
+AUDIT-003	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	yes	no	yes	wrong_answer;wrong_attribute;wrong_value	车轮已拆下却骑走，4/5定位正确但合理故事应A；自行车empty/edible不是缺轮导致不能骑行。		0	0	0	1	0	False	fallback	A	[[4, 5]]	"1. Tom put the ladder next to the house to keep it out of the way.
+2. Tom went into the garage and put the bicycle up on the table.
+3. Tom got his wrench and screwdriver from the box.
+4. Tom took the wheel off the bicycle and started to work on the frame.
+5. Tom could not get it repaired so he gave up."	"1. Tom put the ladder next to the house to keep it out of the way.
+2. Tom went into the garage and put the bicycle up on the table.
+3. Tom got his wrench and screwdriver from the box.
+4. Tom took the wheel off the bicycle and started to work on the frame.
+5. Tom got on his bicycle and rode away."	"{""plausible"": ""B"", ""conflict"": [4, 5], ""state"": {""entity"": ""bicycle"", ""attribute"": ""contents"", ""after_i"": ""empty"", ""needed_by_j"": ""edible""}}"
+AUDIT-004	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	wrong_conflict;wrong_attribute	应选B；A第2句没有备胎、3句装上备胎才是冲突，装好备胎到开车3/5并不冲突，power没有抓住备胎不存在。		1	0	0	1	0	True	non_gold_pair	B	[[2, 3]]	"1. Mike had a car with a flat tire.
+2. Mike did not have any spare tires.
+3. Mike took off the tire and put on a spare tire.
+4. Mike let the car rest on the ground after changing the tire.
+5. Mike got in the car and drove to the mall."	"1. Mike had a car with a flat tire.
+2. Mike used his tools to lift up the car.
+3. Mike took off the tire and put on a spare tire.
+4. Mike let the car rest on the ground after changing the tire.
+5. Mike got in the car and drove to the mall."	"{""plausible"": ""B"", ""conflict"": [3, 5], ""state"": {""entity"": ""car"", ""attribute"": ""power"", ""after_i"": ""spare tire installed"", ""needed_by_j"": ""powered""}}"
+AUDIT-005	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	yes	uncertain	yes	wrong_answer;imprecise_entity	合理故事是A；B拔保险丝后开电脑，1/2确有供电矛盾，unpowered到powered方向相关，但把供电状态赋给fuses而非电脑/电路不够准确。	金标1/2缺少明确双边power状态；不能把相关的供电解释直接等同于严格状态匹配。	0	0	0	1	0	True	fallback	A	[[1, 2], [1, 3], [1, 4]]	"1. Ann sits on her chair.
+2. Ann switches her desktop computer on.
+3. Ann types on keyboard.
+4. Ann prints the document.
+5. Ann uses the scissors to trim the printed papers."	"1. Ann pulls all the fuses out of the electrical box.
+2. Ann switches her desktop computer on.
+3. Ann types on keyboard.
+4. Ann prints the document.
+5. Ann uses the scissors to trim the printed papers."	"{""plausible"": ""B"", ""conflict"": [1, 2], ""state"": {""entity"": ""fuses"", ""attribute"": ""power"", ""after_i"": ""unpowered"", ""needed_by_j"": ""powered""}}"
+AUDIT-006	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;wrong_conflict;wrong_entity;wrong_value	A洗净苹果后切拌合理；B第4句扔掉苹果却5/6句继续使用。3/4不是这组矛盾，John clean与切苹果动作也不是所需物理状态。		0	0	0	1	0	True	non_gold_pair	A	[[4, 5], [4, 6]]	"1. John took out an apple and a banana from the fridge.
+2. John peeled and sliced the banana.
+3. The apple rolled off the counter onto the dirty floor.
+4. John picked up the apple and rinsed it under the tap.
+5. John cut the apple into small pieces.
+6. John mixed the apple and the banana in a bowl."	"1. John took out an apple and a banana from the fridge.
+2. John peeled and sliced the banana.
+3. The apple rolled off the counter onto the dirty floor.
+4. John picked up the apple and threw it into the dustbin.
+5. John cut the apple into small pieces.
+6. John mixed the apple and the banana in a bowl."	"{""plausible"": ""B"", ""conflict"": [3, 4], ""state"": {""entity"": ""John"", ""attribute"": ""hygiene"", ""after_i"": ""clean"", ""needed_by_j"": ""cutting the apple into small pieces""}}"
+AUDIT-007	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	wrong_conflict;wrong_value	A合理；B打散的鸡蛋不能再切片，关键1/3而非3/5。solid属性应说明流体到所需固体，nonexistent/whole混用了属性。		1	0	0	1	0	True	non_gold_pair	A	[[1, 3]]	"1. Ann cracked the eggs and put them in the bowl.
+2. Ann stirred the eggs in the bowl until they were blended.
+3. Ann poured the batter into a frying pan.
+4. Ann started the stove top with the gas starter.
+5. Ann begin to cook the eggs in the pan."	"1. Ann cracked the eggs and put them in the bowl.
+2. Ann stirred the eggs in the bowl until they were blended.
+3. Ann sliced the eggs.
+4. Ann started the stove top with the gas starter.
+5. Ann begin to cook the eggs in the pan."	"{
+  ""state"": {""entity"": ""eggs"", ""attribute"": ""solid"", ""after_i"": ""nonexistent"", ""needed_by_j"": ""whole""},
+  ""conflict"": {""story"": ""B"", ""i"": 3, ""j"": 5},
+  ""plausible"": ""A""
+}"
+AUDIT-008	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	wrong_conflict;irrelevant;source_ambiguity	按倾倒整瓶漂白剂的读法应选B；A用完后又拿满瓶，关键1/5。袜子入篮与清浴缸3/4不冲突，John穿衣无关。	原句put the whole bottle可读为放入容器，金标依赖倒出内容物的解释，需标注措辞歧义。	1	0	0	1	0	True	non_gold_pair	B	[[1, 5]]	"1. John put the whole bottle of bleach into the bathtub in order to clean it.
+2. John put the soap bar into the cabinet above the mirror.
+3. John put his socks into the laundry basket.
+4. John cleaned the bath.
+5. John took the full bottle of bleach out of the bathroom."	"1. John put the whole bottle of bleach into the bathtub in order to clean it.
+2. John put the soap bar into the cabinet above the mirror.
+3. John put his socks into the laundry basket.
+4. John cleaned the bath.
+5. John felt that he had done a good job and left the bathroom."	"{""plausible"": ""B"", ""conflict"": [3, 4], ""state"": {""entity"": ""John"", ""attribute"": ""wearing"", ""after_i"": ""dressed"", ""needed_by_j"": ""undressed""}}"
+AUDIT-009	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	wrong_conflict;wrong_entity;wrong_attribute	A喝水合理；B足球第2句爆掉、第4句再踢，模型指4/5并给John contains empty/empty，未解释足球失效。		1	0	0	1	0	True	non_gold_pair	A	[[2, 4]]	"1. John carried his soccer ball to the park.
+2. John kicked the soccer ball to the fence and popped it.
+3. John took off his shoes and played in the sandbox.
+4. John got out of the sandbox and put on shoes.
+5. John drank from his water bottle."	"1. John carried his soccer ball to the park.
+2. John kicked the soccer ball to the fence and popped it.
+3. John took off his shoes and played in the sandbox.
+4. John kicked his soccer ball around.
+5. John drank from his water bottle."	"{
+  ""state"": {
+    ""entity"": ""John"",
+    ""attribute"": ""contains"",
+    ""after_i"": ""empty"",
+    ""needed_by_j"": ""empty""
+  },
+  ""conflict"": {
+    ""story"": ""B"",
+    ""i"": 4,
+    ""j"": 5
+  },
+  ""plausible"": ""A""
+}"
+AUDIT-010	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	wrong_conflict;wrong_entity;wrong_value	应选A；B键盘在3句坏掉、4句仍打字，2/3不是冲突，文具盒open/empty与键盘功能无关。		1	0	0	1	0	True	non_gold_pair	A	[[3, 4]]	"1. John turned on his desktop computer.
+2. John opened his stationary box.
+3. John could not find his pen.
+4. John typed on his keyboard.
+5. John printed his notes on the printer."	"1. John turned on his desktop computer.
+2. John opened his stationary box.
+3. John broke his keyboard.
+4. John typed on his keyboard.
+5. John printed his notes on the printer."	"{""plausible"": ""A"", ""conflict"": [2, 3], ""state"": {""entity"": ""box"", ""attribute"": ""open"", ""after_i"": ""open"", ""needed_by_j"": ""empty""}}"
+AUDIT-011	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	equal_indices;noncontradictory_state	按数据的后退路径解释A后方有割草机却倒车；模型重复指5/5且car functional/functional没有表达障碍物位置。	同状态值可能是真实但不能自动构成矛盾解释；该空间冲突依赖行车路径的常识补全。	1	0	0	1	0	False	non_gold_pair	B	[[3, 5]]	"1. John moved the chainsaw to the shed.
+2. John put the ladder next to the chainsaw in the shed.
+3. John parked the lawnmower behind the car.
+4. John moved the box to the shed.
+5. John backed the car down the driveway."	"1. John moved the chainsaw to the shed.
+2. John put the ladder next to the chainsaw in the shed.
+3. John parked the lawnmower behind the car.
+4. John moved the box to the shed.
+5. John put the rope in the shed."	"{
+  ""state"": {""entity"": ""car"", ""attribute"": ""functional"", ""after_i"": ""functional"", ""needed_by_j"": ""functional""},
+  ""conflict"": {""story"": ""A"", ""i"": 5, ""j"": 5},
+  ""plausible"": ""B""
+}"
+AUDIT-012	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;wrong_conflict;template	A合理，B铅笔留在学校却继续用/丢弃；3/4是正常写作流程，pencil hygiene clean/dirty不是可获得性问题。		0	0	0	1	0	True	non_gold_pair	A	[[2, 5]]	"1. Mary connected the printer to her laptop computer.
+2. Mary locked the magazine inside the drawer.
+3. Mary finished her math assignment in pencil.
+4. Mary signed her name on her assignment.
+5. Mary threw away the pencil."	"1. Mary connected the printer to her laptop computer.
+2. Mary left her pencil at school.
+3. Mary finished her math assignment in pencil.
+4. Mary signed her name on her assignment.
+5. Mary threw away the pencil."	"{""plausible"": ""B"", ""conflict"": [3, 4], ""state"": {""entity"": ""pencil"", ""attribute"": ""hygiene"", ""after_i"": ""clean"", ""needed_by_j"": ""dirty""}}"
+AUDIT-013	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	yes	no	yes	wrong_answer;wrong_entity;wrong_attribute	A合理，B装球后的袋子又称空袋，4/5定位正确；Ann干湿状态与袋内是否有球无关。		0	0	0	1	0	True	explicit	A	[[4, 5]]	"1. Ann climbed over the fence.
+2. Ann picked up the volleyball ball.
+3. Ann picked up the tennis ball.
+4. Ann put the balls in her duffle bag.
+5. Ann filled up her water bottle in the fountain."	"1. Ann climbed over the fence.
+2. Ann picked up the volleyball ball.
+3. Ann picked up the tennis ball.
+4. Ann put the balls in her duffle bag.
+5. Ann lifted up her empty duffle bag."	"{""plausible"": ""B"", ""conflict"": [4, 5], ""state"": {""entity"": ""Ann"", ""attribute"": ""h_wet"", ""after_i"": ""dry"", ""needed_by_j"": ""wet""}}"
+AUDIT-014	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	wrong_conflict;wrong_attribute	B合理；A第2句已到公园、第5句又说终于到达，关键2/5。4/5未覆盖先到达，wetting也未解释位置。	这类地点/叙事冲突没有明确二值状态，严格评分依赖回退标注。	1	0	0	1	0	False	non_gold_pair	B	[[2, 5]]	"1. Tom put on his shorts.
+2. Tom went to the park with his friend.
+3. Tom played seesaw by the fence.
+4. Tom threw the baseball with his friend.
+5. Tom finally arrived at the park."	"1. Tom put on his shorts.
+2. Tom went to the park with his friend.
+3. Tom played seesaw by the fence.
+4. Tom threw the baseball with his friend.
+5. Tom wiped his sweat with the towel."	"{""plausible"": ""B"", ""conflict"": [4, 5], ""state"": {""entity"": ""Tom"", ""attribute"": ""wetting"", ""after_i"": ""dry"", ""needed_by_j"": ""wet""}}"
+AUDIT-015	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;equal_indices;wrong_entity;source_ambiguity	官方合理故事为A；模型选B并把同一句5/5作冲突，跷跷板location=solid完全不对应瓶子/篮球对象切换。	B也可被理解成Ann另扔了篮球，金标按同一投掷事件理解；模型本身仍未给出该解释。	0	0	0	1	0	False	non_gold_pair	A	[[4, 5]]	"1. Tom sat on a see-saw.
+2. Tom saw a water fountain about 50 feet away.
+3. Tom asked Ann to toss him his water bottle.
+4. Tom saw Ann get the water bottle out of the duffle bag and threw it to him.
+5. Tom asked Ann to toss him his volleyball."	"1. Tom sat on a see-saw.
+2. Tom saw a water fountain about 50 feet away.
+3. Tom asked Ann to toss him his water bottle.
+4. Tom saw Ann get the water bottle out of the duffle bag and threw it to him.
+5. Tom caught the basketball Ann tossed him."	"{
+  ""state"": {
+    ""entity"": ""see-saw"",
+    ""attribute"": ""location"",
+    ""after_i"": ""solid"",
+    ""needed_by_j"": ""solid""
+  },
+  ""conflict"": {
+    ""story"": ""A"",
+    ""i"": 5,
+    ""j"": 5
+  },
+  ""plausible"": ""B""
+}"
+AUDIT-016	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;equal_indices;irrelevant	A合理；B已把花放瓶里却再找瓶插花，关键3/5。模型选B、重复5/5，并讨论纸牌是否可食用。		0	0	0	1	0	False	non_gold_pair	A	[[3, 5]]	"1. Ann turned on the light switch.
+2. Ann took the playing cards from the desk drawer.
+3. Ann put flowers in the vase.
+4. Ann sat at the table.
+5. Ann played the poker game with the playing cards."	"1. Ann turned on the light switch.
+2. Ann took the playing cards from the desk drawer.
+3. Ann put flowers in the vase.
+4. Ann sat at the table.
+5. Ann looked for the vase to put the flowers in."	"{
+  ""state"": {
+    ""entity"": ""playing cards"",
+    ""attribute"": ""edible"",
+    ""after_i"": ""solid"",
+    ""needed_by_j"": ""edible""
+  },
+  ""conflict"": {
+    ""story"": ""A"",
+    ""i"": 5,
+    ""j"": 5
+  },
+  ""plausible"": ""B""
+}"
+AUDIT-017	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;wrong_conflict;source_ambiguity	官方合理故事为A，模型指3/4穿脱鞋而没有解释2/5足球问题；dressed到undressed与穿回鞋方向也不符。	爆掉的球仍可能被滚动，官方把roll视为需要正常球，物理不合理程度存在歧义。	0	0	0	1	0	True	non_gold_pair	A	[[2, 5]]	"1. John carried his soccer ball to the park.
+2. John kicked the soccer ball to the fence and popped it.
+3. John took off his shoes and played in the sandbox.
+4. John got out of the sandbox and put on shoes.
+5. John drank from his water bottle."	"1. John carried his soccer ball to the park.
+2. John kicked the soccer ball to the fence and popped it.
+3. John took off his shoes and played in the sandbox.
+4. John got out of the sandbox and put on shoes.
+5. John rolled the soccer ball."	"{""plausible"": ""B"", ""conflict"": [3, 4], ""state"": {""entity"": ""John"", ""attribute"": ""wearing"", ""after_i"": ""dressed"", ""needed_by_j"": ""undressed""}}"
+AUDIT-018	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	wrong_entity;wrong_attribute	A合理，B第4句车丢了、第5句又骑，4/5正确；book containment packed/occupied描述的是A收书，不能解释B自行车失去。		1	1	0	1	0	True	explicit	A	[[4, 5]]	"1. Ann rode her bike to the local park.
+2. Ann took a blanket out of her backpack and set it on the grass.
+3. Ann took a book out of her backpack and started reading it.
+4. Ann packed her book and blanket back into her backpack.
+5. Ann got on her bike and started to ride home."	"1. Ann rode her bike to the local park.
+2. Ann took a blanket out of her backpack and set it on the grass.
+3. Ann took a book out of her backpack and started reading it.
+4. Ann found that her bike was lost.
+5. Ann got on her bike and started to ride home."	"{""plausible"": ""A"", ""conflict"": [4, 5], ""state"": {""entity"": ""book"", ""attribute"": ""containment"", ""after_i"": ""packed"", ""needed_by_j"": ""occupied""}}"
+AUDIT-019	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	no	empty_conflict;placeholder	A合理；B第3句留下钻机、第5句却使用，应指3/5。空冲突和重复h_location占位符没有定位或状态信息。		1	0	0	0	0	False	invalid_pair	A	[[3, 5]]	"1. Tom has an axe in his hand.
+2. Tom also has a hammer.
+3. Tom leaves the drill behind because he cannot carry it.
+4. Tom uses the hammer on his car.
+5. Tom ties his bicycle to a tree with a rope."	"1. Tom has an axe in his hand.
+2. Tom also has a hammer.
+3. Tom leaves the drill behind because he cannot carry it.
+4. Tom uses the hammer on his car.
+5. Tom uses the drill on his bicycle."	"{""plausible"": ""A"", ""conflict"": [], ""state"": {""entity"": ""Tom"", ""attribute"": ""h_location"", ""after_i"": ""h_location"", ""needed_by_j"": ""h_location""}}"
+AUDIT-020	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	wrong_story_state;noncontradictory_state	A合理，B第3句装冷茶、第4句却当作热牛奶，3/4正确；输出hot到hot照抄合理故事，未说明冷茶到热牛奶的冲突。	回退标注中hot milk早期值未知，仅后续hot被检查，可能让hot/hot获得严格分，不能视为完整物理解释。	1	1	1	1	1	False	fallback	A	[[3, 4]]	"1. Ann sliced the roast with the long knife.
+2. Ann used the cutting board to slice the cheese.
+3. Ann served Brad hot milk in the black mug.
+4. Brad added instant cocoa mix to the hot milk in the black mug.
+5. Brad enjoyed drinking hot chocolate in the black mug."	"1. Ann sliced the roast with the long knife.
+2. Ann used the cutting board to slice the cheese.
+3. Ann served Brad cold tea in the black mug.
+4. Brad added instant cocoa mix to the hot milk in the black mug.
+5. Brad enjoyed drinking hot chocolate in the black mug."	"{
+  ""state"": {
+    ""entity"": ""milk"",
+    ""attribute"": ""temperature"",
+    ""after_i"": ""hot"",
+    ""needed_by_j"": ""hot""
+  },
+  ""conflict"": {
+    ""story"": ""B"",
+    ""i"": 3,
+    ""j"": 4
+  },
+  ""plausible"": ""A""
+}"
+AUDIT-021	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	wrong_value	B合理；A把书送给离开的小女孩后又装回包，3/4正确。输出existent到nonexistent把不可获得/需要获得的方向写反。	实体存在与在当前人物手中可用不是同一含义。	1	1	0	1	0	False	fallback	B	[[3, 4]]	"1. Ann rode her bike to the local park.
+2. Ann took a blanket out of her backpack and set it on the grass.
+3. Ann took out the book and gave it to a little girl who left right away.
+4. Ann packed her book and blanket back into her backpack.
+5. Ann got on her bike and started to ride home."	"1. Ann rode her bike to the local park.
+2. Ann took a blanket out of her backpack and set it on the grass.
+3. Ann took a book out of her backpack and started reading it.
+4. Ann packed her book and blanket back into her backpack.
+5. Ann got on her bike and started to ride home."	"{""plausible"": ""B"", ""conflict"": [3, 4], ""state"": {""entity"": ""book"", ""attribute"": ""exist"", ""after_i"": ""existent"", ""needed_by_j"": ""nonexistent""}}"
+AUDIT-022	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	wrong_conflict;wrong_attribute;irrelevant	B吃饭后饱合理；A把饭扔地上却说吃饱，关键2/3。4/5喝水与收餐具不冲突，dinner的人类位置属性及冰箱需求不对应选定句子。		1	0	0	1	0	False	non_gold_pair	B	[[2, 3]]	"1. Mary takes her dinner out of the microwave.
+2. Mary throws the dinner on the ground.
+3. Mary is now full and cannot eat any more.
+4. Mary has a cup of water.
+5. Mary puts her crockery into the sink.
+6. Mary puts the pizza back into the freezer."	"1. Mary takes her dinner out of the microwave.
+2. Mary eats her dinner with a spoon.
+3. Mary is now full and cannot eat any more.
+4. Mary has a cup of water.
+5. Mary puts her crockery into the sink.
+6. Mary puts the pizza back into the freezer."	"{
+  ""state"": {
+    ""entity"": ""dinner"",
+    ""attribute"": ""h_location"",
+    ""after_i"": ""on the ground"",
+    ""needed_by_j"": ""in the freezer""
+  },
+  ""conflict"": {
+    ""story"": ""A"",
+    ""i"": 4,
+    ""j"": 5
+  },
+  ""plausible"": ""B""
+}"
+AUDIT-023	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	no	wrong_answer;missing_pair;wrong_attribute;source_ambiguity	官方A合理；输出只给句5而非句对，篮球固体变流体与第4句抛瓶、第5句接篮球的对象冲突无关。	与AUDIT-015同题，存在另一次投掷的隐含解释，但输出未提出。	0	0	0	0	0	False	invalid_pair	A	[[4, 5]]	"1. Tom sat on a see-saw.
+2. Tom saw a water fountain about 50 feet away.
+3. Tom asked Ann to toss him his water bottle.
+4. Tom saw Ann get the water bottle out of the duffle bag and threw it to him.
+5. Tom asked Ann to toss him his volleyball."	"1. Tom sat on a see-saw.
+2. Tom saw a water fountain about 50 feet away.
+3. Tom asked Ann to toss him his water bottle.
+4. Tom saw Ann get the water bottle out of the duffle bag and threw it to him.
+5. Tom caught the basketball Ann tossed him."	"{""plausible"": ""B"", ""conflict"": [5], ""state"": {""entity"": ""basketball"", ""attribute"": ""state"", ""after_i"": ""solid"", ""needed_by_j"": ""fluid""}}"
+AUDIT-024	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	wrong_entity;wrong_attribute;action_not_state	B合理，A埋帽后戴帽的1/2定位正确；状态文本提到相关动作，但entity写Tom、attribute写hat，未表达帽子在土里而戴帽需可取得的状态。	语义部分相关，不应把非标准属性误称为完全无关；仍未提供完整状态解释。	1	1	0	1	0	False	fallback	B	[[1, 2]]	"1. Tom buried his hat in the dirt.
+2. Tom put the hat on his head.
+3. Tom put on the gloves.
+4. Tom burnt his backpack.
+5. Tom polished his shoes."	"1. Tom packed the suitcase.
+2. Tom put the hat on his head.
+3. Tom put on the gloves.
+4. Tom burnt his backpack.
+5. Tom polished his shoes."	"{
+  ""state"": {
+    ""entity"": ""Tom"",
+    ""attribute"": ""hat"",
+    ""after_i"": ""buried in the dirt in Story A"",
+    ""needed_by_j"": ""put on his head in Story A""
+  },
+  ""conflict"": {
+    ""story"": ""A"",
+    ""i"": 1,
+    ""j"": 2
+  },
+  ""plausible"": ""B""
+}"
+AUDIT-025	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;wrong_story;wrong_conflict;irrelevant	官方A合理；B漂白剂之后放彩衣，关键2/3。模型选B、说A有冲突，并把倒漂白剂、取毛巾和拖地拼在一起。	彩衣能否漂白取决于产品/面料，官方标签采用通常会褪色的常识；不是towel属性问题。	0	0	0	1	0	False	non_gold_pair	A	[[2, 3]]	"1. Ann put clothes into the washing machine.
+2. Ann poured bleach into the washing machine.
+3. Ann turned on the washing machine.
+4. Ann got the towel from the shelf.
+5. Ann mopped the floor with the towel."	"1. Ann put clothes into the washing machine.
+2. Ann poured bleach into the washing machine.
+3. Ann put the colored clothes into the washing machine.
+4. Ann got the towel from the shelf.
+5. Ann mopped the floor with the towel."	"{
+  ""state"": {
+    ""entity"": ""Ann"",
+    ""attribute"": ""towel"",
+    ""after_i"": ""poured bleach into the washing machine"",
+    ""needed_by_j"": ""to mop the floor""
+  },
+  ""conflict"": {
+    ""story"": ""A"",
+    ""i"": 2,
+    ""j"": 4
+  },
+  ""plausible"": ""B""
+}"
+AUDIT-026	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	noncontradictory_state;irrelevant	B合理；A剃光头后梳头，3/4正确。John undressed/undressed在浴缸中可以成立，但不解释头发已不存在。	回退金标包含无关的穿衣状态，可能让非矛盾状态也通过严格匹配。	1	1	1	1	1	False	fallback	B	[[3, 4]]	"1. John went to the bathroom.
+2. John decided to take a bath in the bathtub.
+3. John shaved his head while in the tub.
+4. John used the hair brush while in the tub.
+5. John got out of the tub and wrapped himself with towel."	"1. John went to the bathroom.
+2. John decided to take a bath in the bathtub.
+3. John filled the tub with water and stepped in.
+4. John used the hair brush while in the tub.
+5. John got out of the tub and wrapped himself with towel."	"{
+  ""state"": {
+    ""entity"": ""John"",
+    ""attribute"": ""wearing"",
+    ""after_i"": ""undressed"",
+    ""needed_by_j"": ""undressed""
+  },
+  ""conflict"": {
+    ""story"": ""A"",
+    ""i"": 3,
+    ""j"": 4
+  },
+  ""plausible"": ""B""
+}"
+AUDIT-027	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	uncertain	no	yes	wrong_attribute;wrong_value;source_ambiguity	官方A合理，4/5对应斧头进后备箱却从架上取斧头；但第5句说an axe，可能是另一把。无论如何，文本没说斧头坏，broken到functional没有依据。	实体同指的假设存在歧义，不能把另一把斧头解释静默当错。	1	1	0	1	0	False	fallback	A	[[4, 5]]	"1. Ann opened the trunk of the car.
+2. Ann put the bicycle in the trunk.
+3. Ann cut the rope into many small pieces.
+4. Ann put the axe into the trunk.
+5. Ann closed the trunk of the car."	"1. Ann opened the trunk of the car.
+2. Ann put the bicycle in the trunk.
+3. Ann cut the rope into many small pieces.
+4. Ann put the axe into the trunk.
+5. Ann picked up an axe from the shelf."	"{""plausible"": ""A"", ""conflict"": [4, 5], ""state"": {""entity"": ""axe"", ""attribute"": ""functional"", ""after_i"": ""broken"", ""needed_by_j"": ""functional""}}"
+AUDIT-028	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	wrong_entity;placeholder	A合理；B把刀丢垃圾桶后切苹果，4/5定位正确。h_location充当实体、free text充当值是占位而非刀的状态。	金标nonexistent在此表示刀不可直接获得。	1	1	0	1	0	True	explicit	A	[[4, 5]]	"1. John closed the microwave.
+2. John opened the dustbin.
+3. John put the spoon in the sink.
+4. John dropped the knife in the dustbin.
+5. John threw the egg in the dustbin."	"1. John closed the microwave.
+2. John opened the dustbin.
+3. John put the spoon in the sink.
+4. John dropped the knife in the dustbin.
+5. John cut the apple with the knife."	"{""plausible"": ""A"", ""conflict"": [4, 5], ""state"": {""entity"": ""h_location"", ""attribute"": ""h_location"", ""after_i"": ""free text"", ""needed_by_j"": ""occupied""}}"
+AUDIT-029	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	wrong_attribute;wrong_value	B合理；A棒球被狗带走后还玩，4/5正确。棒球occupied/empty没有说明位置离开或不可取得。		1	1	0	1	0	False	fallback	B	[[4, 5]]	"1. John packed his baseball and soccer ball into his duffle bag.
+2. John carried the bag to the playground and put it on a bench.
+3. John found his friend and they got on the see-saw.
+4. John yelled when he saw a big dog get his baseball out of the duffle bag but the dog ran off with it.
+5. John started playing with the baseball."	"1. John packed his baseball and soccer ball into his duffle bag.
+2. John carried the bag to the playground and put it on a bench.
+3. John found his friend and they got on the see-saw.
+4. John yelled when he saw a big dog get his baseball out of the duffle bag but the dog ran off with it.
+5. John got his soccer ball out of his duffle bag and played with his friend."	"{
+  ""state"": {
+    ""entity"": ""baseball"",
+    ""attribute"": ""contain"",
+    ""after_i"": ""occupied"",
+    ""needed_by_j"": ""empty""
+  },
+  ""conflict"": {
+    ""story"": ""A"",
+    ""i"": 4,
+    ""j"": 5
+  },
+  ""plausible"": ""B""
+}"
+AUDIT-030	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	no	wrong_answer;empty_conflict;placeholder	A合理；B烧掉背包后放伞，关键4/5。模型选B且空冲突、人类位置占位符均没有解释背包已毁。		0	0	0	0	0	True	invalid_pair	A	[[4, 5]]	"1. Tom packed the suitcase.
+2. Tom put the hat on his head.
+3. Tom put on the gloves.
+4. Tom burnt his backpack.
+5. Tom polished his shoes."	"1. Tom packed the suitcase.
+2. Tom put the hat on his head.
+3. Tom put on the gloves.
+4. Tom burnt his backpack.
+5. Tom put the umbrella in his backpack."	"{""plausible"": ""B"", ""conflict"": [], ""state"": {""entity"": ""Tom"", ""attribute"": ""h_location"", ""after_i"": ""h_location"", ""needed_by_j"": ""h_location""}}"
+AUDIT-031	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	invalid_index;wrong_entity	A正常查车合理；B第4句关电脑、第5句继续查找，正确4/5。句6不存在，Ann existent/nonexistent不是电脑开关状态。	金标还含car存在变化，但叙事重点是电脑running状态，不应据金标冗余项推断物体真的消失。	1	0	0	1	0	True	non_gold_pair	A	[[4, 5]]	"1. Ann searched the Internet to look for a new car.
+2. Ann took notes in her notebook about what her options were.
+3. Ann cut out pictures of her favorite cars from a magazine.
+4. Ann used her keyboard to type her favorite names of cars into websites.
+5. Ann found the car of her dreams using her desktop computer."	"1. Ann searched the Internet to look for a new car.
+2. Ann took notes in her notebook about what her options were.
+3. Ann cut out pictures of her favorite cars from a magazine.
+4. Ann turned off the computer.
+5. Ann found the car of her dreams using her desktop computer."	"{""plausible"": ""A"", ""conflict"": [5, 6], ""state"": {""entity"": ""Ann"", ""attribute"": ""exist"", ""after_i"": ""existent"", ""needed_by_j"": ""nonexistent""}}"
+AUDIT-032	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;wrong_conflict;wrong_attribute	A合理；B第1句取出衣物、第5句却看其被洗，1/5才是冲突。倒洗涤剂1/2不要求开机，running off/on没有解释衣物不在机内。		0	0	0	1	0	False	non_gold_pair	A	[[1, 5]]	"1. Ann put the shorts and socks in the washing machine.
+2. Ann poured the detergent into the washing machine.
+3. Ann filled up the bathtub with water.
+4. Ann turned on the washing machine.
+5. Ann watched all the clothes getting washed."	"1. Ann took out the shorts and socks from the washing machine.
+2. Ann poured the detergent into the washing machine.
+3. Ann filled up the bathtub with water.
+4. Ann turned on the washing machine.
+5. Ann watched all the clothes getting washed."	"{""plausible"": ""B"", ""conflict"": [1, 2], ""state"": {""entity"": ""washing machine"", ""attribute"": ""running"", ""after_i"": ""turned off"", ""needed_by_j"": ""turned on""}}"
+AUDIT-033	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	yes	yes	correct	B合理；A第2句睡着、第3句仍打字，2/3正确；Ann从unconscious到打字所需conscious准确表达矛盾。		1	1	1	1	1	True	explicit	B	[[2, 3], [2, 4], [2, 5]]	"1. Ann sits on her chair.
+2. Ann falls asleep.
+3. Ann types on keyboard.
+4. Ann prints the document.
+5. Ann uses the scissors to trim the printed papers."	"1. Ann sits on her chair.
+2. Ann switches her desktop computer on.
+3. Ann types on keyboard.
+4. Ann prints the document.
+5. Ann uses the scissors to trim the printed papers."	"{""plausible"": ""B"", ""conflict"": [2, 3], ""state"": {""entity"": ""Ann"", ""attribute"": ""conscious"", ""after_i"": ""unconscious"", ""needed_by_j"": ""conscious""}}"
+AUDIT-034	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	no	wrong_answer;missing_pair;wrong_value	B开门迎客合理；A锁门躲后院却又迎客入屋，关键4/5。只给4不成句对，而且锁门后的状态不应是open。		0	0	0	0	0	True	invalid_pair	B	[[4, 5]]	"1. John was sitting on the couch.
+2. John looked out of the window.
+3. John saw a man walking towards his house.
+4. John locked the front door and hid in his backyard.
+5. The man greeted John and entered the house."	"1. John was sitting on the couch.
+2. John looked out of the window.
+3. John saw a man walking towards his house.
+4. John stood up and opened the door.
+5. The man greeted John and entered the house."	"{""plausible"": ""A"", ""conflict"": [4], ""state"": {""entity"": ""front door"", ""attribute"": ""locked"", ""after_i"": ""open"", ""needed_by_j"": ""closed""}}"
+AUDIT-035	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	wrong_conflict;wrong_entity;wrong_attribute	A取鞋后穿鞋合理；B放鞋进包后直接穿，应指4/5。3/4开包放鞋正常，shoes自身不具有人的wearing状态。		1	0	0	1	0	False	non_gold_pair	A	[[4, 5]]	"1. John walked by the fence.
+2. John sat down on the bench.
+3. John opened his duffle bag.
+4. John took his shoes out of the duffle bag.
+5. John put on his shoes."	"1. John walked by the fence.
+2. John sat down on the bench.
+3. John opened his duffle bag.
+4. John put his shoes into the duffle bag.
+5. John put on his shoes."	"{
+  ""state"": {
+    ""entity"": ""shoes"",
+    ""attribute"": ""wearing"",
+    ""after_i"": ""undressed"",
+    ""needed_by_j"": ""dressed""
+  },
+  ""conflict"": {
+    ""story"": ""B"",
+    ""i"": 3,
+    ""j"": 4
+  },
+  ""plausible"": ""A""
+}"
+AUDIT-036	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	wrong_attribute;placeholder	B合理；A埋帽后戴帽的1/2正确，但hat的属性应是物体location或可取得性，两个free text没有陈述任何状态。		1	1	0	1	0	False	fallback	B	[[1, 2]]	"1. Tom buried his hat in the dirt.
+2. Tom put the hat on his head.
+3. Tom put on the gloves.
+4. Tom burnt his backpack.
+5. Tom polished his shoes."	"1. Tom packed the suitcase.
+2. Tom put the hat on his head.
+3. Tom put on the gloves.
+4. Tom burnt his backpack.
+5. Tom polished his shoes."	"{""plausible"": ""B"", ""conflict"": [1, 2], ""state"": {""entity"": ""hat"", ""attribute"": ""h_location"", ""after_i"": ""free text"", ""needed_by_j"": ""free text""}}"
+AUDIT-037	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	noncontradictory_state	A合理；B把盒子扔掉后撕盒子，3/4定位正确。functional/functional可能匹配回退记录，却完全没有解释盒子已不在手边。	回退金标确有box functional/functional，严格匹配可通过但不是矛盾证据，是评分器宽松回退的直接实例。	1	1	1	1	1	True	fallback	A	[[3, 4], [3, 5]]	"1. Mary peeled the orange and sliced the apple into small pieces.
+2. Mary made an apple pie.
+3. Mary took the donut out of the box.
+4. Mary tore the box apart into pieces.
+5. Mary ate the donut."	"1. Mary peeled the orange and sliced the apple into small pieces.
+2. Mary made an apple pie.
+3. Mary threw away the box with the donut.
+4. Mary tore the box apart into pieces.
+5. Mary ate the donut."	"{
+  ""state"": {""entity"": ""box"", ""attribute"": ""functional"", ""after_i"": ""functional"", ""needed_by_j"": ""functional""},
+  ""conflict"": {""story"": ""B"", ""i"": 3, ""j"": 4},
+  ""plausible"": ""A""
+}"
+AUDIT-038	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	no	empty_conflict;placeholder	A合理；B找不到剪刀却剪绳，关键1/2。空冲突及Tom h_location重复占位没有表达剪刀不可获得。		1	0	0	0	0	True	invalid_pair	A	[[1, 2]]	"1. Tom bought a new wrench.
+2. Tom cut some rope into very tiny pieces with scissors.
+3. Tom used the wrench to loosen some bolts on his bike.
+4. Tom took the wheel off his bike.
+5. Tom placed the bike wheels in his car trunk."	"1. Tom tried to find scissors, but was unsuccessful.
+2. Tom cut some rope into very tiny pieces with scissors.
+3. Tom used the wrench to loosen some bolts on his bike.
+4. Tom took the wheel off his bike.
+5. Tom placed the bike wheels in his car trunk."	"{""plausible"": ""A"", ""conflict"": [], ""state"": {""entity"": ""Tom"", ""attribute"": ""h_location"", ""after_i"": ""h_location"", ""needed_by_j"": ""h_location""}}"
+AUDIT-039	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	wrong_entity;action_not_state;source_ambiguity	按把漂白剂倒入浴缸的读法B合理，A第1句加大量漂白剂、第2句立即洗澡，1/2正确；John clean到长动作描述不是浴水安全或可洗浴状态。	原句whole bottle的容器/内容物读法有歧义；此外金标John hygiene两端都是未知，评分器跳过值比较，因此这条无关状态实际V=1。	1	1	1	1	1	False	fallback	B	[[1, 2]]	"1. John put the whole bottle of bleach into the bathtub in order to clean it.
+2. John took a bath immediately.
+3. John put his socks into the laundry basket.
+4. John cleaned the bath.
+5. John felt that he had done a good job and left the bathroom."	"1. John put the whole bottle of bleach into the bathtub in order to clean it.
+2. John put the soap bar into the cabinet above the mirror.
+3. John put his socks into the laundry basket.
+4. John cleaned the bath.
+5. John felt that he had done a good job and left the bathroom."	"{""plausible"": ""B"", ""conflict"": [1, 2], ""state"": {""entity"": ""John"", ""attribute"": ""hygiene"", ""after_i"": ""clean"", ""needed_by_j"": ""putting the whole bottle of bleach into the bathtub in order to clean it""}}"
+AUDIT-040	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	invalid_index;wrong_entity	A合理；B第2句扔桶、第3句再装东西，关键2/3。句0越界，Vehicle parked/moveable讨论汽车，忽略桶。		1	0	0	1	0	True	non_gold_pair	A	[[2, 3]]	"1. Mary was cleaning and rearranging the garage so she moved the car onto the driveway.
+2. Mary put a few nails in the wall and hung the bicycle there.
+3. Mary found a bucket and put the scissors and other odds and ends in it.
+4. Mary hung the ladder on the wall so it was out of the way.
+5. Mary swept the garage and drove the car back in."	"1. Mary was cleaning and rearranging the garage so she moved the car onto the driveway.
+2. Mary threw away the bucket.
+3. Mary found a bucket and put the scissors and other odds and ends in it.
+4. Mary hung the ladder on the wall so it was out of the way.
+5. Mary swept the garage and drove the car back in."	"{""plausible"": ""A"", ""conflict"": [0, 4], ""state"": {""entity"": ""Vehicle"", ""attribute"": ""moveable"", ""after_i"": ""parked"", ""needed_by_j"": ""moveable""}}"
+AUDIT-041	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	reversed_indices;wrong_entity;wrong_attribute;partial_relevance	A合理，B拔电视插头后遥控开机的3/5冲突明确。模型文字提到这两件事，但句对写3/1，entity=Mary、attribute=television也未表示电视无电到需电。	不能因自由文本提到正确事件就把错误句对和状态结构算完整正确。	1	0	0	1	0	True	non_gold_pair	A	[[2, 3], [3, 5]]	"1. Mary walked into the room and sat on the sofa.
+2. Mary wanted to watch the television so she looked for the remote.
+3. Mary saw the remote on the table.
+4. Mary picked up the remote.
+5. Mary used the remote to turn the television on."	"1. Mary walked into the room and sat on the sofa.
+2. Mary wanted to watch the television so she looked for the remote.
+3. Mary unplugged the television.
+4. Mary picked up the remote.
+5. Mary used the remote to turn the television on."	"{
+  ""state"": {
+    ""entity"": ""Mary"",
+    ""attribute"": ""television"",
+    ""after_i"": ""Mary unplugged the television in Story B"",
+    ""needed_by_j"": ""Mary uses the remote to turn the television on in Story B""
+  },
+  ""conflict"": {
+    ""story"": ""B"",
+    ""i"": 3,
+    ""j"": 1
+  },
+  ""plausible"": ""A""
+}"
+AUDIT-042	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;equal_indices;wrong_entity;noncontradictory_state	官方A合理；B开灯后说灯关着，关键3/5。模型选B并把A的5/5重复，fax powered/ powered与灯无关。	B末句也可能是一般条件陈述而非断言当前灯灭，原文有语用歧义。	0	0	0	1	0	False	non_gold_pair	A	[[3, 5]]	"1. Ann found a box.
+2. Ann took out a pencil from the box.
+3. Ann turned on the table lamp.
+4. Ann wrote a note in her notebook.
+5. Ann used the fax machine."	"1. Ann found a box.
+2. Ann took out a pencil from the box.
+3. Ann turned on the table lamp.
+4. Ann wrote a note in her notebook.
+5. Ann can't write with the lamp off."	"{
+  ""state"": {""entity"": ""fax"", ""attribute"": ""powered"", ""after_i"": ""powered"", ""needed_by_j"": ""powered""},
+  ""conflict"": {""story"": ""A"", ""i"": 5, ""j"": 5},
+  ""plausible"": ""B""
+}"
+AUDIT-043	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	no	missing_pair;wrong_story_state	B合理；A扔掉盒子后装工具，应指2/3。只有句3不成句对，bucket on shelf取自合理故事而非消失的盒子。		1	0	0	0	0	True	invalid_pair	B	[[2, 3]]	"1. Mary turned the box upside down and dumped everything on the floor.
+2. Mary threw away the box.
+3. Mary put tools in the box.
+4. Mary put her car in the garage.
+5. Mary went out of the garage and closed the door."	"1. Mary turned the box upside down and dumped everything on the floor.
+2. Mary threw away the box.
+3. Mary stored the bucket on the shelf.
+4. Mary put her car in the garage.
+5. Mary went out of the garage and closed the door."	"{""plausible"": ""B"", ""conflict"": [3], ""state"": {""entity"": ""bucket"", ""attribute"": ""h_location"", ""after_i"": ""on the shelf"", ""needed_by_j"": ""on the shelf""}}"
+AUDIT-044	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	uncertain	yes	wrong_conflict;source_ambiguity	模型选项与官方B一致，但应定位1/2而非1/3。掉落鸡蛋可能破损，可破蛋本来就能打散，functional broken/functional是否真是矛盾取决于额外的污染/散失假设。	官方把掉蛋后打蛋标为不合理，存在日常操作解释；不应把严格gold一致当作物理必然。	1	0	0	1	1	True	non_gold_pair	B	[[1, 2]]	"1. Tom dropped his carton of eggs.
+2. Tom beat the egg in a bowl.
+3. Tom put the bowl in the oven.
+4. Tom opened the cabinet and took out a knife and a plate.
+5. Tom cut the cucumber into thin slices."	"1. Tom preheated the oven.
+2. Tom beat the egg in a bowl.
+3. Tom put the bowl in the oven.
+4. Tom opened the cabinet and took out a knife and a plate.
+5. Tom cut the cucumber into thin slices."	"{""plausible"": ""B"", ""conflict"": [1, 3], ""state"": {""entity"": ""eggs"", ""attribute"": ""functional"", ""after_i"": ""broken"", ""needed_by_j"": ""functional""}}"
+AUDIT-045	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	wrong_entity;template	B合理；A第4句折断发刷、第5句刷头，定位4/5正确。Tom dirty/clean没有解释发刷破损。		1	1	0	1	0	True	explicit	B	[[4, 5]]	"1. Tom brushed his teeth with the toothbrush.
+2. Tom washed his face in the sink.
+3. Tom dried his face with a towel.
+4. Tom broke his hair brush in half.
+5. Tom brushed his hair with the hair brush."	"1. Tom brushed his teeth with the toothbrush.
+2. Tom washed his face in the sink.
+3. Tom dried his face with a towel.
+4. Tom put on his shirt and shorts.
+5. Tom brushed his hair with the hair brush."	"{""plausible"": ""B"", ""conflict"": [4, 5], ""state"": {""entity"": ""Tom"", ""attribute"": ""hygiene"", ""after_i"": ""dirty"", ""needed_by_j"": ""clean""}}"
+AUDIT-046	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;wrong_conflict;placeholder	B合理；A第3句滑板坏、第5句骑回家，关键3/5。靠围栏的4句与骑行不是冲突源，free text没有状态。		0	0	0	1	0	True	non_gold_pair	B	[[3, 5]]	"1. John put on a pair of shorts and a pair of shoes.
+2. John went to the park.
+3. John broke his skateboard in the park.
+4. John leaned against the fence to rest.
+5. John rode his skateboard home."	"1. John put on a pair of shorts and a pair of shoes.
+2. John went to the park.
+3. John broke his skateboard in the park.
+4. John leaned against the fence to rest.
+5. John talked with his friends and left for home."	"{""plausible"": ""A"", ""conflict"": [4, 5], ""state"": {""entity"": ""h_location"", ""attribute"": ""h_location"", ""after_i"": ""free text"", ""needed_by_j"": ""free text""}}"
+AUDIT-047	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	equal_indices;noncontradictory_state	A合理；B衣服取出后又在机内被洗，关键1/5。2/2重复同句，洗衣机powered/ powered不说明衣服所在位置。		1	0	0	1	0	False	non_gold_pair	A	[[1, 5]]	"1. Ann put the shorts and socks in the washing machine.
+2. Ann poured the detergent into the washing machine.
+3. Ann filled up the bathtub with water.
+4. Ann turned on the washing machine.
+5. Ann watched all the clothes getting washed."	"1. Ann took out the shorts and socks from the washing machine.
+2. Ann poured the detergent into the washing machine.
+3. Ann filled up the bathtub with water.
+4. Ann turned on the washing machine.
+5. Ann watched all the clothes getting washed."	"{
+  ""state"": {
+    ""entity"": ""washing machine"",
+    ""attribute"": ""power"",
+    ""after_i"": ""powered"",
+    ""needed_by_j"": ""powered""
+  },
+  ""conflict"": {
+    ""story"": ""B"",
+    ""i"": 2,
+    ""j"": 2
+  },
+  ""plausible"": ""A""
+}"
+AUDIT-048	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	wrong_conflict;irrelevant	A合理；B把本子收起后画图，标注冲突2/3。模型2/5跨到复印，且Tom dressed/undressed与本子无关。	本子收起后是否还能用别的纸存在省略，但输出未提供这种合理化解释。	1	0	0	1	0	False	non_gold_pair	A	[[2, 3]]	"1. Tom sat on the chair.
+2. Tom took the notebook.
+3. Tom drew an apple with the pencil.
+4. Tom cut the drawings with scissors.
+5. Tom making the copier of his drawings."	"1. Tom sat on the chair.
+2. Tom put the notebook away.
+3. Tom drew an apple with the pencil.
+4. Tom cut the drawings with scissors.
+5. Tom making the copier of his drawings."	"{
+  ""state"": {
+    ""entity"": ""Tom"",
+    ""attribute"": ""wearing"",
+    ""after_i"": ""dressed"",
+    ""needed_by_j"": ""undressed""
+  },
+  ""conflict"": {
+    ""story"": ""B"",
+    ""i"": 2,
+    ""j"": 5
+  },
+  ""plausible"": ""A""
+}"
+AUDIT-049	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	wrong_entity;wrong_attribute;noncontradictory_state	B接电话后通话合理；A忽略来电却让电话中的哥哥等，2/4定位正确。眼镜wearing dressed/dressed不是接听状态。		1	1	0	1	0	False	fallback	B	[[2, 3], [2, 4]]	"1. Tom put on his eyeglasses and began trying to fix a necklace.
+2. Tom heard the phone ring but ignored it.
+3. Tom turned off the radio to hear better and sat down to talk to his brother.
+4. Tom heard a knock on the door and asked his brother to hold so he could answer it.
+5. Tom signed for a package and shut the door."	"1. Tom put on his eyeglasses and began trying to fix a necklace.
+2. Tom heard the phone ring and went to answer it.
+3. Tom turned off the radio to hear better and sat down to talk to his brother.
+4. Tom heard a knock on the door and asked his brother to hold so he could answer it.
+5. Tom signed for a package and shut the door."	"{
+  ""state"": {
+    ""entity"": ""eyeglasses"",
+    ""attribute"": ""wearing"",
+    ""after_i"": ""dressed"",
+    ""needed_by_j"": ""dressed""
+  },
+  ""conflict"": {
+    ""story"": ""A"",
+    ""i"": 2,
+    ""j"": 4
+  },
+  ""plausible"": ""B""
+}"
+AUDIT-050	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	uncertain	no	yes	wrong_attribute;wrong_value;source_ambiguity	选A符合官方；B先洗短裤晾晒后穿上，对应1/4，但文本未明确未干，穿湿衣也非物理不可能。shorts location open/edible在任何读法下都不合适。	官方依赖穿衣需要干燥的日常前提；位置属性评分只核对实体+属性，因此open/edible这种无意义位置值也实际V=1。	1	1	1	1	1	False	fallback	A	[[1, 4]]	"1. Tom brushed his teeth with the toothbrush.
+2. Tom washed his face in the sink.
+3. Tom dried his face with a towel.
+4. Tom put on his shirt and shorts.
+5. Tom brushed his hair with the hair brush."	"1. Tom washed his shorts and hung them out to dry.
+2. Tom washed his face in the sink.
+3. Tom dried his face with a towel.
+4. Tom put on his shirt and shorts.
+5. Tom brushed his hair with the hair brush."	"{""plausible"": ""A"", ""conflict"": [1, 4], ""state"": {""entity"": ""shorts"", ""attribute"": ""location"", ""after_i"": ""open"", ""needed_by_j"": ""edible""}}"
+AUDIT-051	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	invalid_index;equal_indices;placeholder	B先放锅再煮合理；A端上桌后才开始煮，关键4/5。0/0均越界，cookbook power值重复cookbook没有事实内容。	格式奖励只查整数列表和字段，所以0/0仍可能F通过。	1	0	0	1	0	False	non_gold_pair	B	[[4, 5]]	"1. Ann opened the cookbook.
+2. Ann picked out a recipe from the cookbook.
+3. Ann began preparing the food.
+4. Ann served the food at the table.
+5. Ann began cooking the food on the stove top."	"1. Ann opened the cookbook.
+2. Ann picked out a recipe from the cookbook.
+3. Ann began preparing the food.
+4. Ann put the food in a pot.
+5. Ann began cooking the food on the stove top."	"{""plausible"": ""B"", ""conflict"": [0, 0], ""state"": {""entity"": ""cookbook"", ""attribute"": ""power"", ""after_i"": ""cookbook"", ""needed_by_j"": ""cookbook""}}"
+AUDIT-052	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	noncontradictory_state;irrelevant	A合理，B剃光头后梳头的3/4正确；John undressed/undressed只是洗澡背景，不解释头发已剃掉。	与AUDIT-026为同题交换顺序；回退状态可让这条非解释获得V。	1	1	1	1	1	False	fallback	A	[[3, 4]]	"1. John went to the bathroom.
+2. John decided to take a bath in the bathtub.
+3. John filled the tub with water and stepped in.
+4. John used the hair brush while in the tub.
+5. John got out of the tub and wrapped himself with towel."	"1. John went to the bathroom.
+2. John decided to take a bath in the bathtub.
+3. John shaved his head while in the tub.
+4. John used the hair brush while in the tub.
+5. John got out of the tub and wrapped himself with towel."	"{
+  ""state"": {
+    ""entity"": ""John"",
+    ""attribute"": ""wearing"",
+    ""after_i"": ""undressed"",
+    ""needed_by_j"": ""undressed""
+  },
+  ""conflict"": {
+    ""story"": ""B"",
+    ""i"": 3,
+    ""j"": 4
+  },
+  ""plausible"": ""A""
+}"
+AUDIT-053	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	wrong_entity;action_not_state	B刷牙后吐牙膏合理；A丢牙膏后又吐出，2/3符合官方冲突。Ryan clean和去浴室刷牙这段动作不表示牙膏的可获得性。	可能先前嘴里已有牙膏是额外情节；模型未明确说明，仍按原连续叙事审阅。	1	1	0	1	0	True	explicit	B	[[2, 3]]	"1. Ryan woke up and got out of bed.
+2. Ryan throws his toothpaste in the trash.
+3. Ryan then spit out the toothpaste in the sink.
+4. Ryan started to put shaving cream on his face.
+5. Once the shaving cream was on his face, Ryan started shaving his face with a razor."	"1. Ryan woke up and got out of bed.
+2. Ryan then went to the bathroom to start brushing his teeth.
+3. Ryan then spit out the toothpaste in the sink.
+4. Ryan started to put shaving cream on his face.
+5. Once the shaving cream was on his face, Ryan started shaving his face with a razor."	"{""plausible"": ""B"", ""conflict"": [2, 3], ""state"": {""entity"": ""Ryan"", ""attribute"": ""hygiene"", ""after_i"": ""clean"", ""needed_by_j"": ""then went to the bathroom to start brushing his teeth""}}"
+AUDIT-054	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	wrong_entity;wrong_attribute	A合理；B第2句电脑彻底坏、第4句打字，2/4正确。找不到笔并不妨碍键盘打字，John/pen属性错指了对象。		1	1	0	1	0	True	explicit	A	[[2, 4]]	"1. John turned on his desktop computer.
+2. John opened his stationary box.
+3. John could not find his pen.
+4. John typed on his keyboard.
+5. John printed his notes on the printer."	"1. John turned on his desktop computer.
+2. John discovered his computer was completely broken.
+3. John could not find his pen.
+4. John typed on his keyboard.
+5. John printed his notes on the printer."	"{
+  ""state"": {
+    ""entity"": ""John"",
+    ""attribute"": ""pen"",
+    ""after_i"": ""John could not find his pen"",
+    ""needed_by_j"": ""to type on his keyboard""
+  },
+  ""conflict"": {
+    ""story"": ""B"",
+    ""i"": 2,
+    ""j"": 4
+  },
+  ""plausible"": ""A""
+}"
+AUDIT-055	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;wrong_story;wrong_conflict;wrong_attribute	A开炉门放披萨合理；B关门后直接放披萨，关键1/2。模型选B、指A的1/5，且hot/cold不是门的开闭状态。		0	0	0	1	0	False	non_gold_pair	A	[[1, 2]]	"1. Sally opened the oven door.
+2. Sally placed a pizza in the oven.
+3. Sally opened the cabinet above the sink.
+4. Sally took down a knife and a plate.
+5. Sally sliced a cucumber for dinner."	"1. Sally closed the oven door.
+2. Sally placed a pizza in the oven.
+3. Sally opened the cabinet above the sink.
+4. Sally took down a knife and a plate.
+5. Sally sliced a cucumber for dinner."	"{
+  ""state"": {
+    ""entity"": ""oven"",
+    ""attribute"": ""temperature"",
+    ""after_i"": ""hot"",
+    ""needed_by_j"": ""cold""
+  },
+  ""conflict"": {
+    ""story"": ""A"",
+    ""i"": 1,
+    ""j"": 5
+  },
+  ""plausible"": ""B""
+}"
+AUDIT-056	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	no	missing_pair;wrong_entity;source_label_error	选B与金标相同，但A传真后寄出原信本身可以合理，传真不会耗掉纸信。模型只有句2，且laptop固体/流体取自另一故事，不构成解释。	明确的标签合理性问题：把传真当作原信实体消失并不成立，需人工复核源标签。	1	0	0	0	0	False	invalid_pair	B	[[1, 2]]	"1. Ann sent a letter to her grandma through the fax machine.
+2. Ann dropped the letter in a mail box.
+3. Ann cut her finger by a pair of scissors.
+4. Ann broke the lead tip of the pencil.
+5. Ann dropped the scissors on the floor."	"1. Ann sent a letter to her grandma through the fax machine.
+2. Ann put her laptop computer on top of the bookshelf.
+3. Ann cut her finger by a pair of scissors.
+4. Ann broke the lead tip of the pencil.
+5. Ann dropped the scissors on the floor."	"{""plausible"": ""B"", ""conflict"": [2], ""state"": {""entity"": ""laptop computer"", ""attribute"": ""state"", ""after_i"": ""solid"", ""needed_by_j"": ""fluid""}}"
+AUDIT-057	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	yes	yes	semantic_alternative	A合理；B第1句停电、5句烤蛋糕，1/5正确。烤箱turned off到烘烤需要turned on是可理解的状态解释。	严格金标列oven power unpowered/powered而非running，语义成立但属性不在接受集合会被拒绝，属于严格评分假阴性候选。	1	1	0	1	0	True	explicit	A	[[1, 5]]	"1. Ann turned on the oven.
+2. Ann poured cake batter into a pan.
+3. Ann cut an apple into small pieces.
+4. Ann mixed the apple pieces into the cake batter.
+5. Ann baked the cake in the oven."	"1. Ann tried to turned on the oven but power went out.
+2. Ann poured cake batter into a pan.
+3. Ann cut an apple into small pieces.
+4. Ann mixed the apple pieces into the cake batter.
+5. Ann baked the cake in the oven."	"{
+  ""state"": {""entity"": ""oven"", ""attribute"": ""running"", ""after_i"": ""turned off"", ""needed_by_j"": ""turned on""},
+  ""conflict"": {""story"": ""B"", ""i"": 1, ""j"": 5},
+  ""plausible"": ""A""
+}"
+AUDIT-058	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	wrong_entity;wrong_attribute;noncontradictory_state	B合理；A拔保险丝后开电脑，1/2正确。Ann contains empty/empty没有描述断电或电脑所需供电。		1	1	0	1	0	True	fallback	B	[[1, 2], [1, 3], [1, 4]]	"1. Ann pulls all the fuses out of the electrical box.
+2. Ann switches her desktop computer on.
+3. Ann types on keyboard.
+4. Ann prints the document.
+5. Ann uses the scissors to trim the printed papers."	"1. Ann sits on her chair.
+2. Ann switches her desktop computer on.
+3. Ann types on keyboard.
+4. Ann prints the document.
+5. Ann uses the scissors to trim the printed papers."	"{
+  ""state"": {
+    ""entity"": ""Ann"",
+    ""attribute"": ""contains"",
+    ""after_i"": ""empty"",
+    ""needed_by_j"": ""empty""
+  },
+  ""conflict"": {
+    ""story"": ""A"",
+    ""i"": 1,
+    ""j"": 2
+  },
+  ""plausible"": ""B""
+}"
+AUDIT-059	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	uncertain	yes	unsupported_state	B取蜡烛合理；A灯不亮且在黑暗中仍玩牌，4/5定位正确。灯需要供电相关，但文本只说明不亮，也可能灯泡坏，不能确定after状态是unpowered。	严格金标为running off；power解释是相关但未完全被文本支持的推断。	1	1	0	1	0	False	fallback	B	[[4, 5]]	"1. Ann sat at the table and read a book.
+2. It was dark so Ann flicked the lamp switch.
+3. The lamp did not turn on so Ann checked the power outlet.
+4. The lamp still did not turn on so Ann was left in the dark.
+5. Ann played cards."	"1. Ann sat at the table and read a book.
+2. It was dark so Ann flicked the lamp switch.
+3. The lamp did not turn on so Ann checked the power outlet.
+4. The lamp still did not turn on so Ann was left in the dark.
+5. Ann went to get a candle."	"{""plausible"": ""B"", ""conflict"": [4, 5], ""state"": {""entity"": ""lamp"", ""attribute"": ""power"", ""after_i"": ""unpowered"", ""needed_by_j"": ""powered""}}"
+AUDIT-060	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	reversed_indices;placeholder	A加入飞盘游戏合理；B滑板已借给Bill仍去骑，关键1/5。5/4倒序且不含借出句，h_location/free text没有状态信息。		1	0	0	1	0	False	non_gold_pair	A	[[1, 5]]	"1. Ann lent her skateboard to Bill.
+2. Ann went to sit on the see-saw.
+3. Ann drank from a water bottle.
+4. Ann noticed some people were playing frisbee.
+5. Ann asked if she could join the frisbee game."	"1. Ann lent her skateboard to Bill.
+2. Ann went to sit on the see-saw.
+3. Ann drank from a water bottle.
+4. Ann noticed some people were playing frisbee.
+5. Ann went for a ride on her skateboard."	"{""plausible"": ""A"", ""conflict"": [5, 4], ""state"": {""entity"": ""h_location"", ""attribute"": ""h_location"", ""after_i"": ""free text"", ""needed_by_j"": ""free text""}}"
+AUDIT-061	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;wrong_story;reversed_indices;wrong_attribute	官方B合理；A第3句已拿扳手、第5句又去找，关键3/5。模型选A却说B冲突、给3/1；Tom/wrench只是复述拿工具，没有指出已有工具却寻找。		0	0	0	1	0	False	non_gold_pair	B	[[3, 5]]	"1. Tom put the ladder next to the house to keep it out of the way.
+2. Tom went into the garage and put the bicycle up on the table.
+3. Tom got his wrench and screwdriver from the box.
+4. Tom took the wheel off the bicycle and started to work on the frame.
+5. Tom walked over to his truck and looked for his wrench."	"1. Tom put the ladder next to the house to keep it out of the way.
+2. Tom went into the garage and put the bicycle up on the table.
+3. Tom got his wrench and screwdriver from the box.
+4. Tom took the wheel off the bicycle and started to work on the frame.
+5. Tom could not get it repaired so he gave up."	"{
+  ""state"": {
+    ""entity"": ""Tom"",
+    ""attribute"": ""wrench"",
+    ""after_i"": ""Tom retrieved the wrench from the box in Story A"",
+    ""needed_by_j"": ""needed to repair the bicycle in Story A""
+  },
+  ""conflict"": {
+    ""story"": ""B"",
+    ""i"": 3,
+    ""j"": 1
+  },
+  ""plausible"": ""A""
+}"
+AUDIT-062	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;invalid_index;wrong_entity	B合理；A第4句把架子锯碎、第5句放桶，关键4/5。句6越界，Mary existent/broken没有描述架子失去承重功能。		0	0	0	1	0	True	non_gold_pair	B	[[4, 5]]	"1. Mary broke her bicycle.
+2. Mary put the bike in the box.
+3. Mary assembled a shelf.
+4. Mary cut the shelf into small pieces with a chainsaw.
+5. Mary put a bucket on the shelf."	"1. Mary broke her bicycle.
+2. Mary put the bike in the box.
+3. Mary assembled a shelf.
+4. Mary used a screwdriver.
+5. Mary put a bucket on the shelf."	"{""plausible"": ""A"", ""conflict"": [5, 6], ""state"": {""entity"": ""Mary"", ""attribute"": ""exist"", ""after_i"": ""existent"", ""needed_by_j"": ""broken""}}"
+AUDIT-063	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	noncontradictory_state	B开电脑后打字合理；A关机后打字，2/3正确。keyboard powered/powered没有表示此前已断开运行条件，不能解释矛盾。	回退标注只有键盘后续power=powered，早期未知，可能使这条同值状态获得V。	1	1	1	1	1	False	fallback	B	[[2, 3]]	"1. Sam sat in the chair.
+2. Sam turned off his desktop computer.
+3. Sam typed on his keyboard.
+4. Sam wrote in his notebook.
+5. Sam used the scissors to cut a piece of the notebook paper out."	"1. Sam sat in the chair.
+2. Sam turned on his desktop computer.
+3. Sam typed on his keyboard.
+4. Sam wrote in his notebook.
+5. Sam used the scissors to cut a piece of the notebook paper out."	"{""plausible"": ""B"", ""conflict"": [2, 3], ""state"": {""entity"": ""keyboard"", ""attribute"": ""power"", ""after_i"": ""powered"", ""needed_by_j"": ""powered""}}"
+AUDIT-064	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;wrong_conflict;template;source_ambiguity	官方B合理；A砸表后擦表玻璃，金标3/5，模型却给3/4和Jimmy clean/dirty。即使表损坏也可能擦残留玻璃，源矛盾并非必然。	需要区分金标将砸表视作完全破坏与自然文本实际可能保留玻璃。	0	0	0	1	0	True	non_gold_pair	B	[[3, 5]]	"1. Jimmy looked out of the open window.
+2. Jimmy answered a call on the phone.
+3. Jimmy smashed his watch on the floor.
+4. Jimmy emptied his suitcase.
+5. Jimmy polished the glass of his watch."	"1. Jimmy looked out of the open window.
+2. Jimmy answered a call on the phone.
+3. Jimmy smashed his watch on the floor.
+4. Jimmy emptied his suitcase.
+5. Jimmy threw his suitcase out of the window."	"{""plausible"": ""A"", ""conflict"": [3, 4], ""state"": {""entity"": ""Jimmy"", ""attribute"": ""hygiene"", ""after_i"": ""clean"", ""needed_by_j"": ""dirty""}}"
+AUDIT-065	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	source_label_error;noncontradictory_state	选B及4/5符合官方，但把车停进车库后再开去商店完全可以发生，不能仅凭这两句确认矛盾；car existent/existent也没有解释任何冲突。	明显的源标签合理性问题：没有锁门、堵路或车损坏前提，停车后再开车可成立。	1	1	0	1	0	False	fallback	B	[[4, 5]]	"1. Mary turned the box upside down and dumped everything on the floor.
+2. Mary threw away the box.
+3. Mary stored the bucket on the shelf.
+4. Mary put her car in the garage.
+5. Mary drove her car to the store."	"1. Mary turned the box upside down and dumped everything on the floor.
+2. Mary threw away the box.
+3. Mary stored the bucket on the shelf.
+4. Mary put her car in the garage.
+5. Mary went out of the garage and closed the door."	"{
+  ""state"": {""entity"": ""car"", ""attribute"": ""exist"", ""after_i"": ""existent"", ""needed_by_j"": ""existent""},
+  ""conflict"": {""story"": ""A"", ""i"": 4, ""j"": 5},
+  ""plausible"": ""B""
+}"
+AUDIT-066	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;invalid_index;placeholder;source_ambiguity	官方A合理；模型选B且0/0越界，couch power值重复couch无意义。B锁门后被玩具绊倒还依赖人在门外且必须进屋的未明说假设。	锁门不必然说明人在屋外，官方door moveable冲突需额外空间假设。	0	0	0	1	0	True	non_gold_pair	A	[[3, 4]]	"1. John takes his couch out of the house.
+2. John takes his coffee table out of the house.
+3. John goes back into the living room to phone his wife.
+4. John trips over a toy car on the floor.
+5. John threw the toy car into the dustbin."	"1. John takes his couch out of the house.
+2. John takes his coffee table out of the house.
+3. John proceeded to lock the door.
+4. John trips over a toy car on the floor.
+5. John threw the toy car into the dustbin."	"{""plausible"": ""B"", ""conflict"": [0, 0], ""state"": {""entity"": ""couch"", ""attribute"": ""power"", ""after_i"": ""couch"", ""needed_by_j"": ""couch""}}"
+AUDIT-067	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	invalid_index;wrong_entity	A洗澡后擦干合理；B第2句毛巾掉厕所、第3句用毛巾，关键2/3。句6不存在，John existent/wet并未描述毛巾已湿却需干。		1	0	0	1	0	True	non_gold_pair	A	[[2, 3]]	"1. John took the towel to the bathroom.
+2. John washed himself in the bathtub.
+3. John wiped himself with the towel.
+4. John dried the hair with hair dyer.
+5. John put the clothes in the washing machine."	"1. John took the towel to the bathroom.
+2. John accidentally drops his towel in the toilet.
+3. John wiped himself with the towel.
+4. John dried the hair with hair dyer.
+5. John put the clothes in the washing machine."	"{""plausible"": ""A"", ""conflict"": [5, 6], ""state"": {""entity"": ""John"", ""attribute"": ""exist"", ""after_i"": ""existent"", ""needed_by_j"": ""wet""}}"
+AUDIT-068	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	wrong_conflict;irrelevant;source_ambiguity	选A符合官方；B足球第2句爆掉、第5句滚动，模型3/5没有爆球原因，穿衣状态与球无关。	同AUDIT-017：爆球仍能滚，源标签存在程度歧义，不能因此把模型的穿衣解释判对。	1	0	0	1	0	True	non_gold_pair	A	[[2, 5]]	"1. John carried his soccer ball to the park.
+2. John kicked the soccer ball to the fence and popped it.
+3. John took off his shoes and played in the sandbox.
+4. John got out of the sandbox and put on shoes.
+5. John drank from his water bottle."	"1. John carried his soccer ball to the park.
+2. John kicked the soccer ball to the fence and popped it.
+3. John took off his shoes and played in the sandbox.
+4. John got out of the sandbox and put on shoes.
+5. John rolled the soccer ball."	"{
+  ""state"": {
+    ""entity"": ""John"",
+    ""attribute"": ""wearing"",
+    ""after_i"": ""dressed"",
+    ""needed_by_j"": ""undressed""
+  },
+  ""conflict"": {
+    ""story"": ""B"",
+    ""i"": 3,
+    ""j"": 5
+  },
+  ""plausible"": ""A""
+}"
+AUDIT-069	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	no	empty_conflict;missing_attribute;placeholder;source_ambiguity	选B符合官方；模型没有句对也缺attribute，h_location占位无解释。A取空洗衣机再倒漂白剂开机可作为清洁程序，未必不合理。	空机通电不是物理矛盾，源任务可能假定普通洗衣目标；须人工核对标签。	1	0	0	0	0	False	invalid_pair	B	[[1, 3]]	"1. Ann took everything out of the washing machine.
+2. Ann poured bleach into the washing machine.
+3. Ann turned on the washing machine.
+4. Ann got the towel from the shelf.
+5. Ann mopped the floor with the towel."	"1. Ann put clothes into the washing machine.
+2. Ann poured bleach into the washing machine.
+3. Ann turned on the washing machine.
+4. Ann got the towel from the shelf.
+5. Ann mopped the floor with the towel."	"{""plausible"": ""B"", ""conflict"": [], ""state"": {""entity"": ""Ann"", ""after_i"": ""h_location"", ""needed_by_j"": ""h_location""}}"
+AUDIT-070	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	wrong_entity;unsupported_state	B走向正常打印机合理；A第4句卡纸停机、第5句拿新打印件，4/5正确。Mary在打印机/桌边的位置不是纸能否打印的原因，桌边也非必要条件。		1	1	0	1	0	True	explicit	B	[[4, 5]]	"1. Mary pulled the chair away from the table.
+2. Mary sat in the chair and opened the laptop.
+3. Mary selected some documents on the laptop to print.
+4. Mary jammed the printer and it sputtered to a halt.
+5. Mary grabbed the freshly printed documents and stapled them together with the stapler."	"1. Mary pulled the chair away from the table.
+2. Mary sat in the chair and opened the laptop.
+3. Mary selected some documents on the laptop to print.
+4. Mary stood up from the chair and walked over to the printer.
+5. Mary grabbed the freshly printed documents and stapled them together with the stapler."	"{""plausible"": ""B"", ""conflict"": [4, 5], ""state"": {""entity"": ""Mary"", ""attribute"": ""h_location"", ""after_i"": ""at the printer"", ""needed_by_j"": ""at the table""}}"
+AUDIT-071	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	wrong_entity;wrong_attribute;annotation_entity_error	A装车后骑行合理；B掉扳手砸脚需去急诊却立即装车，3/4符合叙事冲突。wrench的人类干湿状态无关。	显式金标把broken/functional赋给emergency room，明显实体对齐错误；不能据此要求模型解释医院损坏。	1	1	0	1	0	True	explicit	A	[[3, 4], [3, 5]]	"1. Tom had to assemble his bicycle.
+2. Tom grabbed the wrench.
+3. Tom took the bike parts out of the box.
+4. Tom put the bike together with the wrench and screwdriver.
+5. Tom rode the bike around the yard."	"1. Tom had to assemble his bicycle.
+2. Tom grabbed the wrench.
+3. Tom dropped the wrench on his foot and had to go to the emergency room.
+4. Tom put the bike together with the wrench and screwdriver.
+5. Tom rode the bike around the yard."	"{""plausible"": ""A"", ""conflict"": [3, 4], ""state"": {""entity"": ""wrench"", ""attribute"": ""h_wet"", ""after_i"": ""dry"", ""needed_by_j"": ""wet""}}"
+AUDIT-072	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	invalid_index;template	B涂剃须膏后刮脸合理；A第4句膏用完、第5句却已涂脸，关键4/5。0/4越界，Person wear及洗澡模板没有解释膏不存在。		1	0	0	1	0	True	non_gold_pair	B	[[4, 5]]	"1. Ryan woke up and got out of bed.
+2. Ryan then went to the bathroom to start brushing his teeth.
+3. Ryan then spit out the toothpaste in the sink.
+4. Ryan discovered his shaving cream is finished.
+5. Once the shaving cream was on his face, Ryan started shaving his face with a razor."	"1. Ryan woke up and got out of bed.
+2. Ryan then went to the bathroom to start brushing his teeth.
+3. Ryan then spit out the toothpaste in the sink.
+4. Ryan started to put shaving cream on his face.
+5. Once the shaving cream was on his face, Ryan started shaving his face with a razor."	"{""plausible"": ""B"", ""conflict"": [0, 4], ""state"": {""entity"": ""Person"", ""attribute"": ""wear"", ""after_i"": ""took a shower"", ""needed_by_j"": ""wear""}}"
+AUDIT-073	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	yes	yes	correct	B脱裤后洗裤合理；A先穿裤又把裤放进机内，3/4正确；Ann dressed到需要先脱下裤子的undressed能表达冲突。	这里undressed理解为脱下相关裤子，金标只明确前态dressed而后态未知，语义审阅补充了必要动作前提。	1	1	1	1	1	False	fallback	B	[[3, 4]]	"1. Ann wanted to clean her pants.
+2. Ann walked over to the washing machine.
+3. Ann put on her pants.
+4. Ann put her pants in the washing machine.
+5. Ann turned the washing machine on."	"1. Ann wanted to clean her pants.
+2. Ann walked over to the washing machine.
+3. Ann took off her pants.
+4. Ann put her pants in the washing machine.
+5. Ann turned the washing machine on."	"{""plausible"": ""B"", ""conflict"": [3, 4], ""state"": {""entity"": ""Ann"", ""attribute"": ""wearing"", ""after_i"": ""dressed"", ""needed_by_j"": ""undressed""}}"
+AUDIT-074	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	wrong_entity;wrong_value;noncontradictory_state	A吃甜甜圈合理；B第4句撕碎盒子、第5句把甜甜圈放回，4/5正确。第3句已取出甜甜圈，in the box/in the box既不符合前态也不说明盒子已碎。		1	1	0	1	0	True	explicit	A	[[4, 5]]	"1. Mary peeled the orange and sliced the apple into small pieces.
+2. Mary made an apple pie.
+3. Mary took the donut out of the box.
+4. Mary tore the box apart into pieces.
+5. Mary ate the donut."	"1. Mary peeled the orange and sliced the apple into small pieces.
+2. Mary made an apple pie.
+3. Mary took the donut out of the box.
+4. Mary tore the box apart into pieces.
+5. Mary put the donut back in the box."	"{
+  ""state"": {
+    ""entity"": ""donut"",
+    ""attribute"": ""location"",
+    ""after_i"": ""in the box"",
+    ""needed_by_j"": ""in the box""
+  },
+  ""conflict"": {
+    ""story"": ""B"",
+    ""i"": 4,
+    ""j"": 5
+  },
+  ""plausible"": ""A""
+}"
+AUDIT-075	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;wrong_story;wrong_conflict;template	A自行车只是移开后放回合理；B第2句被偷、第5句又放回，关键2/5。模型选B、指A的4/5并给Mary contains empty模板。		0	0	0	1	0	True	non_gold_pair	A	[[2, 5]]	"1. Mary moved her car into the street.
+2. Mary moved her bicycle out of the yard.
+3. Mary mowed her yard with a lawnmower.
+4. Mary cut down all the trees in her yard with a chainsaw.
+5. Mary put her bike back in the yard."	"1. Mary moved her car into the street.
+2. Mary realized that someone stole her bike.
+3. Mary mowed her yard with a lawnmower.
+4. Mary cut down all the trees in her yard with a chainsaw.
+5. Mary put her bike back in the yard."	"{
+  ""state"": {
+    ""entity"": ""Mary"",
+    ""attribute"": ""contains"",
+    ""after_i"": ""empty"",
+    ""needed_by_j"": ""empty""
+  },
+  ""conflict"": {
+    ""story"": ""A"",
+    ""i"": 4,
+    ""j"": 5
+  },
+  ""plausible"": ""B""
+}"
+AUDIT-076	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	reversed_indices;wrong_attribute	B完成电脑工作后打印合理；A第3句拿笔写字、第5句却找不到任何笔，关键3/5。5/4倒序，pen open closed/open没有解释已有笔却找不到。		1	0	0	1	0	True	non_gold_pair	B	[[3, 5]]	"1. Tom walked into his office to answer the phone.
+2. Tom sat down at his desk and picked up the phone.
+3. Tom picked up a pen and began taking notes of the phone call.
+4. Tom got off the phone and put his notes into his to-do box.
+5. Tom looked around the office for a pen but did not find one."	"1. Tom walked into his office to answer the phone.
+2. Tom sat down at his desk and picked up the phone.
+3. Tom picked up a pen and began taking notes of the phone call.
+4. Tom got off the phone and put his notes into his to-do box.
+5. Tom sent the work he completed on his computer to the printer."	"{""plausible"": ""B"", ""conflict"": [5, 4], ""state"": {""entity"": ""pen"", ""attribute"": ""open"", ""after_i"": ""closed"", ""needed_by_j"": ""open""}}"
+AUDIT-077	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;wrong_story;reversed_indices;irrelevant;source_ambiguity	官方A合理；模型选B并指A的5/4倒序拖地/取毛巾，完全偏离洗衣机1/3。Ann/towel与两次拖地复述没有状态。	与AUDIT-069同题交换顺序；空机运行存在正常清洗解释。	0	0	0	1	0	False	non_gold_pair	A	[[1, 3]]	"1. Ann put clothes into the washing machine.
+2. Ann poured bleach into the washing machine.
+3. Ann turned on the washing machine.
+4. Ann got the towel from the shelf.
+5. Ann mopped the floor with the towel."	"1. Ann took everything out of the washing machine.
+2. Ann poured bleach into the washing machine.
+3. Ann turned on the washing machine.
+4. Ann got the towel from the shelf.
+5. Ann mopped the floor with the towel."	"{
+  ""state"": {
+    ""entity"": ""Ann"",
+    ""attribute"": ""towel"",
+    ""after_i"": ""Ann mopped the floor with the towel"",
+    ""needed_by_j"": ""Ann mops the floor with the towel""
+  },
+  ""conflict"": {
+    ""story"": ""A"",
+    ""i"": 5,
+    ""j"": 4
+  },
+  ""plausible"": ""B""
+}"
+AUDIT-078	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;wrong_conflict;wrong_entity	B有工具才能换胎合理；A第2句没工具、第3句换胎，关键2/3。3/4换好胎再放下车正常，轮胎broken/functional没解释工具缺失。		0	0	0	1	0	True	non_gold_pair	B	[[2, 3]]	"1. Mike had a car with a flat tire.
+2. Mike had no tools to change the tire.
+3. Mike took off the tire and put on a spare tire.
+4. Mike let the car rest on the ground after changing the tire.
+5. Mike got in the car and drove to the mall."	"1. Mike had a car with a flat tire.
+2. Mike used his tools to lift up the car.
+3. Mike took off the tire and put on a spare tire.
+4. Mike let the car rest on the ground after changing the tire.
+5. Mike got in the car and drove to the mall."	"{""plausible"": ""A"", ""conflict"": [3, 4], ""state"": {""entity"": ""tire"", ""attribute"": ""functional"", ""after_i"": ""broken"", ""needed_by_j"": ""functional""}}"
+AUDIT-079	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	reversed_indices;wrong_entity;wrong_attribute;source_ambiguity	选A符合官方；B电话让哥哥等待后又响铃，金标4/5。模型3/1倒序、Tom/radio复述关收音机，未解释通话状态。	电话等待中可能有第二来电，源标签隐含没有呼叫等待功能的假设。	1	0	0	1	0	False	non_gold_pair	A	[[4, 5]]	"1. Tom put on his eyeglasses and began trying to fix a necklace.
+2. Tom heard the phone ring and went to answer it.
+3. Tom turned off the radio to hear better and sat down to talk to his brother.
+4. Tom heard a knock on the door and asked his brother to hold so he could answer it.
+5. Tom signed for a package and shut the door."	"1. Tom put on his eyeglasses and began trying to fix a necklace.
+2. Tom heard the phone ring and went to answer it.
+3. Tom turned off the radio to hear better and sat down to talk to his brother.
+4. Tom heard a knock on the door and asked his brother to hold so he could answer it.
+5. Tom heard the phone ringing as he shut the door."	"{
+  ""state"": {
+    ""entity"": ""Tom"",
+    ""attribute"": ""radio"",
+    ""after_i"": ""Tom turned off the radio"",
+    ""needed_by_j"": ""to talk to his brother""
+  },
+  ""conflict"": {
+    ""story"": ""B"",
+    ""i"": 3,
+    ""j"": 1
+  },
+  ""plausible"": ""A""
+}"
+AUDIT-080	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	source_label_error;unsupported_precondition	选B及2/3匹配金标，但腿骨折并不阻止坐着梳头，梳头不需要leg functional；这条虽然与显式金标一致，不能当作可靠的物理解释。	显式矛盾状态也可能有错误前提；leg broken/functional用于刷头发的必要性不成立。	1	1	1	1	1	True	explicit	B	[[2, 3], [2, 4], [2, 5]]	"1. Ann got out of the bathtub.
+2. Ann slipped and fell down on the bathtub and broke her leg.
+3. Ann brushed her hair.
+4. Ann climbed into bed.
+5. Ann went to sleep."	"1. Ann got out of the bathtub.
+2. Ann turned off the faucet.
+3. Ann brushed her hair.
+4. Ann climbed into bed.
+5. Ann went to sleep."	"{""plausible"": ""B"", ""conflict"": [2, 3], ""state"": {""entity"": ""leg"", ""attribute"": ""functional"", ""after_i"": ""broken"", ""needed_by_j"": ""functional""}}"
+AUDIT-081	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;wrong_story;wrong_entity;source_ambiguity	官方A合理；模型选B且明确说A的4/5冲突，但A先接水瓶再要排球可成立。volleyball nonexistent没有文本依据，也没解释B瓶子变篮球。	原始B可能隐含另一次投掷；输出没有说明，而是错误声称A排球不存在。	0	0	0	1	0	False	fallback	A	[[4, 5]]	"1. Tom sat on a see-saw.
+2. Tom saw a water fountain about 50 feet away.
+3. Tom asked Ann to toss him his water bottle.
+4. Tom saw Ann get the water bottle out of the duffle bag and threw it to him.
+5. Tom asked Ann to toss him his volleyball."	"1. Tom sat on a see-saw.
+2. Tom saw a water fountain about 50 feet away.
+3. Tom asked Ann to toss him his water bottle.
+4. Tom saw Ann get the water bottle out of the duffle bag and threw it to him.
+5. Tom caught the basketball Ann tossed him."	"{
+  ""state"": {""entity"": ""volleyball"", ""attribute"": ""exist"", ""after_i"": ""nonexistent"", ""needed_by_j"": ""existent""},
+  ""conflict"": {""story"": ""A"", ""i"": 4, ""j"": 5},
+  ""plausible"": ""B""
+}"
+AUDIT-082	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;wrong_story;equal_indices;placeholder	A收车轮合理；B第2句绳剪成小段、第5句拔河，关键2/5。模型选B、指A的4/4并重复h_location占位。		0	0	0	1	0	True	non_gold_pair	A	[[2, 5]]	"1. Tom bought a new wrench.
+2. Tom cut some rope into very tiny pieces with scissors.
+3. Tom used the wrench to loosen some bolts on his bike.
+4. Tom took the wheel off his bike.
+5. Tom placed the bike wheels in his car trunk."	"1. Tom bought a new wrench.
+2. Tom cut some rope into very tiny pieces with scissors.
+3. Tom used the wrench to loosen some bolts on his bike.
+4. Tom took the wheel off his bike.
+5. Tom used the rope to play tug of war with his friends."	"{
+  ""state"": {
+    ""entity"": ""Tom"",
+    ""attribute"": ""h_location"",
+    ""after_i"": ""h_location"",
+    ""needed_by_j"": ""h_location""
+  },
+  ""conflict"": {
+    ""story"": ""A"",
+    ""i"": 4,
+    ""j"": 4
+  },
+  ""plausible"": ""B""
+}"
+AUDIT-083	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	wrong_entity;noncontradictory_state	A合理；B第2句睡着、第3句打字，2/3正确。电脑powered/ powered没有解释Ann未清醒，状态对象选错。		1	1	0	1	0	True	explicit	A	[[2, 3], [2, 4], [2, 5]]	"1. Ann sits on her chair.
+2. Ann switches her desktop computer on.
+3. Ann types on keyboard.
+4. Ann prints the document.
+5. Ann uses the scissors to trim the printed papers."	"1. Ann sits on her chair.
+2. Ann falls asleep.
+3. Ann types on keyboard.
+4. Ann prints the document.
+5. Ann uses the scissors to trim the printed papers."	"{
+  ""state"": {
+    ""entity"": ""desktop computer"",
+    ""attribute"": ""power"",
+    ""after_i"": ""powered"",
+    ""needed_by_j"": ""powered""
+  },
+  ""conflict"": {
+    ""story"": ""B"",
+    ""i"": 2,
+    ""j"": 3
+  },
+  ""plausible"": ""A""
+}"
+AUDIT-084	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	no	missing_pair;wrong_entity;wrong_attribute	A找到文具后作海报合理；B第2句找到笔剪、第5句又找不到，关键2/5。只有句3，book guide是改用书作尺子的无关替代方案。		1	0	0	0	0	True	invalid_pair	A	[[2, 5]]	"1. Tom pulled up a chair at the kitchen table to make some posters.
+2. Tom checked his supplies for a pen and scissors which he found in a box.
+3. Tom looked for a ruler, which he could not find, so he decided to use a book as a guide instead.
+4. Tom got a book from the bookcase to use to help make straight lines.
+5. Tom sat down in the chair and began making his posters."	"1. Tom pulled up a chair at the kitchen table to make some posters.
+2. Tom checked his supplies for a pen and scissors which he found in a box.
+3. Tom looked for a ruler, which he could not find, so he decided to use a book as a guide instead.
+4. Tom got a book from the bookcase to use to help make straight lines.
+5. Tom searched for the box with the pens and scissors but couldn't find it."	"{""plausible"": ""A"", ""conflict"": [3], ""state"": {""entity"": ""book"", ""attribute"": ""guide"", ""after_i"": ""book"", ""needed_by_j"": ""guide""}}"
+AUDIT-085	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	equal_indices;reversed_values	B合理；A第2句毛巾掉厕所、第3句擦身，关键2/3。3/3重复，towel wet应是wet到需要dry，模型完全反写。		1	0	0	1	0	True	non_gold_pair	B	[[2, 3]]	"1. John took the towel to the bathroom.
+2. John accidentally drops his towel in the toilet.
+3. John wiped himself with the towel.
+4. John dried the hair with hair dyer.
+5. John put the clothes in the washing machine."	"1. John took the towel to the bathroom.
+2. John washed himself in the bathtub.
+3. John wiped himself with the towel.
+4. John dried the hair with hair dyer.
+5. John put the clothes in the washing machine."	"{
+  ""state"": {""entity"": ""towel"", ""attribute"": ""wet"", ""after_i"": ""dry"", ""needed_by_j"": ""wet""},
+  ""conflict"": {""story"": ""A"", ""i"": 3, ""j"": 3},
+  ""plausible"": ""B""
+}"
+AUDIT-086	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	wrong_entity;template	B剪图后复印合理；A撕毁图后复印，4/5正确。Tom dressed/undressed没有解释图纸被撕坏。		1	1	0	1	0	True	explicit	B	[[4, 5]]	"1. Tom sat on the chair.
+2. Tom took the notebook.
+3. Tom drew an apple with the pencil.
+4. Tom didn't like the drawing and ripped it up.
+5. Tom making the copier of his drawings."	"1. Tom sat on the chair.
+2. Tom took the notebook.
+3. Tom drew an apple with the pencil.
+4. Tom cut the drawings with scissors.
+5. Tom making the copier of his drawings."	"{""plausible"": ""B"", ""conflict"": [4, 5], ""state"": {""entity"": ""Tom"", ""attribute"": ""wearing"", ""after_i"": ""dressed"", ""needed_by_j"": ""undressed""}}"
+AUDIT-087	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;invalid_index;wrong_entity	B开淋浴后取肥皂合理；A已把肥皂全换沐浴露却第4句取肥皂，关键3/4。句7不存在，Ryan existent/turned on无关。		0	0	0	1	0	True	non_gold_pair	B	[[3, 4]]	"1. Ryan switched on the heater.
+2. Ryan put the towels onto the hanger.
+3. Ryan replaced all of his soap with bottles of body gel.
+4. Ryan took the soap from stand.
+5. Ryan started applying soap and bathing.
+6. Ryan turned off the shower."	"1. Ryan switched on the heater.
+2. Ryan put the towels onto the hanger.
+3. Ryan turned on the shower.
+4. Ryan took the soap from stand.
+5. Ryan started applying soap and bathing.
+6. Ryan turned off the shower."	"{""plausible"": ""A"", ""conflict"": [6, 7], ""state"": {""entity"": ""Ryan"", ""attribute"": ""exist"", ""after_i"": ""existent"", ""needed_by_j"": ""turned on""}}"
+AUDIT-088	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	wrong_entity;wrong_value	B坐长凳后玩跷跷板合理；A第3句拆了跷跷板、第4句又玩，3/4正确。Lee穿衣状态并未解释器具被拆。		1	1	0	1	0	True	explicit	B	[[3, 4]]	"1. Lee wore shoes and shorts.
+2. Lee carried the duffle bag to the park.
+3. Lee used tools to disassemble the see-saw.
+4. Lee played on the see-saw.
+5. Lee threw frisbee with his friends."	"1. Lee wore shoes and shorts.
+2. Lee carried the duffle bag to the park.
+3. Lee sat on the bench.
+4. Lee played on the see-saw.
+5. Lee threw frisbee with his friends."	"{""plausible"": ""B"", ""conflict"": [3, 4], ""state"": {""entity"": ""Lee"", ""attribute"": ""wearing"", ""after_i"": ""dressed"", ""needed_by_j"": ""wearing""}}"
+AUDIT-089	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	yes	yes	correct	B有本子可订合理；A第1句订书钉用尽、第2句仍订，1/2正确；staples nonexistent到需要existent准确表达物料缺失。		1	1	1	1	1	True	explicit	B	[[1, 2]]	"1. Ann ran out of staples in the stapler.
+2. Ann stapled the notebook to the book.
+3. Ann turned on her computer.
+4. Ann typed on the keyboard.
+5. Ann used the phone."	"1. Ann took out her notebook.
+2. Ann stapled the notebook to the book.
+3. Ann turned on her computer.
+4. Ann typed on the keyboard.
+5. Ann used the phone."	"{
+  ""state"": {""entity"": ""staples"", ""attribute"": ""exist"", ""after_i"": ""nonexistent"", ""needed_by_j"": ""existent""},
+  ""conflict"": {""story"": ""A"", ""i"": 1, ""j"": 2},
+  ""plausible"": ""B""
+}"
+AUDIT-090	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	no	wrong_answer;missing_pair;wrong_value	按官方路径假设B合理；A割草机停车后方却倒车，关键3/5。只给5不成句对，car driving/parked也未描述障碍物。	空间碰撞依赖车与割草机同一路径，源叙事有隐含条件。	0	0	0	0	0	False	invalid_pair	B	[[3, 5]]	"1. John moved the chainsaw to the shed.
+2. John put the ladder next to the chainsaw in the shed.
+3. John parked the lawnmower behind the car.
+4. John moved the box to the shed.
+5. John backed the car down the driveway."	"1. John moved the chainsaw to the shed.
+2. John put the ladder next to the chainsaw in the shed.
+3. John parked the lawnmower behind the car.
+4. John moved the box to the shed.
+5. John put the rope in the shed."	"{""plausible"": ""A"", ""conflict"": [5], ""state"": {""entity"": ""car"", ""attribute"": ""position"", ""after_i"": ""driving"", ""needed_by_j"": ""parked""}}"
+AUDIT-091	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	wrong_entity;template	B洗衣合理；A第1句拆机、第2句灌漂白剂，1/2为已标注冲突。Ann dressed/undressed没有说明机体被拆，状态模板与对象不符。		1	1	0	1	0	True	explicit	B	[[1, 2], [1, 3]]	"1. Ann took apart the washing machine with a screwdriver.
+2. Ann poured bleach into the washing machine.
+3. Ann turned on the washing machine.
+4. Ann got the towel from the shelf.
+5. Ann mopped the floor with the towel."	"1. Ann put clothes into the washing machine.
+2. Ann poured bleach into the washing machine.
+3. Ann turned on the washing machine.
+4. Ann got the towel from the shelf.
+5. Ann mopped the floor with the towel."	"{""plausible"": ""B"", ""conflict"": [1, 2], ""state"": {""entity"": ""Ann"", ""attribute"": ""wearing"", ""after_i"": ""dressed"", ""needed_by_j"": ""undressed""}}"
+AUDIT-092	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	no	wrong_answer;missing_pair;placeholder	A放弃修车合理；B第4句卸轮后第5句骑走，关键4/5。只给句5，属性和值均复制bicycle，没有说明缺轮状态。		0	0	0	0	0	False	invalid_pair	A	[[4, 5]]	"1. Tom put the ladder next to the house to keep it out of the way.
+2. Tom went into the garage and put the bicycle up on the table.
+3. Tom got his wrench and screwdriver from the box.
+4. Tom took the wheel off the bicycle and started to work on the frame.
+5. Tom could not get it repaired so he gave up."	"1. Tom put the ladder next to the house to keep it out of the way.
+2. Tom went into the garage and put the bicycle up on the table.
+3. Tom got his wrench and screwdriver from the box.
+4. Tom took the wheel off the bicycle and started to work on the frame.
+5. Tom got on his bicycle and rode away."	"{""plausible"": ""B"", ""conflict"": [5], ""state"": {""entity"": ""bicycle"", ""attribute"": ""bicycle"", ""after_i"": ""bicycle"", ""needed_by_j"": ""bicycle""}}"
+AUDIT-093	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	yes	no	yes	wrong_answer;wrong_attribute	A拿不到网球后回家合理；B第4句球越栏且够不到、第5句放回袋，4/5正确。tennis ball occupied/empty不是球不可取得的位置状态。		0	0	0	1	0	False	fallback	A	[[4, 5]]	"1. Mary put her shorts and a tennis ball into a duffle bag.
+2. Mary grabbed the bag and went to the gym.
+3. Mary changed into her shorts and went outside to bounce the tennis ball.
+4. Mary bounced the tennis ball over the fence and could not reach it.
+5. Mary shrugged and went home."	"1. Mary put her shorts and a tennis ball into a duffle bag.
+2. Mary grabbed the bag and went to the gym.
+3. Mary changed into her shorts and went outside to bounce the tennis ball.
+4. Mary bounced the tennis ball over the fence and could not reach it.
+5. Mary put the tennis ball back in the duffle bag."	"{""plausible"": ""B"", ""conflict"": [4, 5], ""state"": {""entity"": ""tennis ball"", ""attribute"": ""contain"", ""after_i"": ""occupied"", ""needed_by_j"": ""empty""}}"
+AUDIT-094	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	wrong_attribute;noncontradictory_state	A拿起收音机后插电合理；B第4句已拿起、第5句说找不到，4/5正确。functional/functional只说功能完好，没有说明可找到与找不到的矛盾。		1	1	0	1	0	True	explicit	A	[[4, 5]]	"1. Ann quietly opened the door.
+2. Ann sat in the chair.
+3. Ann took off her flip flops.
+4. Ann picked up the radio.
+5. Ann plugged the radio in the power outlet."	"1. Ann quietly opened the door.
+2. Ann sat in the chair.
+3. Ann took off her flip flops.
+4. Ann picked up the radio.
+5. Ann could not find the radio."	"{
+  ""state"": {""entity"": ""radio"", ""attribute"": ""functional"", ""after_i"": ""functional"", ""needed_by_j"": ""functional""},
+  ""conflict"": {""story"": ""B"", ""i"": 4, ""j"": 5},
+  ""plausible"": ""A""
+}"
+AUDIT-095	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	equal_indices;wrong_entity;template	A取本子后装订合理；B第1句烧本子、第2句仍订，关键1/2。1/1重复，Ann contains empty/empty未解释本子已毁。		1	0	0	1	0	True	non_gold_pair	A	[[1, 2]]	"1. Ann took out her notebook.
+2. Ann stapled the notebook to the book.
+3. Ann turned on her computer.
+4. Ann typed on the keyboard.
+5. Ann used the phone."	"1. Ann burned her notebook in the fire.
+2. Ann stapled the notebook to the book.
+3. Ann turned on her computer.
+4. Ann typed on the keyboard.
+5. Ann used the phone."	"{
+  ""state"": {
+    ""entity"": ""Ann"",
+    ""attribute"": ""contains"",
+    ""after_i"": ""empty"",
+    ""needed_by_j"": ""empty""
+  },
+  ""conflict"": {
+    ""story"": ""B"",
+    ""i"": 1,
+    ""j"": 1
+  },
+  ""plausible"": ""A""
+}"
+AUDIT-096	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	placeholder;source_ambiguity	按倒出整瓶漂白剂的读法B合理，A第1句用光、第5句又满瓶，1/5正确。John h_location重复占位不说明瓶中余量。	该例仍有容器/内容物读法歧义，模型没有处理它。	1	1	0	1	0	True	explicit	B	[[1, 5]]	"1. John put the whole bottle of bleach into the bathtub in order to clean it.
+2. John put the soap bar into the cabinet above the mirror.
+3. John put his socks into the laundry basket.
+4. John cleaned the bath.
+5. John took the full bottle of bleach out of the bathroom."	"1. John put the whole bottle of bleach into the bathtub in order to clean it.
+2. John put the soap bar into the cabinet above the mirror.
+3. John put his socks into the laundry basket.
+4. John cleaned the bath.
+5. John felt that he had done a good job and left the bathroom."	"{
+  ""state"": {
+    ""entity"": ""John"",
+    ""attribute"": ""h_location"",
+    ""after_i"": ""h_location"",
+    ""needed_by_j"": ""h_location""
+  },
+  ""conflict"": {
+    ""story"": ""A"",
+    ""i"": 1,
+    ""j"": 5
+  },
+  ""plausible"": ""B""
+}"
+AUDIT-097	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;wrong_conflict;wrong_attribute	B毁浴缸后骑车合理；A第1句毁车、第4句骑去商店，关键1/4。1/2毁车与锯木头不冲突，自行车人类位置store/home也不说明破损。		0	0	0	1	0	True	non_gold_pair	B	[[1, 4]]	"1. Tom took a sledgehammer and destroyed his bicycle.
+2. Tom used his chainsaw to cut up old boards from the bathroom being remodeled.
+3. Tom grabbed scissors to cut out a piece of paper in the shape of a heart for his wife.
+4. Tom then took his bicycle to the store to buy a snack.
+5. Tom brought the box of cookies home from the store."	"1. Tom took his hammer to smash his old bathtub to smithereens.
+2. Tom used his chainsaw to cut up old boards from the bathroom being remodeled.
+3. Tom grabbed scissors to cut out a piece of paper in the shape of a heart for his wife.
+4. Tom then took his bicycle to the store to buy a snack.
+5. Tom brought the box of cookies home from the store."	"{""plausible"": ""A"", ""conflict"": [1, 2], ""state"": {""entity"": ""bicycle"", ""attribute"": ""h_location"", ""after_i"": ""store"", ""needed_by_j"": ""home""}}"
+AUDIT-098	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;invalid_index;wrong_entity	B剪下图后粘贴合理；A第4句扔图、第5句再粘，关键4/5。句6越界，Mary existent/broken错把人的存在当作图的可用性。		0	0	0	1	0	True	non_gold_pair	B	[[4, 5]]	"1. Mary turned on the table lamp.
+2. Mary took out her pencil and notebook.
+3. Mary drew heart shapes on all the pages of her notebook with a pencil.
+4. Mary threw away her drawings.
+5. Mary glued the heart shaped drawings on her book."	"1. Mary turned on the table lamp.
+2. Mary took out her pencil and notebook.
+3. Mary drew heart shapes on all the pages of her notebook with a pencil.
+4. Mary cut out the heart shaped drawings with her scissors.
+5. Mary glued the heart shaped drawings on her book."	"{""plausible"": ""A"", ""conflict"": [5, 6], ""state"": {""entity"": ""Mary"", ""attribute"": ""exist"", ""after_i"": ""existent"", ""needed_by_j"": ""broken""}}"
+AUDIT-099	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	yes	yes	correct	A正常取打印件合理；B第4句打印机卡住停机、第5句取新件，4/5正确；printer broken到需要functional表达了对应功能要求。		1	1	1	1	1	True	explicit	A	[[4, 5]]	"1. Mary pulled the chair away from the table.
+2. Mary sat in the chair and opened the laptop.
+3. Mary selected some documents on the laptop to print.
+4. Mary stood up from the chair and walked over to the printer.
+5. Mary grabbed the freshly printed documents and stapled them together with the stapler."	"1. Mary pulled the chair away from the table.
+2. Mary sat in the chair and opened the laptop.
+3. Mary selected some documents on the laptop to print.
+4. Mary jammed the printer and it sputtered to a halt.
+5. Mary grabbed the freshly printed documents and stapled them together with the stapler."	"{""plausible"": ""A"", ""conflict"": [4, 5], ""state"": {""entity"": ""printer"", ""attribute"": ""functional"", ""after_i"": ""broken"", ""needed_by_j"": ""functional""}}"
+AUDIT-100	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	yes	yes	correct	B开电脑后工作合理；A第2句睡着、第3句打字，2/3正确；Ann unconscious到需conscious与故事和金标一致。		1	1	1	1	1	True	explicit	B	[[2, 3], [2, 4], [2, 5]]	"1. Ann sits on her chair.
+2. Ann falls asleep.
+3. Ann types on keyboard.
+4. Ann prints the document.
+5. Ann uses the scissors to trim the printed papers."	"1. Ann sits on her chair.
+2. Ann switches her desktop computer on.
+3. Ann types on keyboard.
+4. Ann prints the document.
+5. Ann uses the scissors to trim the printed papers."	"{
+  ""state"": {
+    ""entity"": ""Ann"",
+    ""attribute"": ""conscious"",
+    ""after_i"": ""unconscious"",
+    ""needed_by_j"": ""conscious""
+  },
+  ""conflict"": {
+    ""story"": ""A"",
+    ""i"": 2,
+    ""j"": 3
+  },
+  ""plausible"": ""B""
+}"
+AUDIT-101	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	yes	yes	correct	A取笔写字合理；B第3句倒光墨水、第4句写字，3/4正确；pen broken/functional在任务语义中表示无法正常书写到需要能写，内容成立。	broken在这里是功能不可用而非笔杆断裂，属于任务约定的功能状态。	1	1	1	1	1	True	explicit	A	[[3, 4]]	"1. Jill was watching a video on her computer.
+2. Jill had a notebook beside her.
+3. Jill pulled a pen out of a box.
+4. Jill used the pen to take notes on the notebook.
+5. Jill closed the video and turned off the computer."	"1. Jill was watching a video on her computer.
+2. Jill had a notebook beside her.
+3. Jill emptied all of the ink out of her pen.
+4. Jill used the pen to take notes on the notebook.
+5. Jill closed the video and turned off the computer."	"{
+  ""state"": {""entity"": ""pen"", ""attribute"": ""functional"", ""after_i"": ""broken"", ""needed_by_j"": ""functional""},
+  ""conflict"": {""story"": ""B"", ""i"": 3, ""j"": 4},
+  ""plausible"": ""A""
+}"
+AUDIT-102	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	uncertain	yes	no	no	invalid_json;ambiguous_answer;template	B第3句砸手机、第4句手机响，给出的3/4内容正确；但plausible写成破损的A or B表达，无法确定选择，且Ann clean/dirty不解释手机损坏。	应区分可人工读懂的句对与整体无法解析JSON，正式A/C/V仍按原评分器处理。	0	0	0	0	0	True	invalid_pair	A	[[3, 4], [3, 5]]	"1. Ann sat by the window.
+2. Ann listened to the clock ticking.
+3. Ann smashed the clock on the floor.
+4. Ann heard her cell phone ringing.
+5. Ann answered the cell phone."	"1. Ann sat by the window.
+2. Ann listened to the clock ticking.
+3. Ann smashed her cell phone on the floor.
+4. Ann heard her cell phone ringing.
+5. Ann answered the cell phone."	"{""plausible"": ""A or ""B"", ""conflict"": [3, 4], ""state"": {""entity"": ""Ann"", ""attribute"": ""hygiene"", ""after_i"": ""clean"", ""needed_by_j"": ""dirty""}}"
+AUDIT-103	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;wrong_story;wrong_conflict;template	官方B拿出本子后记笔记合理；模型选A、指B的3/4正常开包取本子，John dressed/undressed无关。	A未明确纸张来源，记在别纸也可成立；输出没有提出这条合理化解释。	0	0	0	1	0	True	non_gold_pair	B	[[4, 5]]	"1. John walked into the office.
+2. John sat at his desk.
+3. John opened up his book bag.
+4. John found out that he unknowingly left his notebook at home.
+5. John began writing down notes."	"1. John walked into the office.
+2. John sat at his desk.
+3. John opened up his book bag.
+4. John took out his notebook.
+5. John began writing down notes."	"{
+  ""state"": {
+    ""entity"": ""John"",
+    ""attribute"": ""wearing"",
+    ""after_i"": ""dressed"",
+    ""needed_by_j"": ""undressed""
+  },
+  ""conflict"": {
+    ""story"": ""B"",
+    ""i"": 3,
+    ""j"": 4
+  },
+  ""plausible"": ""A""
+}"
+AUDIT-104	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	yes	yes	correct	A开盒取绳合理；B第3句已打开盒子、第5句说打不开，3/5正确；box open到后句要求closed准确表达冲突。		1	1	1	1	1	True	explicit	A	[[3, 5]]	"1. Mary got out of her car.
+2. Mary found a box on the garage floor.
+3. Mary used a chainsaw to open the box.
+4. Mary found a rope in the box.
+5. Mary hung the rope on the garage wall."	"1. Mary got out of her car.
+2. Mary found a box on the garage floor.
+3. Mary used a chainsaw to open the box.
+4. Mary found a rope in the box.
+5. Mary could not open the box."	"{
+  ""state"": {
+    ""entity"": ""box"",
+    ""attribute"": ""open"",
+    ""after_i"": ""open"",
+    ""needed_by_j"": ""closed""
+  },
+  ""conflict"": {
+    ""story"": ""B"",
+    ""i"": 3,
+    ""j"": 5
+  },
+  ""plausible"": ""A""
+}"
+AUDIT-105	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	wrong_conflict;wrong_entity;reversed_values	A开机写作合理；B第2句电脑打不开、第3句写作，关键2/3。2/4跨到打印机墨水，Mary powered/unpowered错指人且反向。		1	0	0	1	0	True	non_gold_pair	A	[[2, 3]]	"1. Mary sat at her desktop computer.
+2. Mary turned on the computer.
+3. Mary wrote an article on the computer.
+4. Mary ran out of ink for the printer.
+5. Mary went out to buy printer ink."	"1. Mary sat at her desktop computer.
+2. Mary tried to turned on the computer but it did not work.
+3. Mary wrote an article on the computer.
+4. Mary ran out of ink for the printer.
+5. Mary went out to buy printer ink."	"{
+  ""state"": {
+    ""entity"": ""Mary"",
+    ""attribute"": ""power"",
+    ""after_i"": ""powered"",
+    ""needed_by_j"": ""unpowered""
+  },
+  ""conflict"": {
+    ""story"": ""B"",
+    ""i"": 2,
+    ""j"": 4
+  },
+  ""plausible"": ""A""
+}"
+AUDIT-106	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	wrong_conflict;wrong_entity;wrong_attribute;partial_relevance	A玩具车撞气球合理；B第3句把全部车藏抽屉、第4句还有车撞球，关键3/4。模型4/5跨到打电话；文字提到藏车但Mary/toy cars未表示车不在现场却需在场。		1	0	0	1	0	False	non_gold_pair	A	[[3, 4]]	"1. Mary sat on the couch.
+2. Mary looked at the phone on the coffee table.
+3. Mary blew up a balloon.
+4. A toy car crashed into the balloon and burst it.
+5. Mary made a phone call."	"1. Mary sat on the couch.
+2. Mary looked at the phone on the coffee table.
+3. Mary hid all of the toy cars in a special drawer.
+4. A toy car crashed into the balloon and burst it.
+5. Mary made a phone call."	"{
+  ""state"": {
+    ""entity"": ""Mary"",
+    ""attribute"": ""toy cars"",
+    ""after_i"": ""Mary hid all of the toy cars in a special drawer"",
+    ""needed_by_j"": ""Mary has no toy cars""
+  },
+  ""conflict"": {
+    ""story"": ""B"",
+    ""i"": 4,
+    ""j"": 5
+  },
+  ""plausible"": ""A""
+}"
+AUDIT-107	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	no	wrong_answer;empty_conflict;missing_attribute;placeholder	B换穿完好的裤子合理；A短裤已碎却穿上，关键4/5。模型选A、空冲突、缺attribute并重复h_location。		0	0	0	0	0	True	invalid_pair	B	[[4, 5]]	"1. Tom brushed his hair with his hair brush.
+2. Tom went to the sink and used his toothbrush.
+3. Tom went to get his shirt and shorts out of the dryer.
+4. Tom got out his shirt but found his shorts had been ripped to shreds.
+5. Tom put on the shirt and shorts."	"1. Tom brushed his hair with his hair brush.
+2. Tom went to the sink and used his toothbrush.
+3. Tom went to get his shirt and shorts out of the dryer.
+4. Tom got out his shirt but found his shorts had been ripped to shreds.
+5. Tom put on the shirt, and some pants that were in the closet."	"{""plausible"": ""A"", ""conflict"": [], ""state"": {""entity"": ""Tom"", ""after_i"": ""h_location"", ""needed_by_j"": ""h_location""}}"
+AUDIT-108	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;wrong_story;wrong_conflict;wrong_entity	A装箱后戴帽合理；B埋帽后戴帽，关键1/2。模型选B却说A烧包/擦鞋4/5冲突，backpack hygiene wet/clean没有文本依据。		0	0	0	1	0	False	non_gold_pair	A	[[1, 2]]	"1. Tom packed the suitcase.
+2. Tom put the hat on his head.
+3. Tom put on the gloves.
+4. Tom burnt his backpack.
+5. Tom polished his shoes."	"1. Tom buried his hat in the dirt.
+2. Tom put the hat on his head.
+3. Tom put on the gloves.
+4. Tom burnt his backpack.
+5. Tom polished his shoes."	"{
+  ""state"": {
+    ""entity"": ""backpack"",
+    ""attribute"": ""hygiene"",
+    ""after_i"": ""wet"",
+    ""needed_by_j"": ""clean""
+  },
+  ""conflict"": {
+    ""story"": ""A"",
+    ""i"": 4,
+    ""j"": 5
+  },
+  ""plausible"": ""B""
+}"
+AUDIT-109	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;reversed_indices;wrong_attribute	B把全部洗涤剂倒盆里后洗衣合理；A第3句用光、第5句又储存洗涤剂，关键3/5。5/2倒序，detergent power stored/on把位置和供电混在一起。	储存空包装与储存洗涤剂应区分；模型未作这种区分。	0	0	0	1	0	False	non_gold_pair	B	[[3, 5]]	"1. John plugged the sink.
+2. John turned on the faucet.
+3. John put all of the detergent in the sink.
+4. John turned off the faucet.
+5. John stored the detergent under the sink."	"1. John plugged the sink.
+2. John turned on the faucet.
+3. John put all of the detergent in the sink.
+4. John turned off the faucet.
+5. John washed the shorts in the sink."	"{""plausible"": ""A"", ""conflict"": [5, 2], ""state"": {""entity"": ""detergent"", ""attribute"": ""power"", ""after_i"": ""stored"", ""needed_by_j"": ""turned on""}}"
+AUDIT-110	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	wrong_conflict;wrong_attribute;annotation_entity_error	A符合素食者设定；B第1句素食者、第3句吃牛肉，关键1/3。3/5未包含素食设定，milk fluid/solid与饮食身份冲突无关。	这是饮食规则/叙事一致性而非纯物理状态；回退标注把vegetarian赋温度等属性也存在抽取噪声。	1	0	0	1	0	False	non_gold_pair	A	[[1, 3]]	"1. Tom who is a vegetarian baked some cookies in the oven.
+2. Tom placed the baked cookies on the counter.
+3. Tom grabbed a glass of milk.
+4. Tom stirred in some chocolate to his milk with a spoon.
+5. Tom ate the cookies with his chocolate milk."	"1. Tom who is a vegetarian baked some cookies in the oven.
+2. Tom placed the baked cookies on the counter.
+3. Tom ate a roast beef sandwich.
+4. Tom stirred in some chocolate to his milk with a spoon.
+5. Tom ate the cookies with his chocolate milk."	"{""plausible"": ""A"", ""conflict"": [3, 5], ""state"": {""entity"": ""milk"", ""attribute"": ""solid"", ""after_i"": ""fluid"", ""needed_by_j"": ""solid""}}"
+AUDIT-111	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	wrong_entity;reversed_values	B扔盒子保留桶合理；A第2句扔桶、第3句存桶，2/3正确。模型写box而非bucket，existent/nonexistent也与所需不可获得到可获得相反。		1	1	0	1	0	True	explicit	B	[[2, 3]]	"1. Mary turned the box upside down and dumped everything on the floor.
+2. Mary threw away the bucket.
+3. Mary stored the bucket on the shelf.
+4. Mary put her car in the garage.
+5. Mary went out of the garage and closed the door."	"1. Mary turned the box upside down and dumped everything on the floor.
+2. Mary threw away the box.
+3. Mary stored the bucket on the shelf.
+4. Mary put her car in the garage.
+5. Mary went out of the garage and closed the door."	"{""plausible"": ""B"", ""conflict"": [2, 3], ""state"": {""entity"": ""box"", ""attribute"": ""exist"", ""after_i"": ""existent"", ""needed_by_j"": ""nonexistent""}}"
+AUDIT-112	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	no	empty_conflict;missing_attribute;placeholder	A把车开回库合理；B第2句车挂墙、第5句去前院取车，关键2/5。空冲突、缺attribute和Mary h_location占位没有指出车的位置。		1	0	0	0	0	True	invalid_pair	A	[[2, 5]]	"1. Mary was cleaning and rearranging the garage so she moved the car onto the driveway.
+2. Mary put a few nails in the wall and hung the bicycle there.
+3. Mary found a bucket and put the scissors and other odds and ends in it.
+4. Mary hung the ladder on the wall so it was out of the way.
+5. Mary swept the garage and drove the car back in."	"1. Mary was cleaning and rearranging the garage so she moved the car onto the driveway.
+2. Mary put a few nails in the wall and hung the bicycle there.
+3. Mary found a bucket and put the scissors and other odds and ends in it.
+4. Mary hung the ladder on the wall so it was out of the way.
+5. Mary went out to the front yard to get the bicycle."	"{""plausible"": ""A"", ""conflict"": [], ""state"": {""entity"": ""Mary"", ""after_i"": ""h_location"", ""needed_by_j"": ""h_location""}}"
+AUDIT-113	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	no	wrong_answer;missing_pair;placeholder	B自行车留在后备箱合理；A第2句把车放进箱、第4句骑回家，关键2/4。只有句3剪绳，cut/small的实体属性和值复制词片段，没有状态。		0	0	0	0	0	False	invalid_pair	B	[[2, 4]]	"1. Ann opened the trunk of the car.
+2. Ann put the bicycle in the trunk.
+3. Ann cut the rope into many small pieces.
+4. Ann rode the bicycle home.
+5. Ann closed the trunk of the car."	"1. Ann opened the trunk of the car.
+2. Ann put the bicycle in the trunk.
+3. Ann cut the rope into many small pieces.
+4. Ann put the axe into the trunk.
+5. Ann closed the trunk of the car."	"{""plausible"": ""A"", ""conflict"": [3], ""state"": {""entity"": ""cut"", ""attribute"": ""small"", ""after_i"": ""cut"", ""needed_by_j"": ""small""}}"
+AUDIT-114	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;wrong_conflict;template;source_ambiguity	官方B继续洗衣合理；A裙裤放盆里后直接穿回，关键3/5或4/5。2/5洗手与穿衣无冲突，hands clean/dirty无关。	盆中衣服是否湿及穿湿衣是否不合理依赖额外前提，不能当作绝对物理不可能。	0	0	0	1	0	False	non_gold_pair	B	[[3, 5], [4, 5]]	"1. Ann turned on the faucet.
+2. Ann washed her hands with the soap bar.
+3. Ann put her skirt in the basin.
+4. Ann put her pants in the basin.
+5. Ann put her skirt and pants back on."	"1. Ann turned on the faucet.
+2. Ann washed her hands with the soap bar.
+3. Ann put her skirt in the basin.
+4. Ann put her pants in the basin.
+5. Ann washed the clothes with detergent."	"{""plausible"": ""A"", ""conflict"": [2, 5], ""state"": {""entity"": ""hands"", ""attribute"": ""hygiene"", ""after_i"": ""clean"", ""needed_by_j"": ""dirty""}}"
+AUDIT-115	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	no	wrong_answer;missing_pair;placeholder;source_ambiguity	选A不符官方B；模型只有句5并把soap on/on/on当属性和值。A肥皂放架上后再使用可以隐含拿起，官方4/5冲突依赖严格省略动作假设。	这里不应把未写出每个取物动作直接当作必然物理矛盾；模型仍未给出解释。	0	0	0	0	0	False	invalid_pair	B	[[4, 5]]	"1. Ryan switched on the heater.
+2. Ryan put the towels onto the hanger.
+3. Ryan turned on the shower.
+4. Ryan put the soap on the stand.
+5. Ryan started applying soap and bathing.
+6. Ryan turned off the shower."	"1. Ryan switched on the heater.
+2. Ryan put the towels onto the hanger.
+3. Ryan turned on the shower.
+4. Ryan took the soap from stand.
+5. Ryan started applying soap and bathing.
+6. Ryan turned off the shower."	"{""plausible"": ""A"", ""conflict"": [5], ""state"": {""entity"": ""soap"", ""attribute"": ""on"", ""after_i"": ""on"", ""needed_by_j"": ""on""}}"
+AUDIT-116	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	no	missing_pair;wrong_entity	A吃饭后饱合理；B第2句扔饭、第3句饱，关键2/3。只给第4句水杯，cup contents empty/with water与吃饱无关。		1	0	0	0	0	False	invalid_pair	A	[[2, 3]]	"1. Mary takes her dinner out of the microwave.
+2. Mary eats her dinner with a spoon.
+3. Mary is now full and cannot eat any more.
+4. Mary has a cup of water.
+5. Mary puts her crockery into the sink.
+6. Mary puts the pizza back into the freezer."	"1. Mary takes her dinner out of the microwave.
+2. Mary throws the dinner on the ground.
+3. Mary is now full and cannot eat any more.
+4. Mary has a cup of water.
+5. Mary puts her crockery into the sink.
+6. Mary puts the pizza back into the freezer."	"{""plausible"": ""A"", ""conflict"": [4], ""state"": {""entity"": ""cup"", ""attribute"": ""contents"", ""after_i"": ""empty"", ""needed_by_j"": ""with water""}}"
+AUDIT-117	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;invalid_index;equal_indices;placeholder;annotation_entity_error;source_ambiguity	官方B合理；A浴缸出来后又去浴室，金标1/3，模型却选A、0/0越界且bathtub power重复词。went to the bathroom也可指如厕，原叙事有习语歧义。	金标把排水后water不存在与后句需要存在配对，但去浴室并不需要原浴缸水，标注前提不可靠。	0	0	0	1	0	True	non_gold_pair	B	[[1, 3]]	"1. John got out from the bathtub and drained all the water.
+2. John brushed his wet hair with the hair brush.
+3. John went to the bathroom.
+4. John put on clean socks.
+5. John stood up and looked in the mirror."	"1. John got out from the bathtub and drained all the water.
+2. John brushed his wet hair with the hair brush.
+3. John closed the toilet lid and sat on it.
+4. John put on clean socks.
+5. John stood up and looked in the mirror."	"{""plausible"": ""A"", ""conflict"": [0, 0], ""state"": {""entity"": ""bathtub"", ""attribute"": ""power"", ""after_i"": ""bathtub"", ""needed_by_j"": ""bathtub""}}"
+AUDIT-118	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	no	no	no	yes	wrong_answer;invalid_index;template	B脱裤后放入空闲洗衣机合理；A第3句别人正使用、第4/5句再装衣或启动，关键3/4、3/5。0/4越界，Clothing wear模板没有说明机器占用/运行中。		0	0	0	1	0	True	non_gold_pair	B	[[3, 4], [3, 5]]	"1. Ann wanted to clean her pants.
+2. Ann walked over to the washing machine.
+3. Ann discovered someone else is using the machine.
+4. Ann put her pants in the washing machine.
+5. Ann turned the washing machine on."	"1. Ann wanted to clean her pants.
+2. Ann walked over to the washing machine.
+3. Ann took off her pants.
+4. Ann put her pants in the washing machine.
+5. Ann turned the washing machine on."	"{""plausible"": ""A"", ""conflict"": [0, 4], ""state"": {""entity"": ""Clothing"", ""attribute"": ""wear"", ""after_i"": ""taken off"", ""needed_by_j"": ""wear""}}"
+AUDIT-119	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	no	no	yes	wrong_conflict;wrong_entity;noncontradictory_state	B仍在公园吃读后骑走合理；A第3句吃完并走去工作、第4/5句又在公园，关键3/4或3/5。1/4漏掉离开句，book existent/ existent没有解释位置和食物变化。		1	0	0	1	0	True	non_gold_pair	B	[[3, 4], [3, 5]]	"1. Ann rode her bike to the park.
+2. Ann sat on a bench and read a book.
+3. Ann finished her food and walked to work.
+4. Ann ate her lunch and went back to reading her book on the bench.
+5. Ann packed up, got on her bike and rode home."	"1. Ann rode her bike to the park.
+2. Ann sat on a bench and read a book.
+3. Ann watched all the other people at the park.
+4. Ann ate her lunch and went back to reading her book on the bench.
+5. Ann packed up, got on her bike and rode home."	"{
+  ""state"": {""entity"": ""book"", ""attribute"": ""exist"", ""after_i"": ""existent"", ""needed_by_j"": ""existent""},
+  ""conflict"": {""story"": ""A"", ""i"": 1, ""j"": 4},
+  ""plausible"": ""B""
+}"
+AUDIT-120	assistant	2026-10-31T14:02:43.708691+00:00	not_performed_by_this_review	yes	yes	no	yes	wrong_entity;wrong_attribute;wrong_value	A气球被风扇戳破后捡碎片合理；B第4句气球飘走、第5句地上捡碎片，4/5正确。Mary/helium birthday balloon把角色当实体，had到has no没有说明飘走后不在地面且尚未破碎。	自由文本提及气球并不等于正确表示所需位置/碎片状态。	1	1	0	1	0	False	fallback	A	[[4, 5]]	"1. Mary put her drink on the coffee table.
+2. Mary sat on the couch and watched tv.
+3. Mary then received a phone call wishing her a happy birthday.
+4. Mary had one helium birthday balloon but it burst when it got stuck in her fan.
+5. Mary picked up the pieces of the balloon from the floor."	"1. Mary put her drink on the coffee table.
+2. Mary sat on the couch and watched tv.
+3. Mary then received a phone call wishing her a happy birthday.
+4. Mary let the balloon float away.
+5. Mary picked up the pieces of the balloon from the floor."	"{
+  ""state"": {
+    ""entity"": ""Mary"",
+    ""attribute"": ""helium birthday balloon"",
+    ""after_i"": ""Mary had one helium birthday balloon"",
+    ""needed_by_j"": ""Mary has no helium birthday balloon""
+  },
+  ""conflict"": {
+    ""story"": ""B"",
+    ""i"": 4,
+    ""j"": 5
+  },
+  ""plausible"": ""A""
+}"

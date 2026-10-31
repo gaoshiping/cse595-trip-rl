@@ -67,7 +67,7 @@ cat reports/challenge/report_zh.txt
 python -m json.tool reports/challenge/summaries/sft_s1_challenge.summary.json
 ```
 
-`reports/challenge/predictions/` 包含各模型的逐题输出。用 `example_id` 连接 `data/challenge/challenge_v1.jsonl` 中的故事，`swap=1` 表示展示时交换了两段故事，`raw` 是模型原文。比较表已在 `reports/challenge/aggregate_*.csv` 中；这些 CSV 使用百分数或百分点，按 `units` 列读取。具体完成范围见 `reports/README.md`。
+`reports/challenge/predictions/` 包含原计划 16 个模型的逐题输出；修复后追加的 3 个模型在 `reports/challenge_clean/predictions/`。用 `example_id` 连接 `data/challenge/challenge_v1.jsonl` 中的故事，`swap=1` 表示展示时交换了两段故事，`raw` 是模型原文。旧比较表在 `reports/challenge/aggregate_*.csv`；这些 CSV 使用百分数或百分点，按 `units` 列读取。新比较、360 对故事的助手审阅和排除歧义题的敏感性分析在 `reports/closeout/d/`。原冻结题目和官方标签保持不变。具体完成范围见 `reports/README.md`。
 
 ## 第二步：需要补跑时，评测一个模型
 

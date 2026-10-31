@@ -1,0 +1,221 @@
+{
+  "by_variant": {
+    "original": {
+      "n_inputs": 200,
+      "accuracy": 0.755,
+      "consistency": 0.575,
+      "verif_strict": 0.295,
+      "format_ok": 1.0,
+      "parsed": 1.0,
+      "truncated": 0.0,
+      "n_pairs": 100,
+      "accuracy_both_orders": 0.53,
+      "consistency_both_orders": 0.38,
+      "verif_strict_both_orders": 0.2,
+      "cluster_bootstrap_95pct": {
+        "accuracy": [
+          0.6935483870967742,
+          0.8131313131313131
+        ],
+        "consistency": [
+          0.49528301886792453,
+          0.6519607843137255
+        ],
+        "verif_strict": [
+          0.21844660194174756,
+          0.3798076923076923
+        ]
+      }
+    },
+    "paraphrase": {
+      "n_inputs": 200,
+      "accuracy": 0.73,
+      "consistency": 0.55,
+      "verif_strict": 0.295,
+      "format_ok": 1.0,
+      "parsed": 1.0,
+      "truncated": 0.0,
+      "n_pairs": 100,
+      "accuracy_both_orders": 0.49,
+      "consistency_both_orders": 0.33,
+      "verif_strict_both_orders": 0.17,
+      "cluster_bootstrap_95pct": {
+        "accuracy": [
+          0.6745283018867925,
+          0.7842105263157895
+        ],
+        "consistency": [
+          0.48404255319148937,
+          0.6201923076923077
+        ],
+        "verif_strict": [
+          0.22448979591836735,
+          0.37628865979381443
+        ]
+      }
+    },
+    "distractor": {
+      "n_inputs": 200,
+      "accuracy": 0.75,
+      "consistency": 0.525,
+      "verif_strict": 0.265,
+      "format_ok": 1.0,
+      "parsed": 1.0,
+      "truncated": 0.0,
+      "n_pairs": 100,
+      "accuracy_both_orders": 0.52,
+      "consistency_both_orders": 0.32,
+      "verif_strict_both_orders": 0.18,
+      "cluster_bootstrap_95pct": {
+        "accuracy": [
+          0.6933962264150944,
+          0.8055555555555556
+        ],
+        "consistency": [
+          0.4536082474226804,
+          0.601010101010101
+        ],
+        "verif_strict": [
+          0.19791666666666666,
+          0.3409090909090909
+        ]
+      }
+    },
+    "context_contrast": {
+      "n_inputs": 120,
+      "accuracy": 0.6583333333333333,
+      "consistency": 0.5333333333333333,
+      "verif_strict": 0.25833333333333336,
+      "format_ok": 1.0,
+      "parsed": 1.0,
+      "truncated": 0.0,
+      "n_pairs": 60,
+      "accuracy_both_orders": 0.43333333333333335,
+      "consistency_both_orders": 0.25,
+      "verif_strict_both_orders": 0.11666666666666667,
+      "cluster_bootstrap_95pct": {
+        "accuracy": [
+          0.6,
+          0.7166666666666667
+        ],
+        "consistency": [
+          0.4666666666666667,
+          0.6083333333333333
+        ],
+        "verif_strict": [
+          0.19166666666666668,
+          0.325
+        ]
+      }
+    }
+  },
+  "paired_perturbations": {
+    "paraphrase": {
+      "n_paired_inputs": 200,
+      "accuracy": {
+        "change": -0.025,
+        "both_correct": 0.72,
+        "retained_given_original_correct": 0.9536423841059603,
+        "original_correct_denominator": 151
+      },
+      "consistency": {
+        "change": -0.025,
+        "both_correct": 0.525,
+        "retained_given_original_correct": 0.9130434782608695,
+        "original_correct_denominator": 115
+      },
+      "verif_strict": {
+        "change": 0.0,
+        "both_correct": 0.265,
+        "retained_given_original_correct": 0.8983050847457628,
+        "original_correct_denominator": 59
+      }
+    },
+    "distractor": {
+      "n_paired_inputs": 200,
+      "accuracy": {
+        "change": -0.005,
+        "both_correct": 0.74,
+        "retained_given_original_correct": 0.9801324503311258,
+        "original_correct_denominator": 151
+      },
+      "consistency": {
+        "change": -0.05,
+        "both_correct": 0.49,
+        "retained_given_original_correct": 0.8521739130434782,
+        "original_correct_denominator": 115
+      },
+      "verif_strict": {
+        "change": -0.03,
+        "both_correct": 0.24,
+        "retained_given_original_correct": 0.8135593220338984,
+        "original_correct_denominator": 59
+      }
+    }
+  },
+  "context_contrasts": {
+    "n_groups": 30,
+    "n_group_order_units": 60,
+    "accuracy_both_versions": 0.31666666666666665,
+    "accuracy_both_versions_both_orders": 0.1,
+    "consistency_both_versions": 0.18333333333333332,
+    "consistency_both_versions_both_orders": 0.06666666666666667,
+    "verif_strict_both_versions": 0.016666666666666666,
+    "verif_strict_both_versions_both_orders": 0.0
+  },
+  "name": "tiered_s1",
+  "model": "checkpoints/formal_tiered_s1/hf_step200",
+  "n_inputs": 720,
+  "corpus_sha256": "8430e24f0dab361a884d154e89905897fbb828051777ab1c7e2f50ed916ebc98",
+  "seconds": 189.64,
+  "partial": false,
+  "max_tokens": 512,
+  "max_prompt_tokens": 625,
+  "greedy": true,
+  "human_review_status": "pending",
+  "note": "AI-authored/automatically transformed challenge; human review pending. Synthetic context contrasts are reported separately.",
+  "status": "complete",
+  "evaluation_config": {
+    "name": "tiered_s1",
+    "model": "checkpoints/formal_tiered_s1/hf_step200",
+    "backend": "vllm",
+    "tp": 1,
+    "max_tokens": 512,
+    "max_model_len": 2048,
+    "gpu_memory_utilization": 0.8,
+    "batch_size": 16,
+    "limit": null,
+    "data": "data/challenge/challenge_v1.jsonl",
+    "corpus_sha256": "8430e24f0dab361a884d154e89905897fbb828051777ab1c7e2f50ed916ebc98",
+    "greedy": true,
+    "enable_thinking": false,
+    "prompt_mode": "full",
+    "local_model_files": {
+      "config.json": {
+        "size": 2700,
+        "mtime_ns": 1793405646128085142
+      },
+      "generation_config.json": {
+        "size": 205,
+        "mtime_ns": 1793405646128085142
+      },
+      "model.safetensors": {
+        "size": 4426558864,
+        "mtime_ns": 1793405648720097347
+      },
+      "processor_config.json": {
+        "size": 1191,
+        "mtime_ns": 1793405653624120441
+      },
+      "tokenizer.json": {
+        "size": 19989325,
+        "mtime_ns": 1793405653804121288
+      },
+      "tokenizer_config.json": {
+        "size": 1164,
+        "mtime_ns": 1793405653628120459
+      }
+    }
+  },
+  "predictions_sha256": "3c84fc07bbaa924943431c1691031c4b5616521ad114cb457ff4ae88049ccc2f"
+}
