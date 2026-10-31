@@ -1,0 +1,182 @@
+{
+  "frozen_at_utc": "2026-10-31T16:57:26.830042+00:00",
+  "status": "frozen_before_final_test",
+  "models": [
+    {
+      "run": "base",
+      "method": "base",
+      "seed": null,
+      "model": "Qwen/Qwen3.5-2B"
+    },
+    {
+      "run": "ipc_check_answer_s1",
+      "method": "answer",
+      "seed": 1,
+      "model": "/data3/shiping/595nlp_final/checkpoints/ipc_check_answer_s1/hf_step200"
+    },
+    {
+      "run": "ipc_check_answer_s2",
+      "method": "answer",
+      "seed": 2,
+      "model": "/data3/shiping/595nlp_final/checkpoints/ipc_check_answer_s2/hf_step200"
+    },
+    {
+      "run": "ipc_check_answer_s3",
+      "method": "answer",
+      "seed": 3,
+      "model": "/data3/shiping/595nlp_final/checkpoints/ipc_check_answer_s3/hf_step200"
+    },
+    {
+      "run": "ipc_check_conflict_s1",
+      "method": "conflict",
+      "seed": 1,
+      "model": "/data3/shiping/595nlp_final/checkpoints/ipc_check_conflict_s1/hf_step200"
+    },
+    {
+      "run": "ipc_check_conflict_s2",
+      "method": "conflict",
+      "seed": 2,
+      "model": "/data3/shiping/595nlp_final/checkpoints/ipc_check_conflict_s2/hf_step200"
+    },
+    {
+      "run": "ipc_check_conflict_s3",
+      "method": "conflict",
+      "seed": 3,
+      "model": "/data3/shiping/595nlp_final/checkpoints/ipc_check_conflict_s3/hf_step200"
+    },
+    {
+      "run": "ipc_check_tiered_s1",
+      "method": "tiered",
+      "seed": 1,
+      "model": "/data3/shiping/595nlp_final/checkpoints/ipc_check_tiered_s1/hf_step200"
+    },
+    {
+      "run": "ipc_check_tiered_s2",
+      "method": "tiered",
+      "seed": 2,
+      "model": "/data3/shiping/595nlp_final/checkpoints/ipc_check_tiered_s2/hf_step200"
+    },
+    {
+      "run": "ipc_check_tiered_s3",
+      "method": "tiered",
+      "seed": 3,
+      "model": "/data3/shiping/595nlp_final/checkpoints/ipc_check_tiered_s3/hf_step200"
+    },
+    {
+      "run": "formal_sft_s1",
+      "method": "sft",
+      "seed": 1,
+      "model": "/data3/shiping/595nlp_final/checkpoints/formal_sft_s1/hf_model"
+    },
+    {
+      "run": "formal_sft_s2",
+      "method": "sft",
+      "seed": 2,
+      "model": "/data3/shiping/595nlp_final/checkpoints/formal_sft_s2/hf_model"
+    },
+    {
+      "run": "formal_sft_s3",
+      "method": "sft",
+      "seed": 3,
+      "model": "/data3/shiping/595nlp_final/checkpoints/formal_sft_s3/hf_model"
+    },
+    {
+      "run": "ipc_check_sft_answer_s1",
+      "method": "sft_answer",
+      "seed": 1,
+      "model": "/data3/shiping/595nlp_final/checkpoints/ipc_check_sft_answer_s1/hf_step200"
+    },
+    {
+      "run": "ipc_check_sft_answer_s2",
+      "method": "sft_answer",
+      "seed": 2,
+      "model": "/data3/shiping/595nlp_final/checkpoints/ipc_check_sft_answer_s2/hf_step200"
+    },
+    {
+      "run": "ipc_check_sft_answer_s3",
+      "method": "sft_answer",
+      "seed": 3,
+      "model": "/data3/shiping/595nlp_final/checkpoints/ipc_check_sft_answer_s3/hf_step200"
+    }
+  ],
+  "model_selection": "Use every listed seed; fixed RL step200 and SFT epoch3. No model, seed, checkpoint, prompt or metric selection using test results.",
+  "primary_metrics": [
+    "accuracy",
+    "consistency",
+    "verif_strict"
+  ],
+  "evaluation": {
+    "dev_pairs": 322,
+    "test_pairs": 351,
+    "orders_per_pair": 2,
+    "backend": "vllm",
+    "tp": 1,
+    "greedy": true,
+    "thinking": false,
+    "max_tokens": 512,
+    "max_model_len": 16384
+  },
+  "training": {
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "steps": 200,
+    "kl_loss_coef": 0.001,
+    "kl_loss_type": "low_var_kl",
+    "param_offload": false,
+    "optimizer_offload": false,
+    "gpus_per_job": 2,
+    "learning_rate": 1e-06,
+    "rollouts_per_prompt": 8,
+    "format_bonus": 0.1,
+    "conflict_bonus": 0.5,
+    "state_bonus": 0.5,
+    "validation_every": 25,
+    "response_max_tokens": 512
+  },
+  "supervised_training": "Reuse the three completed SFT epoch3 models, which did not use the affected IPC protocol.",
+  "test_requires_training_markers": [
+    "outputs/ipc_check_answer_s1/formal_completed.json",
+    "outputs/ipc_check_answer_s2/formal_completed.json",
+    "outputs/ipc_check_answer_s3/formal_completed.json",
+    "outputs/ipc_check_conflict_s1/formal_completed.json",
+    "outputs/ipc_check_conflict_s2/formal_completed.json",
+    "outputs/ipc_check_conflict_s3/formal_completed.json",
+    "outputs/ipc_check_tiered_s1/formal_completed.json",
+    "outputs/ipc_check_tiered_s2/formal_completed.json",
+    "outputs/ipc_check_tiered_s3/formal_completed.json",
+    "outputs/formal_sft_s1/evaluated.json",
+    "outputs/formal_sft_s2/evaluated.json",
+    "outputs/formal_sft_s3/evaluated.json",
+    "outputs/ipc_check_sft_answer_s1/formal_completed.json",
+    "outputs/ipc_check_sft_answer_s2/formal_completed.json",
+    "outputs/ipc_check_sft_answer_s3/formal_completed.json"
+  ],
+  "statistics": "Mean and sample SD over 3 seeds; story-pair bootstrap with A/B orders and paired methods kept together. Base has one run and no seed SD.",
+  "subsets": "Explicit/fallback determined only by annotation rules; D review exclusions are not applied to test.",
+  "frozen_source_hashes": {
+    "scripts/trip_common.py": "eeefe63183cd4b2d2578271bb317676af224ac142da0705faf9440da5238aa3e",
+    "scripts/trip_data.py": "766f12be8ba5ddbe844c55b5a10ccba661c3d2631e8ced23f5fe004a9080898d",
+    "scripts/verl_reward_trip.py": "53c5eb9ff1667a96778c6d4819259c3dc862e84d77f3fc67b80e7b29dcc4f0f4",
+    "scripts/run_eval.py": "62c13d27432c8be476e378023128a0d5db1d077701c2abd5c46042bae7cdf837",
+    "scripts/run_final_eval.py": "f7fb659a683fa11aecd4dee2eac8e4d974f8d70680fa3a1dc1d86d5cc70c5530",
+    "scripts/patches/ipc_namespace.py": "9aae3560bdff9d4858af039c4b4fa49523e62477d36a336f15b4948c2d943034",
+    "scripts/patches/sitecustomize.py": "f07683cfa7ad810aab60af386a8baa7f0d58774f9ba432d39ba2c50728943dfc",
+    "data/orig/www_2s_new.json": "de38580617e0d9ecd7d2414bb979b781ee299c96f1281138c9614f23cddb297b",
+    "data/rl/train.parquet": "da9d44b6faec89a6a50aa806c165c35999d5da171ce015bda3d10f0d8e8b1faa",
+    "data/rl/dev.parquet": "b821c7ef38459746902ca6ae23d5717170d0c0b0bf2d33c29baf287857f2e664",
+    "data/challenge/challenge_v1.jsonl": "8430e24f0dab361a884d154e89905897fbb828051777ab1c7e2f50ed916ebc98"
+  },
+  "historical_runs": "Pre-fix RL is retained as diagnostics and not included in final main comparisons.",
+  "implementation_amendments": [
+    {
+      "at_utc": "2026-10-31T16:59:34.390511+00:00",
+      "file": "scripts/run_final_eval.py",
+      "old_sha256": "a2d26a1c0755725f5a4fbb84829e81831804884364dab035df229cb8abe957e3",
+      "new_sha256": "f7fb659a683fa11aecd4dee2eac8e4d974f8d70680fa3a1dc1d86d5cc70c5530",
+      "reason": "Resolve an already cached model via config.json; snapshot_download rejected uncached repository documentation. No model, generation, score, dataset or training settings change. No final test outputs exist."
+    }
+  ]
+}

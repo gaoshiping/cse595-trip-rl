@@ -1,0 +1,97 @@
+\section{Retaining Learned Explanations}
+\label{sec:retention}
+
+\subsection{Question and comparison}
+Weak explanations after answer-reward training may reflect failure to learn
+the skill or loss of an existing ability. We separate these possibilities by
+first teaching annotation-supported explanations, then applying answer-reward
+RL and measuring their retention.
+
+We compare each supervised fine-tuning (SFT) checkpoint with its own continuation
+across three matched seeds. SFT receives extra explanation labels, so the
+comparison with direct RL includes this additional supervision.
+
+\subsection{Constructing supervision}
+We derive a single structured target from the TRIP training annotations
+\citep{storks2021tiered}. The target contains the plausible-story choice, an
+annotated pair of conflicting sentences in the implausible story, and an entity,
+attribute, and two physical-state values. We require an explicitly annotated
+effect after the earlier sentence and an explicitly annotated precondition before
+the later sentence, with contradictory values for the same entity and attribute.
+We do not fill a missing annotation with a default state or invent a required
+value. Location-only annotations do not supply these two binary values and are
+excluded from SFT targets.
+
+When several eligible explanations exist, we choose one by a fixed ordering of
+sentence pair, attribute, entity, and values. Swapping the presentation order of
+the two stories yields a second target with the corresponding answer letter.
+These rules retain 429 of 799 training pairs (53.69\%), giving 858 training
+examples. Every target passes the project's $A$, $C$, and $V$ checks. The same
+annotation filter yields 171 development pairs, or 342 examples, for monitoring
+completion loss. This complete-state requirement is stricter than the
+214-pair explicit-state subset in Section~\ref{sec:ab-state-audit}. Generation
+evaluation uses all 322 development pairs in both orders. Test annotations
+are excluded from supervision construction and checkpoint selection.
+
+\subsection{Training procedure}
+SFT uses the same prompt and JSON schema as the reward comparison. Causal
+next-token loss covers the response and its end-of-turn token; prompt and padding
+positions are ignored. We update all language parameters, freeze the unused
+vision parameters, and retain the full checkpoint architecture for inference and
+RL.
+
+All three SFT runs use three epochs, a learning rate of $2\times10^{-5}$, microbatch
+size one, and gradient accumulation of 16, giving 162 optimizer updates per run.
+We use AdamW with weight decay 0.01, a linear schedule with 3\% warmup, gradient
+clipping at 1.0, and BF16 computation. Settings were fixed after the first full
+development evaluation. We retain the final third-epoch checkpoint for every
+seed, even if an earlier epoch has lower development loss.
+
+Each checkpoint initializes a new 200-step GRPO run with reward $r=A+0.1F$ and
+the shared settings in Section~\ref{sec:ab-rewards}. Conflict and state correctness
+are not rewarded. The KL coefficient remains 0.001, with the corresponding SFT
+checkpoint as reference. Retention therefore includes this regularization
+toward the supervised initialization.
+
+\subsection{Measuring retention}
+Our primary endpoint comparison independently loads the SFT and final RL models
+through the same evaluation implementation. Both use the full prompt, greedy
+decoding, disabled thinking mode, and a limit of 512 generated tokens. We evaluate
+the fixed final checkpoints on all 644 development and 702 test inputs.
+
+For seed $s$ and metric $M\in\{A,C,V\}$, the change is
+\begin{equation}
+  \Delta M_s = M_s^{\mathrm{SFT+RL}}-M_s^{\mathrm{SFT}}.
+\end{equation}
+We report the mean and sample standard deviation across seeds. We also pair
+predictions by story identity and presentation order to count explanations that
+remain correct, become incorrect, or newly become correct. In particular,
+\begin{equation}
+ R_{V,s}=
+ \frac{\sum_x V_s^{\mathrm{SFT}}(x)V_s^{\mathrm{SFT+RL}}(x)}
+      {\sum_x V_s^{\mathrm{SFT}}(x)}
+\end{equation}
+measures retention among inputs that initially passed the complete check. We
+report both losses and gains because an unchanged aggregate score can conceal
+changes in which examples the model explains correctly.
+
+We report $A$, $C$, and $V$, with $V/A$ and $V/C$ to locate changes within the
+nested prediction chain. Confidence intervals use the paired story bootstrap
+in Section~\ref{sec:ab-statistics}, applying the same sampled pairs across the
+three seeds. Development checkpoints every 25 steps describe the trajectory.
+The endpoint comparison pairs independent SFT and final RL predictions on each
+split; the trainer's step-zero evaluation is used only for the development curve.
+
+% Filled only after the complete, isolated three-seed results have been audited.
+% The analysis script emits these fragments separately from historical closeout.
+\InputIfFileExists{tables/c_retention_results.tex}{}{}
+\IfFileExists{figures/c_retention_dev.pdf}{%
+  \begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/c_retention_dev.pdf}
+    \caption{Development verification scores during answer-reward continuation
+    from the three supervised initializations. Final endpoint comparisons use
+    independently loaded models.}
+    \label{fig:c-retention-development}
+  \end{figure}
+}{}

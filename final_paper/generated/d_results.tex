@@ -1,0 +1,14 @@
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lcrrrrr}\toprule
+Method & Runs & Original & Paraphrase & Distractor & New context & Both contexts \\
+\midrule
+Base & 1/1 & 2.5 & 2.5 & 1.0 & 2.5 & 0.0 \\
+Answer reward & 1/3 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+Answer + conflict & 0/3 & -- & -- & -- & -- & -- \\
+Full explanation & 0/3 & -- & -- & -- & -- & -- \\
+SFT & 0/3 & -- & -- & -- & -- & -- \\
+SFT + answer reward & 0/3 & -- & -- & -- & -- & -- \\
+\bottomrule\end{tabular}
+\caption{Challenge explanation correctness ($V$, \%). Means and sample standard deviations are over training seeds; the base model is evaluated once. Original, paraphrase and distractor columns each contain 200 displayed inputs; new context contains 120. Both contexts requires success on both continuations in a group at one display order (60 units). Runs shows available/expected evaluations; missing runs are not zeros. Audit status: 2/16 complete.}\label{tab:challenge-final}
+\end{table*}

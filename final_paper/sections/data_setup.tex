@@ -1,0 +1,77 @@
+\section{Task, Data, and Starting Model}
+\label{sec:data}
+
+TRIP pairs a plausible short narrative with a minimally changed narrative that
+violates an annotated physical expectation \citep{storks2021tiered}. The model
+receives both stories. The explanatory sentence pair is \emph{within the
+implausible story}, not the pair of different sentences across stories.
+Physical-state annotations describe entities before and after events.
+Table~\ref{tab:task-example} illustrates the relationship between a choice,
+its supporting conflict, and the required state change.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{p{0.94\columnwidth}}
+\toprule
+1. Sam prepared to wrap a present.\\
+2A. Sam checked that the scissors were intact and working.\\
+2B. Sam broke the scissors so that they could no longer cut.\\
+3. Sam made no further changes to the scissors.\\
+4. Sam cut the wrapping paper with the same scissors.\\
+\midrule
+Choice: A. Conflict in B: sentences 2 and 4.\\
+Entity: scissors. Property: functional.\\
+After 2: broken. Required by 4: functional.\\
+\bottomrule
+\end{tabular}
+\caption{Constructed illustration of the output task, not an evaluated TRIP
+example. Both stories share sentences 1, 3, and 4; sentence 2 differs.}
+\label{tab:task-example}
+\end{table}
+
+We use the Cloze splits distributed with the original annotations: 799 training,
+322 development, and 351 test story pairs. Presenting both A/B orders yields
+1,598 training prompts, 644 development inputs, and 702 test inputs. Both orders
+of a pair remain together in statistical resampling. Training and reward
+construction use only the training split. Development data support the fixed
+settings and trajectory analysis; final test evaluation follows a recorded
+protocol that evaluates every planned final checkpoint. The separate challenge
+set combines development stories with authored contrasts.
+
+Our starting model is the officially released Qwen3.5-2B checkpoint
+\citep{qwen2026model,qwen2026family}. It is already post-trained; ``base'' below
+means before \emph{our} task-specific training, not a raw pretrained model.
+All experiments use text inputs and disable thinking mode. RL uses two NVIDIA
+A40 GPUs per run, while SFT and independent evaluation use one. We preserve
+the model's complete architecture while using only its language capabilities.
+Implementation versions, data hashes, and the exact checkpoint revision are
+recorded in the repository.
+
+\paragraph{Relationship to published baselines.}
+The original TRIP test results provide a reference for the task's difficulty.
+Table~\ref{tab:published-trip} reproduces a published ablation with the
+story-choice loss omitted. Those models predict a broader physical-state
+representation, and original verifiability checks their relevant non-default
+state predictions. Our $V$ accepts one explanation record under the matcher in
+Section~\ref{sec:ab-metrics}. These different output tasks, model families and
+training procedures make the published results contextual baselines rather
+than directly comparable $V$ scores.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Published model & A & C & Official V\\
+\midrule
+BERT & 70.9 & 21.9 & 8.3\\
+RoBERTa & 72.9 & 19.1 & 9.1\\
+DeBERTa & 72.9 & 22.2 & 6.6\\
+\bottomrule
+\end{tabular}
+\caption{Published TRIP test percentages from Table 3 of
+\citet{storks2021tiered}, using the configuration without story-choice loss.
+Official V differs from our single-record state check.}
+\label{tab:published-trip}
+\end{table}

@@ -1,0 +1,14 @@
+\section{Introduction}
+\label{sec:introduction}
+
+A correct answer does not necessarily come with a useful explanation. Consider a story in which someone breaks a pair of scissors and later cuts paper with them, without repairing or replacing them. A model might correctly reject that story while citing an unrelated event or the wrong object. Answer rewards treat this response like one that identifies the broken scissors and the later action requiring them to work. Which parts of the response improve when we optimize the answer?
+
+We study this question using Tiered Reasoning for Intuitive Physics (TRIP), which pairs short stories with annotations for plausibility, conflicting sentences and physical states \citep{storks2021tiered}. Its layered structure separates choosing the plausible story, locating the inconsistency in the other story, and identifying the relevant entity and incompatible states. Our model generates all three in one structured response. Checking them in sequence reveals whether a correct choice comes with supporting evidence.
+
+Research comparing outcome and process feedback suggests that the training signal matters for reasoning quality \citep{uesato2022solving,lightman2024verify}. More directly, \citet{yu2026outcome} show that outcome-reward improvements need not imply more sufficient or causally important reasoning. We examine the correctness and stability of produced explanations in physical narratives with annotated evidence.
+
+The experiments separate three questions. First, does answer-reward training develop explanation skills? We track answers, conflicts and states throughout training, and compare rewards for the answer alone, the answer plus conflict, and all three components.
+
+Second, can an acquired explanation skill survive subsequent answer-reward training? We teach annotation-supported explanations through supervised fine-tuning, then continue each supervised model with answer rewards. This paired comparison measures both lost and newly correct explanations. Third, do explanations remain usable when the story changes? Meaning-preserving edits test stability, while new continuations reverse which story is plausible and test whether the model adjusts its judgment.
+
+We implement these comparisons with Qwen3.5-2B \citep{qwen2026model}, three training seeds per condition, fixed endpoint checkpoints and a separate final test evaluation. Our contribution is a reproducible course-project study connecting reward design, explanation acquisition, retention and context sensitivity. The shared output format and scorer make the conditions comparable, while saved predictions support component-level and paired error analysis.

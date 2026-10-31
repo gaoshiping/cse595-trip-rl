@@ -1,0 +1,14 @@
+\section{Related Work}
+\label{sec:related-work}
+
+\paragraph{Physical commonsense with explicit evidence.}
+TRIP connects a story-level plausibility choice to conflicting sentences and physical states \citep{storks2021tiered}. Heuristic-Analytic Reasoning subsequently improved the coherence of these predictions through supervised and in-context reasoning strategies \citep{zhang2023heuristic}. We use this task structure to examine how training rewards change the relationship between an answer and its supporting evidence. Section~\ref{sec:data} compares our output task with the published systems.
+
+\paragraph{Outcome and process supervision.}
+Comparisons on mathematical reasoning show that feedback on intermediate steps can improve reasoning quality beyond judging the final answer alone \citep{uesato2022solving,lightman2024verify}. Our rewards score components of a completed response using existing conflict and state annotations. More directly, \citet{yu2026outcome} find that outcome-based RL does not consistently improve the causal importance or sufficiency of reasoning, and study supervised initialization and auxiliary reasoning rewards. We examine related questions in short physical narratives through a controlled comparison of rewards, retention and story changes.
+
+\paragraph{Explanation correctness and faithfulness.}
+An explanation may sound convincing while omitting factors that influenced an answer \citep{turpin2023language}. Interventions on reasoning text also show that dependence on a generated chain varies across tasks and models \citep{lanham2023measuring}. We measure agreement with annotated conflicts and physical states, and behavior under story changes. These checks concern the produced explanation; they do not establish that it caused the model's answer.
+
+\paragraph{Reward signals and contrastive evaluation.}
+Reward-model overoptimization illustrates how optimizing a proxy can diverge from the intended objective \citep{gao2023scaling}. In RL with verifiable rewards, gains can also depend strongly on the starting model and its existing behaviors \citep{shao2026spurious}. We therefore measure the unscored explanation alongside answer accuracy. Contrast sets probe reactions to small, meaningful input changes \citep{gardner2020contrast}; our challenge set combines meaning-preserving edits with changes that reverse which story is plausible.

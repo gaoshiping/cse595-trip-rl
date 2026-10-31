@@ -11,6 +11,23 @@ TRIP 每道题给出两段相近的故事，其中一段被标注为不合理。
 | C | 先监督学习正确解释，再继续答案奖励训练 | [监督学习与解释保留](docs/C_SFT.md) |
 | D | 检查改写、无关内容和新后续情节下的表现 | [故事变化评测](docs/D_CHALLENGE.md) |
 
+<!-- final-study:start -->
+## 最终论文与补充实验 · 进行中
+
+**论文已经独立建稿，proposal 保持独立。** 作者为 Annie Huang、Chengxuan Chen、Harry Jieliang Liuson、Shiping Gao，Group 2。
+
+正在补齐通信隔离修复后的 9 条训练：三种直接奖励各补 2 个种子，SFT 后答案奖励重新运行 3 个种子。加上 6 个可复用模型与初始模型，最终共比较 16 个模型。每个模型分别评测完整开发集、Test 和故事变化集，共 48 项评测。
+
+这是进行中的草稿，缺失结果以待完成标示。下方“实验收尾报告”保留上一阶段结果，不代表新增重复与 Test 已完成。
+
+- [当前实验进度快照](reports/final/progress.md)
+- [独立论文 PDF](final_paper/main.pdf)
+- [Overleaf 上传包](final_paper/downloads/CSE595_Group2_FinalPaper_Overleaf.zip)
+- [论文源码](final_paper/main.tex) · [最终实验与复现说明](docs/FINAL_STUDY.md)
+
+Overleaf 新项目地址和个人分工映射尚待补充；原 proposal 工程未修改。
+<!-- final-study:end -->
+
 ## 实验收尾报告 · 2026-10-31
 
 原计划 **15 个模型的训练、16 次 D 评测均已完成**。并行训练通信问题修复后，三种奖励各追加了一次从头训练；本次又完成这三个模型的 D 评测，以及 C 中两个尚未独立检查的导出模型评测。

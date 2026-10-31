@@ -1,0 +1,24 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Learning an explanation and keeping one are different questions.}
+The direct-RL and supervised-initialization experiments distinguish acquisition from retention. Weak explanations throughout training indicate that the objective did not develop the skill under our settings. A decrease from an SFT checkpoint would indicate loss of a measured ability, while stable or improved scores would support retention. Section~\ref{sec:retention} makes this comparison within each seed and includes the effect of the SFT-initialized KL reference.
+
+\paragraph{Local stability and context sensitivity.}
+Wording changes test whether explanations survive a local edit. The context groups test a different ability: adapting to a new physical situation. Requiring success on both continuations distinguishes that adaptation from a fixed preference for one earlier event. These measures can therefore reveal different strengths even when models have similar scores on the original stories.
+
+\paragraph{What the explanation metric establishes.}
+The assistant audit in Section~\ref{sec:ab-state-audit} shows why aggregate $V$ should be read alongside concrete outputs. It identifies both accepted but irrelevant states and meaningful alternatives rejected by the matcher. Keeping the scorer fixed supports method comparisons, while these examples identify specific annotation and matching rules that need improvement.
+
+\paragraph{Scope and next steps.}
+The study covers one model, a fixed training budget and a compact structured explanation. Human adjudication of the assistant-reviewed cases, varied conflict positions and additional starting models are useful next steps. These extensions would test whether the measured patterns persist beyond the present annotations and model.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We organize the study around acquiring explanations, retaining learned explanations and applying them when a story changes. Matched reward conditions isolate which output components receive supervision, while paired evaluations connect aggregate scores to individual successes and failures.
+
+% Final empirical takeaways are generated only from the audited completed cohort.
+\InputIfFileExists{generated/final_takeaways.tex}{}{}
+
+Answer accuracy, annotated evidence and responses to story changes provide complementary tests of explanation quality.

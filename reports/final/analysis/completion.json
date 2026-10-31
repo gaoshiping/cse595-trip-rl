@@ -1,0 +1,30 @@
+{
+  "status": "partial",
+  "completed_at_utc": "2026-10-31T17:21:18.133623+00:00",
+  "model_count": 16,
+  "evaluation_count": 7,
+  "expected_evaluation_count": 16,
+  "output_count": 4508,
+  "splits": [
+    "dev"
+  ],
+  "test_evaluated": false,
+  "run_ids": [
+    "base",
+    "ipc_check_answer_s1",
+    "ipc_check_answer_s2",
+    "ipc_check_answer_s3",
+    "ipc_check_conflict_s1",
+    "ipc_check_conflict_s2",
+    "ipc_check_conflict_s3",
+    "ipc_check_tiered_s1",
+    "ipc_check_tiered_s2",
+    "ipc_check_tiered_s3",
+    "formal_sft_s1",
+    "formal_sft_s2",
+    "formal_sft_s3",
+    "ipc_check_sft_answer_s1",
+    "ipc_check_sft_answer_s2",
+    "ipc_check_sft_answer_s3"
+  ]
+}

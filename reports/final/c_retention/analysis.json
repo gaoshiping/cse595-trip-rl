@@ -1,0 +1,69 @@
+{
+  "run_names": {
+    "1": "ipc_check_sft_answer_s1",
+    "2": "ipc_check_sft_answer_s2",
+    "3": "ipc_check_sft_answer_s3"
+  },
+  "evaluation_dir": "results/final/evaluations",
+  "test_requested": false,
+  "test_used": false,
+  "summaries": {
+    "dev": {
+      "split": "dev",
+      "complete_seeds": 0,
+      "required_seeds": 3,
+      "status": "pending",
+      "endpoint_evidence": [
+        {
+          "run": "formal_sft_s1",
+          "split": "dev",
+          "predictions": "results/final/evaluations/formal_sft_s1_full_dev.jsonl",
+          "summary": "results/final/evaluations/formal_sft_s1_full_dev.summary.json",
+          "status": "pending"
+        },
+        {
+          "run": "ipc_check_sft_answer_s1",
+          "split": "dev",
+          "predictions": "results/final/evaluations/ipc_check_sft_answer_s1_full_dev.jsonl",
+          "summary": "results/final/evaluations/ipc_check_sft_answer_s1_full_dev.summary.json",
+          "status": "pending"
+        },
+        {
+          "run": "formal_sft_s2",
+          "split": "dev",
+          "predictions": "results/final/evaluations/formal_sft_s2_full_dev.jsonl",
+          "summary": "results/final/evaluations/formal_sft_s2_full_dev.summary.json",
+          "status": "pending"
+        },
+        {
+          "run": "ipc_check_sft_answer_s2",
+          "split": "dev",
+          "predictions": "results/final/evaluations/ipc_check_sft_answer_s2_full_dev.jsonl",
+          "summary": "results/final/evaluations/ipc_check_sft_answer_s2_full_dev.summary.json",
+          "status": "pending"
+        },
+        {
+          "run": "formal_sft_s3",
+          "split": "dev",
+          "predictions": "results/final/evaluations/formal_sft_s3_full_dev.jsonl",
+          "summary": "results/final/evaluations/formal_sft_s3_full_dev.summary.json",
+          "status": "pending"
+        },
+        {
+          "run": "ipc_check_sft_answer_s3",
+          "split": "dev",
+          "predictions": "results/final/evaluations/ipc_check_sft_answer_s3_full_dev.jsonl",
+          "summary": "results/final/evaluations/ipc_check_sft_answer_s3_full_dev.summary.json",
+          "status": "pending"
+        }
+      ]
+    }
+  },
+  "training_curve_issues": [],
+  "paper_table_available": false,
+  "paper_curve_available": false,
+  "scorer_sha256": "eeefe63183cd4b2d2578271bb317676af224ac142da0705faf9440da5238aa3e",
+  "primary_comparison": "independent SFT versus independent final continuation under the same evaluator",
+  "trajectory_role": "development only; trainer step zero is never a test baseline",
+  "historical_results_used": false
+}

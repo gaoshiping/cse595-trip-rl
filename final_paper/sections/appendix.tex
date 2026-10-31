@@ -1,0 +1,55 @@
+\section{Reproducibility and Evaluation Details}
+\label{app:reproducibility}
+
+The frozen final protocol specifies 16 checkpoints: the starting
+model, three seeds for each reward condition, three SFT checkpoints, and their
+three answer-reward continuations. RL uses the final step-200 checkpoint and
+SFT the final third epoch. Independent development and test generation use
+vLLM, tensor parallelism one, greedy decoding, no thinking, and at most 512 new
+tokens. Both presentation orders are scored for every story pair. Parse and
+explanation failures remain in the denominator rather than being discarded.
+The evaluation wrapper checks full identity coverage, recomputes metrics from
+raw text, and records model and prediction hashes.
+
+An earlier parallel-training implementation reused weight-transfer socket
+addresses across independent Ray jobs. The corrected implementation gives
+each experiment a separate address namespace. The final protocol requires
+repeats from the prescribed initializations under this isolation and excludes
+the earlier affected runs from the main comparison. Earlier outputs remain
+as exploratory diagnostics, including the historical 120-output semantic audit.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lr}
+\toprule
+RL setting & Value\\
+\midrule
+Training updates & 200\\
+Learning rate & $10^{-6}$\\
+Prompts per update & 32\\
+Responses per prompt & 8\\
+Optimization minibatch & 16\\
+Sampling temperature & 1.0\\
+KL coefficient & 0.001\\
+Prompt/response token caps & 1,024 / 512\\
+Development interval & 25 updates\\
+\bottomrule
+\end{tabular}
+\caption{Settings shared by the direct reward comparison and SFT-to-RL
+continuations. The corresponding initialization also supplies the KL reference.}
+\end{table}
+
+\section{Challenge Sensitivity Analysis}
+\label{app:challenge}
+Table~\ref{tab:challenge-sensitivity} compares the full diagnostic set with
+the two shared exclusion masks described in Section~\ref{sec:d-robustness}.
+\input{generated/d_sensitivity.tex}
+
+\section{Review Records}
+The repository contains assistant reviews of all 120 historical outputs and
+360 challenge pairs, with concrete reasons and unchanged original labels. The
+historical output sample was stratified by method, training stage, and error
+category; its review frequencies are not population error estimates. The
+challenge sensitivity masks apply uniformly across evaluated models and keep
+each source's original, paraphrase, and distractor versions together.

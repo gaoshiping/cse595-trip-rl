@@ -1,0 +1,56 @@
+\documentclass[11pt]{article}
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{multirow}
+\newcommand{\ABResultsDir}{generated}
+
+\title{Correct Answers and Their Explanations:\\
+Reward Design, Retention, and Robustness on TRIP}
+\author{Annie Huang \quad Chengxuan Chen \quad Harry Jieliang Liuson \quad Shiping Gao\\
+  Group 2\\
+  University of Michigan}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+\InputIfFileExists{generated/abstract.tex}{}{%
+Rewarding a correct answer leaves open whether the model's accompanying
+explanation is correct. We study this distinction on TRIP, where a plausibility
+choice can be checked against conflicting sentences and physical-state
+annotations. We compare answer rewards with rewards that also score conflict
+localization and state explanations, then test whether supervised explanations
+survive subsequent answer-reward training. A separate diagnostic set measures
+robustness to wording changes, irrelevant events, and continuations that reverse
+the correct choice. We use a fixed output schema and checkpoint rule, repeated
+training seeds, both story orders, and a held-out final test. An item-level audit
+examines where automatic state matching and semantic correctness disagree.
+The experiments distinguish learning an explanation, retaining it, and adapting
+it when the story changes.}
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/data_setup}
+\input{sections/ab_results}
+\input{sections/c_retention}
+\input{sections/d_robustness}
+\input{sections/discussion}
+\input{sections/work_division}
+
+\label{page:last-main}
+\clearpage
+\label{page:first-references}
+\bibliography{references_verified}
+
+\clearpage
+\appendix
+\input{sections/appendix}
+\end{document}

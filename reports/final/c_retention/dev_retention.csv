@@ -1,0 +1,4 @@
+seed,run,split,status
+1,ipc_check_sft_answer_s1,dev,pending
+2,ipc_check_sft_answer_s2,dev,pending
+3,ipc_check_sft_answer_s3,dev,pending

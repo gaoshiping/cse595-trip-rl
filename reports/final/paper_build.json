@@ -1,0 +1,33 @@
+{
+  "status": "draft_partial_results",
+  "built_at_utc": "2026-10-31T17:24:58.855794+00:00",
+  "main_text_pages": 8,
+  "source_zip": "/data3/shiping/595nlp_final/deliverables/final_paper/CSE595_Group2_FinalPaper_Overleaf.zip",
+  "proposal_modified": false,
+  "submitted": false,
+  "individual_role_mapping_confirmed": false,
+  "pdf_sha256": "1990a4dc91f530d99f6325ecad2b80f1e9ad6220d2b3d0a792e0e1e0e3914bc6",
+  "zip_sha256": "cbca130036ff2f4273c573d163a9b784cc41c8547482c8ec909f9d74b24151f2",
+  "source_files": {
+    "acl.sty": "19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de",
+    "acl_natbib.bst": "3c0626f6860018f0db63437e647e98116e8102a22d371d8861516029eb13be54",
+    "generated/ab_learning_curves.pdf": "d1122c917442d09b3ff42bcf4d3e0eef6e4a5c9d134dc8ff42a7df48489db359",
+    "generated/ab_results_dev_text.tex": "f354471f444863f7429aa130106bead257c51e5711b1103040d7e9318547c8c8",
+    "generated/d_findings.tex": "87a1acdb2adfa105458eb0c129668edcd79bd5fe17d06c0367741f04f53aa962",
+    "generated/d_results.tex": "dce514567c1a0e056e2517aac83f38658280a63bc21ae51e03968eeac64c3688",
+    "generated/d_sensitivity.tex": "e5160419f59f65e56353569f498f073f1fae85123ca2c7f13749dc96396fdb5e",
+    "generated/final_results_dev.tex": "18866947633346f45d1305e7f688ac3a2d37aa79920109a525b2fb8675f977cb",
+    "generated/final_subsets_dev.tex": "69aa969d64739b528821a99f306875dbf3a11f64bc7d79e529364da3fd199704",
+    "main.tex": "de2c71b70426bf3022ca4415c3387ab139159b654cba798d1bc85a41b6835b9e",
+    "references_verified.bib": "1aedbd179cdb76e7cf8e44de5d0e38dc558bb67ca29a8f2440e257fb9e0f0ad5",
+    "sections/ab_results.tex": "c3b4534374dcd2309d1868573393145bb7032fb372522d663f3deb9b3f22bc61",
+    "sections/appendix.tex": "8d0d932d8846aa7cbfa7a5734e8e39e707d4ba473c12317b5370dabbf3cbb035",
+    "sections/c_retention.tex": "4980713dd36e0ebec0dbecdc20eb5484abdb0de6f92a92222ef24d891eabc563",
+    "sections/d_robustness.tex": "dae184d24142c68d2458e368bf18f9a89e158e2073984e34e747e935273a82c2",
+    "sections/data_setup.tex": "a5252518bc7302f1ca64d14876099cf1225c256b1dd8d3bd7e6f55fd595283e5",
+    "sections/discussion.tex": "3184fd0c10d11b451b88e6d7474b115cdd7bb6934e75f7542b28c15c305a5b7b",
+    "sections/introduction.tex": "2d04f799f405ed59745ec227126aa789a43d3034003160a69b7991b9a8674cbe",
+    "sections/related_work.tex": "a5564ca417b13cc81c234b49ee0c69cf7df4aa4808afdf60ee8bfdc97861d9d8",
+    "sections/work_division.tex": "8a178a543ec1b2730be129bfe2f92b2c5ffc06421f0c8ad4ae058030abcd1b79"
+  }
+}
