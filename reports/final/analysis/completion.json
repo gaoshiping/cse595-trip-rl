@@ -1,14 +1,15 @@
 {
-  "status": "partial",
-  "completed_at_utc": "2026-10-31T20:45:24.429175+00:00",
+  "status": "complete",
+  "completed_at_utc": "2026-11-01T03:06:14.515050+00:00",
   "model_count": 16,
-  "evaluation_count": 10,
-  "expected_evaluation_count": 16,
-  "output_count": 6440,
+  "evaluation_count": 32,
+  "expected_evaluation_count": 32,
+  "output_count": 21536,
   "splits": [
-    "dev"
+    "dev",
+    "test"
   ],
-  "test_evaluated": false,
+  "test_evaluated": true,
   "run_ids": [
     "base",
     "ipc_check_answer_s1",

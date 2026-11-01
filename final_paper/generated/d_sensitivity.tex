@@ -5,20 +5,20 @@ Method & Subset & Original $V$ & Paraphrase $V$ & Distractor $V$ & Runs \\
 Base & All & 2.5 & 2.5 & 1.0 & 1/1 \\
 Base & Without 32 ambiguous sources & 1.5 & 1.5 & 0.0 & 1/1 \\
 Base & Without all 37 flagged sources & 1.6 & 1.6 & 0.0 & 1/1 \\
-Answer reward & All & 0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 2/3 \\
-Answer reward & Without 32 ambiguous sources & 0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 2/3 \\
-Answer reward & Without all 37 flagged sources & 0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 2/3 \\
-Answer + conflict & All & 3.5 $\pm$ 4.9 & 2.8 $\pm$ 3.9 & 3.5 $\pm$ 4.9 & 2/3 \\
-Answer + conflict & Without 32 ambiguous sources & 3.3 $\pm$ 4.7 & 2.6 $\pm$ 3.6 & 3.3 $\pm$ 4.7 & 2/3 \\
-Answer + conflict & Without all 37 flagged sources & 3.6 $\pm$ 5.1 & 2.8 $\pm$ 3.9 & 3.6 $\pm$ 5.1 & 2/3 \\
-Full explanation & All & 24.2 $\pm$ 16.6 & 24.8 $\pm$ 18.7 & 22.0 $\pm$ 17.0 & 2/3 \\
-Full explanation & Without 32 ambiguous sources & 25.7 $\pm$ 17.7 & 26.8 $\pm$ 20.3 & 23.5 $\pm$ 16.6 & 2/3 \\
-Full explanation & Without all 37 flagged sources & 27.0 $\pm$ 19.1 & 28.2 $\pm$ 21.9 & 23.8 $\pm$ 16.8 & 2/3 \\
+Answer reward & All & 0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 3/3 \\
+Answer reward & Without 32 ambiguous sources & 0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 3/3 \\
+Answer reward & Without all 37 flagged sources & 0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 3/3 \\
+Answer + conflict & All & 2.3 $\pm$ 4.0 & 1.8 $\pm$ 3.2 & 2.3 $\pm$ 4.0 & 3/3 \\
+Answer + conflict & Without 32 ambiguous sources & 2.2 $\pm$ 3.8 & 1.7 $\pm$ 3.0 & 2.2 $\pm$ 3.8 & 3/3 \\
+Answer + conflict & Without all 37 flagged sources & 2.4 $\pm$ 4.1 & 1.9 $\pm$ 3.2 & 2.4 $\pm$ 4.1 & 3/3 \\
+Full explanation & All & 21.3 $\pm$ 12.8 & 21.8 $\pm$ 14.2 & 19.8 $\pm$ 12.6 & 3/3 \\
+Full explanation & Without 32 ambiguous sources & 22.5 $\pm$ 13.7 & 23.5 $\pm$ 15.4 & 21.1 $\pm$ 12.5 & 3/3 \\
+Full explanation & Without all 37 flagged sources & 23.5 $\pm$ 14.7 & 24.6 $\pm$ 16.7 & 21.4 $\pm$ 12.6 & 3/3 \\
 SFT & All & 50.0 $\pm$ 0.5 & 49.5 $\pm$ 1.3 & 45.5 $\pm$ 0.9 & 3/3 \\
 SFT & Without 32 ambiguous sources & 56.6 $\pm$ 1.5 & 55.9 $\pm$ 1.3 & 52.5 $\pm$ 3.3 & 3/3 \\
 SFT & Without all 37 flagged sources & 56.9 $\pm$ 2.0 & 56.1 $\pm$ 1.7 & 52.4 $\pm$ 3.6 & 3/3 \\
-SFT + answer reward & All & -- & -- & -- & 0/3 \\
-SFT + answer reward & Without 32 ambiguous sources & -- & -- & -- & 0/3 \\
-SFT + answer reward & Without all 37 flagged sources & -- & -- & -- & 0/3 \\
+SFT + answer reward & All & 44.2 $\pm$ 6.9 & 43.5 $\pm$ 7.5 & 40.5 $\pm$ 7.1 & 3/3 \\
+SFT + answer reward & Without 32 ambiguous sources & 51.7 $\pm$ 6.2 & 51.2 $\pm$ 6.1 & 46.6 $\pm$ 5.7 & 3/3 \\
+SFT + answer reward & Without all 37 flagged sources & 51.6 $\pm$ 6.2 & 51.1 $\pm$ 6.0 & 46.3 $\pm$ 5.3 & 3/3 \\
 \bottomrule\end{tabular}
 \caption{Sensitivity to AI-flagged source annotations. Entries are percentages (mean $\pm$ sample SD where available). Each original/paraphrase/distractor column has 200, 136 and 126 inputs in the three subsets, respectively. Labels and primary results are unchanged. Synthetic context examples are not removed.}\label{tab:challenge-sensitivity}\end{table*}

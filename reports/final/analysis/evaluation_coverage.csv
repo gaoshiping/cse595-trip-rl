@@ -2,16 +2,32 @@ run,method,seed,split,available,source_kind,path
 base,base,0,dev,True,independent_final_evaluation,results/final/evaluations/base_full_dev.jsonl
 ipc_check_answer_s1,answer,1,dev,True,independent_final_evaluation,results/final/evaluations/ipc_check_answer_s1_full_dev.jsonl
 ipc_check_answer_s2,answer,2,dev,True,independent_final_evaluation,results/final/evaluations/ipc_check_answer_s2_full_dev.jsonl
-ipc_check_answer_s3,answer,3,dev,False,completed development predictions not available,
+ipc_check_answer_s3,answer,3,dev,True,independent_final_evaluation,results/final/evaluations/ipc_check_answer_s3_full_dev.jsonl
 ipc_check_conflict_s1,conflict,1,dev,True,independent_final_evaluation,results/final/evaluations/ipc_check_conflict_s1_full_dev.jsonl
 ipc_check_conflict_s2,conflict,2,dev,True,independent_final_evaluation,results/final/evaluations/ipc_check_conflict_s2_full_dev.jsonl
-ipc_check_conflict_s3,conflict,3,dev,False,completed development predictions not available,
+ipc_check_conflict_s3,conflict,3,dev,True,independent_final_evaluation,results/final/evaluations/ipc_check_conflict_s3_full_dev.jsonl
 ipc_check_tiered_s1,tiered,1,dev,True,independent_final_evaluation,results/final/evaluations/ipc_check_tiered_s1_full_dev.jsonl
 ipc_check_tiered_s2,tiered,2,dev,True,independent_final_evaluation,results/final/evaluations/ipc_check_tiered_s2_full_dev.jsonl
-ipc_check_tiered_s3,tiered,3,dev,False,completed development predictions not available,
+ipc_check_tiered_s3,tiered,3,dev,True,independent_final_evaluation,results/final/evaluations/ipc_check_tiered_s3_full_dev.jsonl
 formal_sft_s1,sft,1,dev,True,independent_final_evaluation,results/final/evaluations/formal_sft_s1_full_dev.jsonl
 formal_sft_s2,sft,2,dev,True,independent_final_evaluation,results/final/evaluations/formal_sft_s2_full_dev.jsonl
 formal_sft_s3,sft,3,dev,True,independent_final_evaluation,results/final/evaluations/formal_sft_s3_full_dev.jsonl
-ipc_check_sft_answer_s1,sft_answer,1,dev,False,completed development predictions not available,
-ipc_check_sft_answer_s2,sft_answer,2,dev,False,completed development predictions not available,
-ipc_check_sft_answer_s3,sft_answer,3,dev,False,completed development predictions not available,
+ipc_check_sft_answer_s1,sft_answer,1,dev,True,independent_final_evaluation,results/final/evaluations/ipc_check_sft_answer_s1_full_dev.jsonl
+ipc_check_sft_answer_s2,sft_answer,2,dev,True,independent_final_evaluation,results/final/evaluations/ipc_check_sft_answer_s2_full_dev.jsonl
+ipc_check_sft_answer_s3,sft_answer,3,dev,True,independent_final_evaluation,results/final/evaluations/ipc_check_sft_answer_s3_full_dev.jsonl
+base,base,0,test,True,independent_final_evaluation,results/final/evaluations/base_full_test.jsonl
+ipc_check_answer_s1,answer,1,test,True,independent_final_evaluation,results/final/evaluations/ipc_check_answer_s1_full_test.jsonl
+ipc_check_answer_s2,answer,2,test,True,independent_final_evaluation,results/final/evaluations/ipc_check_answer_s2_full_test.jsonl
+ipc_check_answer_s3,answer,3,test,True,independent_final_evaluation,results/final/evaluations/ipc_check_answer_s3_full_test.jsonl
+ipc_check_conflict_s1,conflict,1,test,True,independent_final_evaluation,results/final/evaluations/ipc_check_conflict_s1_full_test.jsonl
+ipc_check_conflict_s2,conflict,2,test,True,independent_final_evaluation,results/final/evaluations/ipc_check_conflict_s2_full_test.jsonl
+ipc_check_conflict_s3,conflict,3,test,True,independent_final_evaluation,results/final/evaluations/ipc_check_conflict_s3_full_test.jsonl
+ipc_check_tiered_s1,tiered,1,test,True,independent_final_evaluation,results/final/evaluations/ipc_check_tiered_s1_full_test.jsonl
+ipc_check_tiered_s2,tiered,2,test,True,independent_final_evaluation,results/final/evaluations/ipc_check_tiered_s2_full_test.jsonl
+ipc_check_tiered_s3,tiered,3,test,True,independent_final_evaluation,results/final/evaluations/ipc_check_tiered_s3_full_test.jsonl
+formal_sft_s1,sft,1,test,True,independent_final_evaluation,results/final/evaluations/formal_sft_s1_full_test.jsonl
+formal_sft_s2,sft,2,test,True,independent_final_evaluation,results/final/evaluations/formal_sft_s2_full_test.jsonl
+formal_sft_s3,sft,3,test,True,independent_final_evaluation,results/final/evaluations/formal_sft_s3_full_test.jsonl
+ipc_check_sft_answer_s1,sft_answer,1,test,True,independent_final_evaluation,results/final/evaluations/ipc_check_sft_answer_s1_full_test.jsonl
+ipc_check_sft_answer_s2,sft_answer,2,test,True,independent_final_evaluation,results/final/evaluations/ipc_check_sft_answer_s2_full_test.jsonl
+ipc_check_sft_answer_s3,sft_answer,3,test,True,independent_final_evaluation,results/final/evaluations/ipc_check_sft_answer_s3_full_test.jsonl
