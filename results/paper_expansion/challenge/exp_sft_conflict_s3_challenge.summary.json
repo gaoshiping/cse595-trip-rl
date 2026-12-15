@@ -1,0 +1,221 @@
+{
+  "by_variant": {
+    "original": {
+      "n_inputs": 200,
+      "accuracy": 0.92,
+      "consistency": 0.805,
+      "verif_strict": 0.475,
+      "format_ok": 1.0,
+      "parsed": 1.0,
+      "truncated": 0.0,
+      "n_pairs": 100,
+      "accuracy_both_orders": 0.89,
+      "consistency_both_orders": 0.72,
+      "verif_strict_both_orders": 0.42,
+      "cluster_bootstrap_95pct": {
+        "accuracy": [
+          0.8622448979591837,
+          0.9646464646464646
+        ],
+        "consistency": [
+          0.7254901960784313,
+          0.875
+        ],
+        "verif_strict": [
+          0.37745098039215685,
+          0.5707070707070707
+        ]
+      }
+    },
+    "paraphrase": {
+      "n_inputs": 200,
+      "accuracy": 0.905,
+      "consistency": 0.76,
+      "verif_strict": 0.445,
+      "format_ok": 1.0,
+      "parsed": 1.0,
+      "truncated": 0.0,
+      "n_pairs": 100,
+      "accuracy_both_orders": 0.85,
+      "consistency_both_orders": 0.67,
+      "verif_strict_both_orders": 0.38,
+      "cluster_bootstrap_95pct": {
+        "accuracy": [
+          0.845,
+          0.9519230769230769
+        ],
+        "consistency": [
+          0.6782178217821783,
+          0.8365384615384616
+        ],
+        "verif_strict": [
+          0.3465346534653465,
+          0.5445544554455446
+        ]
+      }
+    },
+    "distractor": {
+      "n_inputs": 200,
+      "accuracy": 0.915,
+      "consistency": 0.765,
+      "verif_strict": 0.49,
+      "format_ok": 1.0,
+      "parsed": 1.0,
+      "truncated": 0.0,
+      "n_pairs": 100,
+      "accuracy_both_orders": 0.88,
+      "consistency_both_orders": 0.69,
+      "verif_strict_both_orders": 0.45,
+      "cluster_bootstrap_95pct": {
+        "accuracy": [
+          0.8564356435643564,
+          0.9623655913978495
+        ],
+        "consistency": [
+          0.6808510638297872,
+          0.8440860215053764
+        ],
+        "verif_strict": [
+          0.37735849056603776,
+          0.5970873786407767
+        ]
+      }
+    },
+    "context_contrast": {
+      "n_inputs": 120,
+      "accuracy": 0.95,
+      "consistency": 0.9083333333333333,
+      "verif_strict": 0.4666666666666667,
+      "format_ok": 1.0,
+      "parsed": 1.0,
+      "truncated": 0.0,
+      "n_pairs": 60,
+      "accuracy_both_orders": 0.9,
+      "consistency_both_orders": 0.8333333333333334,
+      "verif_strict_both_orders": 0.38333333333333336,
+      "cluster_bootstrap_95pct": {
+        "accuracy": [
+          0.9166666666666666,
+          0.9833333333333333
+        ],
+        "consistency": [
+          0.85,
+          0.9583333333333334
+        ],
+        "verif_strict": [
+          0.375,
+          0.5583333333333333
+        ]
+      }
+    }
+  },
+  "paired_perturbations": {
+    "paraphrase": {
+      "n_paired_inputs": 200,
+      "accuracy": {
+        "change": -0.015,
+        "both_correct": 0.9,
+        "retained_given_original_correct": 0.9782608695652174,
+        "original_correct_denominator": 184
+      },
+      "consistency": {
+        "change": -0.045,
+        "both_correct": 0.75,
+        "retained_given_original_correct": 0.9316770186335404,
+        "original_correct_denominator": 161
+      },
+      "verif_strict": {
+        "change": -0.03,
+        "both_correct": 0.44,
+        "retained_given_original_correct": 0.9263157894736842,
+        "original_correct_denominator": 95
+      }
+    },
+    "distractor": {
+      "n_paired_inputs": 200,
+      "accuracy": {
+        "change": -0.005,
+        "both_correct": 0.895,
+        "retained_given_original_correct": 0.9728260869565217,
+        "original_correct_denominator": 184
+      },
+      "consistency": {
+        "change": -0.04,
+        "both_correct": 0.735,
+        "retained_given_original_correct": 0.9130434782608695,
+        "original_correct_denominator": 161
+      },
+      "verif_strict": {
+        "change": 0.015,
+        "both_correct": 0.45,
+        "retained_given_original_correct": 0.9473684210526315,
+        "original_correct_denominator": 95
+      }
+    }
+  },
+  "context_contrasts": {
+    "n_groups": 30,
+    "n_group_order_units": 60,
+    "accuracy_both_versions": 0.9,
+    "accuracy_both_versions_both_orders": 0.8,
+    "consistency_both_versions": 0.8333333333333334,
+    "consistency_both_versions_both_orders": 0.7,
+    "verif_strict_both_versions": 0.15,
+    "verif_strict_both_versions_both_orders": 0.03333333333333333
+  },
+  "name": "exp_sft_conflict_s3",
+  "model": "checkpoints/exp_sft_conflict_s3/hf_step200",
+  "n_inputs": 720,
+  "corpus_sha256": "8430e24f0dab361a884d154e89905897fbb828051777ab1c7e2f50ed916ebc98",
+  "seconds": 187.35,
+  "partial": false,
+  "max_tokens": 512,
+  "max_prompt_tokens": 625,
+  "greedy": true,
+  "human_review_status": "pending",
+  "note": "AI-authored/automatically transformed challenge; human review pending. Synthetic context contrasts are reported separately.",
+  "status": "complete",
+  "evaluation_config": {
+    "name": "exp_sft_conflict_s3",
+    "model": "checkpoints/exp_sft_conflict_s3/hf_step200",
+    "backend": "vllm",
+    "tp": 1,
+    "max_tokens": 512,
+    "max_model_len": 2048,
+    "gpu_memory_utilization": 0.8,
+    "batch_size": 16,
+    "limit": null,
+    "data": "data/challenge/challenge_v1.jsonl",
+    "corpus_sha256": "8430e24f0dab361a884d154e89905897fbb828051777ab1c7e2f50ed916ebc98",
+    "greedy": true,
+    "enable_thinking": false,
+    "prompt_mode": "full",
+    "local_model_files": {
+      "config.json": {
+        "size": 2700,
+        "mtime_ns": 1796256938378299342
+      },
+      "generation_config.json": {
+        "size": 116,
+        "mtime_ns": 1796256938378299342
+      },
+      "model.safetensors": {
+        "size": 4426558864,
+        "mtime_ns": 1796256941038347139
+      },
+      "processor_config.json": {
+        "size": 1191,
+        "mtime_ns": 1796256946026436766
+      },
+      "tokenizer.json": {
+        "size": 19989325,
+        "mtime_ns": 1796256946202439928
+      },
+      "tokenizer_config.json": {
+        "size": 1164,
+        "mtime_ns": 1796256946030436838
+      }
+    }
+  },
+  "predictions_sha256": "578954d166bd0f300b3f1654ff0e7c7868352d1aad6c17dc0166bf7693303cbc"
+}

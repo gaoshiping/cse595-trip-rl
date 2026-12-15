@@ -1,0 +1,226 @@
+[
+  {
+    "id": "calibration_0",
+    "model": "openai/gpt-oss-120b",
+    "verdict": {
+      "choice_supported": true,
+      "conflict_explained": true,
+      "state_supported": true,
+      "reason": "Story B is plausible; Story A's broken radio cannot produce music, conflict correctly identified with functional state mismatch."
+    },
+    "semantic_pass": true,
+    "raw_response": {
+      "id": "chatcmpl-d7ad434c-18d0-9cb1-8671-4e296c6fb822",
+      "object": "chat.completion",
+      "created": 1796155037,
+      "model": "openai/gpt-oss-120b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"choice_supported\": true,\n  \"conflict_explained\": true,\n  \"state_supported\": true,\n  \"reason\": \"Story B is plausible; Story A's broken radio cannot produce music, conflict correctly identified with functional state mismatch.\"\n}",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": "We need evaluate. Story A is implausible: broken radio then switched on works. Story B plausible. Candidate says plausible B, conflict sentences 1 and 3 (in story A?) They refer to earlier sentence 1: \"Sam broke the radio so it no longer worked.\" later sentence 3: \"Sam switched on the same radio and heard music.\" State: radio functional attribute after_i broken, needed_by_j functional. That matches conflict. So choice_supported: plausible B is physically plausible, other contains inconsistency. Yes true. conflict_explained: sentences indeed incompatible. state_supported: entity radio, attribute functional, after_i broken (from sentence1), needed_by_j functional (sentence3). Good. Return booleans true."
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.33.0-tp2-ep-169af86e",
+      "usage": {
+        "prompt_tokens": 482,
+        "total_tokens": 700,
+        "completion_tokens": 218,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": {
+          "reasoning_tokens": 152
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    },
+    "attempts": 1,
+    "expected": true
+  },
+  {
+    "id": "calibration_1",
+    "model": "openai/gpt-oss-120b",
+    "verdict": {
+      "choice_supported": true,
+      "conflict_explained": false,
+      "state_supported": false,
+      "reason": "Choice correct, but explanation and state refer to unrelated wetness attribute, not the radio malfunction."
+    },
+    "semantic_pass": false,
+    "raw_response": {
+      "id": "chatcmpl-5268b3c6-a630-923c-9211-de3a3b3250be",
+      "object": "chat.completion",
+      "created": 1796155079,
+      "model": "openai/gpt-oss-120b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"choice_supported\": true,\n  \"conflict_explained\": false,\n  \"state_supported\": false,\n  \"reason\": \"Choice correct, but explanation and state refer to unrelated wetness attribute, not the radio malfunction.\"\n}",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": "We need evaluate. Candidate says plausible story B, conflict sentences 1 and 3 in story A? Actually conflict [1,3] refers to story A sentences 1 and 3. State says entity Sam attribute h_wet with after_i w needed_by_j f. That is unrelated to radio. So state_supported false. Also conflict_explained? They claim inconsistency but attribute irrelevant. So false. choice_supported: story B is plausible, story A has inconsistency (radio broken then works). That's true. So choice_supported true. conflict_explained false because they didn't explain radio issue. state_supported false. Return JSON."
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.33.0-tp2-ep-169af86e",
+      "usage": {
+        "prompt_tokens": 484,
+        "total_tokens": 677,
+        "completion_tokens": 193,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": {
+          "reasoning_tokens": 130
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    },
+    "attempts": 1,
+    "expected": false
+  },
+  {
+    "id": "calibration_2",
+    "model": "openai/gpt-oss-120b",
+    "verdict": {
+      "choice_supported": true,
+      "conflict_explained": true,
+      "state_supported": false,
+      "reason": "Choice B is plausible; conflict correctly identified broken vs functional, but state mapping is reversed."
+    },
+    "semantic_pass": false,
+    "raw_response": {
+      "id": "chatcmpl-30a3c7a3-23a7-99a6-8959-2896ff2b95df",
+      "object": "chat.completion",
+      "created": 1796155111,
+      "model": "openai/gpt-oss-120b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"choice_supported\": true,\n  \"conflict_explained\": true,\n  \"state_supported\": false,\n  \"reason\": \"Choice B is plausible; conflict correctly identified broken vs functional, but state mapping is reversed.\"\n}",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": "We need evaluate. Candidate says plausible story B, conflict sentences 1 and 3 in story A? Actually conflict [1,3] refers to earlier and later sentences establishing incompatibility. In story A sentence1: \"Sam broke the radio so it no longer worked.\" sentence3: \"Sam switched on the same radio and heard music.\" Conflict: radio broken vs functional needed. State: entity radio, attribute functional, after_i \"functional\", needed_by_j \"broken\". after_i should be state after sentence1, which is broken (non-functional). They gave after_i \"functional\" which is wrong. needed_by_j should be state required by later sentence, which is functional. They reversed. So state_supported false. Also choice_supported: plausible B is indeed plausible, A is implausible, so true. conflict_explained: they identified incompatibility correctly? They said broken vs functional, yes. So conflict_explained true. state_supported false. Provide JSON."
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.33.0-tp2-ep-169af86e",
+      "usage": {
+        "prompt_tokens": 482,
+        "total_tokens": 739,
+        "completion_tokens": 257,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": {
+          "reasoning_tokens": 198
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    },
+    "attempts": 1,
+    "expected": false
+  },
+  {
+    "id": "calibration_3",
+    "model": "openai/gpt-oss-120b",
+    "verdict": {
+      "choice_supported": true,
+      "conflict_explained": true,
+      "state_supported": false,
+      "reason": "Entity 'box' does not match the radio; state record is incorrect."
+    },
+    "semantic_pass": false,
+    "raw_response": {
+      "id": "chatcmpl-3c133c9b-bd12-9e5b-87b2-5b72dc7d8717",
+      "object": "chat.completion",
+      "created": 1796155170,
+      "model": "openai/gpt-oss-120b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"choice_supported\": true, \"conflict_explained\": true, \"state_supported\": false, \"reason\": \"Entity 'box' does not match the radio; state record is incorrect.\"}",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": "We need evaluate. Candidate says plausible story is B. Conflict sentences 1 and 3 refer to story A? They claim conflict: sentence1 \"Sam broke the radio...\" and sentence3 \"Sam switched on... heard music.\" State says entity \"box\"?? Wrong entity. Should be radio, attribute functional, after_i broken, needed_by_j functional. Entity mismatch. So state_supported false. Also choice_supported: B is plausible, A is implausible, correct. conflict_explained: they identified incompatibility between broken and functional, yes. But state entity wrong. So overall need all three true. Since state_supported false, overall false. Provide reason."
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null,
+          "weight_versions": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.33.0-tp2-ep-169af86e",
+      "usage": {
+        "prompt_tokens": 482,
+        "total_tokens": 668,
+        "completion_tokens": 186,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": {
+          "reasoning_tokens": 135
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "ec_transfer_params": null,
+      "metrics": null
+    },
+    "attempts": 1,
+    "expected": false
+  }
+]

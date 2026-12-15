@@ -1,0 +1,14 @@
+\begin{tabular*}{0.93\linewidth}{@{\extracolsep{\fill}}lrrrr}\toprule
+Method & A & C & V & Avg. \\\midrule
+Base (zero-shot) & 50.14 & 17.09 & 1.28 & 22.84 \\
+Base (4-shot) & 50.00 & 26.64 & 2.71 & 26.45 \\
+Qwen3.5-9B (zero-shot) & 68.66 & 51.00 & 19.37 & 46.34 \\
+Base + Answer RL & $86.09 \pm 4.85$ & $20.13 \pm 15.74$ & $0.00 \pm 0.00$ & $35.41 \pm 3.96$ \\
+Base + Answer + Conflict RL & $80.15 \pm 5.67$ & $61.16 \pm 6.17$ & $2.42 \pm 3.83$ & $47.91 \pm 4.94$ \\
+Base + Full Explanation RL & $68.38 \pm 19.05$ & $48.43 \pm 21.26$ & $21.70 \pm 13.74$ & $46.17 \pm 17.92$ \\
+\midrule
+SFT & $89.89 \pm 0.93$ & $73.22 \pm 0.28$ & $50.09 \pm 1.57$ & $71.07 \pm 0.71$ \\
+SFT + Answer RL & $88.41 \pm 4.49$ & $71.13 \pm 3.53$ & $47.53 \pm 1.58$ & $69.03 \pm 3.03$ \\
+SFT + Answer + Conflict RL & $90.46 \pm 2.43$ & $75.45 \pm 2.92$ & $47.96 \pm 2.32$ & $71.29 \pm 2.34$ \\
+SFT + Full Explanation RL & $89.46 \pm 3.77$ & $75.83 \pm 4.27$ & $50.33 \pm 2.10$ & $71.87 \pm 3.28$ \\
+\bottomrule\end{tabular*}

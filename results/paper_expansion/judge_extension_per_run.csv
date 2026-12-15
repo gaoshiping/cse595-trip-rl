@@ -1,0 +1,13 @@
+split,method,seed,label,complete,n,accepted,semantic_pass,precision,verified_yield
+dev,fewshot,0,Base (4-shot),True,644,17,13,0.7647058823529411,0.020186335403726708
+test,fewshot,0,Base (4-shot),True,702,19,9,0.47368421052631576,0.01282051282051282
+dev,larger,0,Qwen3.5-9B (zero-shot),True,644,142,99,0.6971830985915493,0.15372670807453417
+test,larger,0,Qwen3.5-9B (zero-shot),True,702,136,104,0.7647058823529411,0.14814814814814814
+dev,thinking_sampled,0,"Base (thinking, sampled)",True,644,61,52,0.8524590163934426,0.08074534161490683
+test,thinking_sampled,0,"Base (thinking, sampled)",True,702,76,55,0.7236842105263158,0.07834757834757834
+dev,sft_conflict,1,sft_conflict_s1,True,644,331,240,0.7250755287009063,0.37267080745341613
+test,sft_conflict,1,sft_conflict_s1,True,702,351,245,0.698005698005698,0.349002849002849
+dev,sft_conflict,2,sft_conflict_s2,True,644,296,209,0.706081081081081,0.3245341614906832
+test,sft_conflict,2,sft_conflict_s2,True,702,319,229,0.7178683385579937,0.3262108262108262
+dev,sft_conflict,3,sft_conflict_s3,True,644,302,228,0.7549668874172185,0.35403726708074534
+test,sft_conflict,3,sft_conflict_s3,True,702,340,242,0.711764705882353,0.34472934472934474

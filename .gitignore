@@ -1,12 +1,13 @@
-# Generated data, training outputs and model weights
+# Generated intermediate datasets, training logs, and model checkpoints
 /data/orig/
 /data/rl/
 /data/rl_rf/
 /data/sft/
+/data/sft_frac*/
 /outputs/
 /checkpoints/
-/results/
 /logs/
+/scratch*/
 *.safetensors
 *.pt
 *.pth
@@ -26,7 +27,17 @@ __pycache__/
 *.lock
 .DS_Store
 
-# Personal settings, credentials and private review mappings
+# LaTeX build intermediates
+final_paper/*.aux
+final_paper/*.bbl
+final_paper/*.blg
+final_paper/*.log
+final_paper/*.out
+final_paper/*.fls
+final_paper/*.fdb_latexmk
+final_paper/*.synctex.gz
+
+# Credentials and private keys
 .env
 .env.*
 .aws/
@@ -36,6 +47,5 @@ __pycache__/
 .ssh/
 *.pem
 *.key
+nrp_api.txt
 human_audit_private_key.json
-
-# reports/ contains deliberately selected, dated result snapshots.

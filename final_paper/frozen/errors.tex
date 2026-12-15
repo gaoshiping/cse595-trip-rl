@@ -1,0 +1,13 @@
+\begin{table*}[t]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{0.93\linewidth}{@{\extracolsep{\fill}}lrrrrrr}\toprule
+Method & Outputs & Parse & Answer & Conflict & State & Pass $V$ \\\midrule
+Base (zero-shot) & 702 & 0 & 350 & 232 & 111 & 9 \\
+Base + Answer RL & 2,106 & 0 & 293 & 1,389 & 424 & 0 \\
+Base + Answer + Conflict RL & 2,106 & 0 & 418 & 400 & 1,237 & 51 \\
+Base + Full Explanation RL & 2,106 & 0 & 666 & 420 & 563 & 457 \\
+SFT & 2,106 & 2 & 211 & 351 & 487 & 1,055 \\
+SFT + Answer RL & 2,106 & 0 & 244 & 364 & 497 & 1,001 \\
+SFT + Answer + Conflict RL & 2,106 & 0 & 201 & 316 & 579 & 1,010 \\
+SFT + Full Explanation RL & 2,106 & 1 & 221 & 287 & 537 & 1,060 \\
+\bottomrule\end{tabular*}
+\caption{Test errors assigned to the first failed check. Each trained method pools three seeds ($3\times702$ outputs). State errors occur after a correct choice and conflict pair; an earlier error can hide later failures.}\label{tab:expanded-errors}\end{table*}

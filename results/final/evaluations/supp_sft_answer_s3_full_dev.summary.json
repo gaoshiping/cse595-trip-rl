@@ -1,0 +1,62 @@
+{
+  "name": "supp_sft_answer_s3",
+  "model": "checkpoints/supp_sft_answer_s3/hf_step200",
+  "mode": "full",
+  "split": "dev",
+  "thinking": false,
+  "n": 644,
+  "seconds": 21.1,
+  "accuracy": 0.9316770186335404,
+  "consistency": 0.7779503105590062,
+  "verif_lenient": 0.577639751552795,
+  "verif_strict": 0.4642857142857143,
+  "parse_fail": 0.0,
+  "truncated": 0.0,
+  "mean_tokens": 49.40372670807454,
+  "mean_think_chars": 0.0,
+  "frac_pred_A": 0.5,
+  "pair_acc_both_orders": 0.8788819875776398,
+  "status": "complete",
+  "evaluation_config": {
+    "protocol_sha256": "432189a795283ec9986fdaaf9e50397f62bfb1a080b59e052b602dd6dc46d28c",
+    "run": "supp_sft_answer_s3",
+    "model": "checkpoints/supp_sft_answer_s3/hf_step200",
+    "model_files": {
+      "config.json": {
+        "size": 2753,
+        "sha256": "e3a12090d0af7c5f9f305b275b84a81b5c40bf110273d6a7f43236e4c9591c5f"
+      },
+      "generation_config.json": {
+        "size": 116,
+        "sha256": "e1b6129cc934dbc0a6e8f5fbc279e69cbc50d116a92ceb843db9caa68d40ffd0"
+      },
+      "model.safetensors": {
+        "size": 4426558864,
+        "sha256": "a9be5e4cd9eac8c5d2e05630d0f18634200b11701d506bc22b3a21c77588430a"
+      },
+      "processor_config.json": {
+        "size": 1220,
+        "sha256": "bfbc24af59a3e73a9cd0653b8d4ae758dfaec4e3e6c15dfb1c6c8ee8d5683c85"
+      },
+      "tokenizer.json": {
+        "size": 19989339,
+        "sha256": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f"
+      },
+      "tokenizer_config.json": {
+        "size": 1189,
+        "sha256": "60ef450d162bdb2bc4bdb007949483f619402fa93edd730ee4f1dce3ad03459c"
+      }
+    },
+    "backend": "vllm",
+    "tp": 1,
+    "greedy": true,
+    "thinking": false,
+    "max_tokens": 512,
+    "max_model_len": 16384,
+    "split": "dev"
+  },
+  "predictions_sha256": "b6254f8e709abc1b511224712a67efab4b02e27ee49c437ac2823c511a8b6fd4",
+  "complete_pair_coverage": true,
+  "rescoring_mismatches": 0,
+  "completed_at_utc": "2026-12-01T02:38:41.281304+00:00"
+}

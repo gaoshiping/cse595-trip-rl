@@ -31,6 +31,10 @@ AB_METHODS = ('answer', 'conflict', 'tiered')
 LABELS = {'base': 'Base model', 'answer': 'Answer reward', 'conflict': 'Answer + conflict', 'tiered': 'Full explanation',
           'sft': 'Supervised explanations', 'sft_answer': 'SFT + answer reward'}
 EXPECTED_PAIRS = {'dev': 322, 'test': 351}
+ERROR_STAGE_COUNTS = ('count_parse_fail', 'count_wrong_answer', 'count_wrong_conflict',
+                      'count_wrong_state', 'count_fully_correct')
+STATE_ERROR_COUNTS = ('count_state_missing_state_given_C', 'count_state_wrong_attribute_given_C',
+                      'count_state_wrong_entity_for_attribute_given_C', 'count_state_wrong_values_given_C')
 
 
 def registry():
@@ -154,6 +158,40 @@ def summarize_methods(per_run):
     return result
 
 
+def order_diagnostics(rows, entry, split):
+    """Count successes on both orders, using story identity rather than row order."""
+    pairs, matrix = pair_matrix(rows)
+    return dict(**entry, split=split, n_inputs=len(rows), n_story_pairs=len(pairs),
+                count_choice_A=sum(r['predicted_choice'] == 'A' for r in rows),
+                count_choice_B=sum(r['predicted_choice'] == 'B' for r in rows),
+                count_choice_other=sum(r['predicted_choice'] not in ('A', 'B') for r in rows),
+                count_both_orders_A=int((matrix[:, 0] == 1).sum()),
+                count_both_orders_V=int((matrix[:, 2] == 1).sum()))
+
+
+def order_table(methods, split):
+    rows = {r['method']: r for r in methods if r['split'] == split and r['subset'] == 'all'}
+    if len(rows) != len(METHODS) or any(not r['complete_expected_runs'] for r in rows.values()):
+        return r'\emph{Order comparison awaits complete model coverage.}' + '\n'
+    labels = {**LABELS, 'sft': 'SFT', 'sft_answer': 'SFT + answer'}
+    lines = [r'\begin{table}[t]', r'\centering\small', r'\begin{tabular}{lrr}', r'\toprule',
+             r'Method & $A_{\text{both}}$ & $V_{\text{both}}$\\', r'\midrule']
+    for method in METHODS:
+        row = rows[method]; cells = []
+        for metric in ('both_orders_correct_accuracy', 'both_orders_correct_verif'):
+            mean, sd = row[metric + '_mean'], row[metric + '_sd']
+            cells.append(f'${100*mean:.1f} \\pm {100*sd:.1f}$' if sd is not None else f'{100*mean:.1f}')
+        lines.append(labels[method] + ' & ' + ' & '.join(cells) + r' \\')
+    n = rows['base']['n_story_pairs']
+    lines += [r'\bottomrule\end{tabular}',
+              r'\caption{Success on both presentation orders (\%), over ' + str(n) +
+              f' {split} story pairs per seed. Trained methods report mean $\\pm$ sample SD. '
+              r'$A_{\text{both}}$ requires the correct story in both orders; $V_{\text{both}}$ additionally '
+              r'requires accepted conflict and state predictions in both.}\label{tab:order-' + split + '}',
+              r'\end{table}']
+    return '\n'.join(lines) + '\n'
+
+
 def paired_comparisons(by_run, entries, splits, rng, n_resamples):
     output = []; lookup = {(e['method'], e['seed']): e['run'] for e in entries}
     for split in splits:
@@ -188,8 +226,129 @@ def percent(mean, sd):
     return f'${100*mean:.2f} \\pm {100*sd:.2f}$' if sd is not None else f'{100*mean:.2f}'
 
 
+def summarize_errors(per_run):
+    """Pool counts, not conditional percentages, over the complete input set.
+
+Each ordered story is counted once per seed. State labels are the first
+failed check among missing state, attribute, entity, and value, conditional
+on the answer and selected conflict pair already being correct.
+"""
+    runs = []; seen = set()
+    count_keys = ERROR_STAGE_COUNTS + STATE_ERROR_COUNTS
+    for row in per_run:
+        if row['subset'] != 'all':
+            continue
+        key = row['split'], row['run']
+        if key in seen:
+            raise ValueError(f'Duplicate error-count run: {key}')
+        seen.add(key)
+        counts = {k: int(row[k]) for k in count_keys}
+        n = int(row['n_inputs'])
+        if n <= 0 or n != row['n_inputs'] or any(counts[k] != row[k] or counts[k] < 0 for k in count_keys):
+            raise ValueError(f'Invalid error counts: {key}')
+        if sum(counts[k] for k in ERROR_STAGE_COUNTS) != n:
+            raise ValueError(f'Error stages do not partition all inputs: {key}')
+        if sum(counts[k] for k in STATE_ERROR_COUNTS) != counts['count_wrong_state']:
+            raise ValueError(f'State categories do not partition state failures: {key}')
+        if (row['count_state_matched_given_C'] != counts['count_fully_correct'] or
+                row['conditional_state_denominator'] != counts['count_wrong_state'] + counts['count_fully_correct']):
+            raise ValueError(f'Conditional C denominator or matched-state count differs: {key}')
+        record = {k: row[k] for k in ('split', 'run', 'method', 'seed')}
+        record.update(n_inputs=n, **counts)
+        denom = counts['count_wrong_state']
+        record['attribute_share_of_state_failures_pct'] = (
+            100 * counts['count_state_wrong_attribute_given_C'] / denom if denom else None)
+        runs.append(record)
+    methods = []
+    for split in sorted({r['split'] for r in runs}):
+        for method in METHODS:
+            selected = [r for r in runs if (r['split'], r['method']) == (split, method)]
+            if not selected:
+                continue
+            if len({r['seed'] for r in selected}) != len(selected):
+                raise ValueError(f'Duplicate error-count seed: {split} {method}')
+            pooled = {k: sum(r[k] for r in selected) for k in ('n_inputs', *count_keys)}
+            denom = pooled['count_wrong_state']
+            methods.append(dict(split=split, method=method, n_seeds=len(selected),
+                                expected_runs=1 if method == 'base' else 3,
+                                count_unit='ordered input x seed; not independent stories',
+                                attribute_share_of_state_failures_pct=(
+                                    100 * pooled['count_state_wrong_attribute_given_C'] / denom if denom else None),
+                                **pooled))
+    return runs, methods
+
+
+def write_error_tables(out, per_run, splits):
+    runs, methods = summarize_errors(per_run)
+    write_csv(out / 'error_breakdown_per_run.csv', runs)
+    write_csv(out / 'error_breakdown_by_method.csv', methods)
+    for split in splits:
+        rows = [r for r in methods if r['split'] == split]
+        table_path = out / f'error_breakdown_{split}.tex'
+        text_path = out / f'error_findings_{split}.tex'
+        if len(rows) != len(METHODS) or any(r['n_seeds'] != r['expected_runs'] for r in rows):
+            table_path.write_text(r'\emph{Error breakdown awaits complete model coverage.}' + '\n')
+            text_path.write_text('')
+            continue
+        label = 'Held-out test' if split == 'test' else 'Development'
+        table = [r'\begin{table*}[t]', r'\centering\small',
+                 r'\begin{tabular}{lrrrrrr}', r'\toprule',
+                 r'\multicolumn{7}{l}{(a) First failed stage, or complete check passed}\\',
+                 r'Method & $N$ & Parse & Answer & Conflict & State & Pass $V$\\', r'\midrule']
+        for r in rows:
+            table.append(' & '.join([LABELS[r['method']], str(r['n_inputs'])] +
+                                   [str(r[k]) for k in ERROR_STAGE_COUNTS]) + r' \\')
+        table += [r'\bottomrule\end{tabular}', r'\par\medskip',
+                  r'\begin{tabular}{lrrrrrr}', r'\toprule',
+                  r'\multicolumn{7}{l}{(b) State failures only ($C=1$, $V=0$)}\\',
+                  r'Method & State errors & Missing & Attribute & Entity & Values & Attribute (\%)\\', r'\midrule']
+        for r in rows:
+            share = r['attribute_share_of_state_failures_pct']
+            table.append(' & '.join([LABELS[r['method']], str(r['count_wrong_state'])] +
+                                   [str(r[k]) for k in STATE_ERROR_COUNTS] +
+                                   [f'{share:.1f}' if share is not None else '--']) + r' \\')
+        table += [r'\bottomrule\end{tabular}',
+                  r'\caption{' + label + r' error counts from independently evaluated final checkpoints. '
+                  r'Trained methods pool three seeds; the initial model is evaluated once. '
+                  r'$N$ counts ordered inputs across seeds, not distinct stories. Panel (a) partitions '
+                  r'all $N$ outputs. Panel (b) partitions only State errors; its percentage denominator '
+                  r'is that column, not all inputs or all $C$ successes. Categories use the first '
+                  r'failed check in the order missing state, attribute, entity, then values.}'
+                  + r'\label{tab:error-' + split + '}', r'\end{table*}']
+        table_path.write_text('\n'.join(table) + '\n')
+        trained = [r for r in rows if r['method'] != 'base']
+        shares = [r['attribute_share_of_state_failures_pct'] for r in trained]
+        answer1 = next(r for r in runs if r['split'] == split and r['method'] == 'answer' and r['seed'] == 1)
+        by_method = {r['method']: r for r in rows}
+        a, c, full, sft, after = (by_method[m] for m in ('answer', 'conflict', 'tiered', 'sft', 'sft_answer'))
+        if any(share is None for share in shares) or answer1['attribute_share_of_state_failures_pct'] is None:
+            text_path.write_text('A state-error proportion is undefined when its state-failure denominator is zero.\n')
+            continue
+        passage = (f"On the {split} split, attribute mismatches account for {min(shares):.1f}--{max(shares):.1f}\\% "
+                   "of state failures across trained methods. For answer-reward seed 1, "
+                   f"{answer1['count_state_wrong_attribute_given_C']} of {answer1['count_wrong_state']} state failures "
+                   f"({answer1['attribute_share_of_state_failures_pct']:.1f}\\%) are attribute mismatches. "
+                   "Pooling seeds, the corresponding proportions are "
+                   f"{a['attribute_share_of_state_failures_pct']:.1f}\\% for answer reward, "
+                   f"{c['attribute_share_of_state_failures_pct']:.1f}\\% for conflict reward, and "
+                   f"{full['attribute_share_of_state_failures_pct']:.1f}\\% for full reward. "
+                   "Attribute errors remain the largest category after SFT "
+                   f"({sft['attribute_share_of_state_failures_pct']:.1f}\\%) and its RL continuation "
+                   f"({after['attribute_share_of_state_failures_pct']:.1f}\\%), although entity and value errors "
+                   "make up a larger share there.\n\n"
+                   "The stage counts show a separate bottleneck: conflict failures account for "
+                   f"{a['count_wrong_conflict']}/{a['n_inputs']} answer-reward outputs, whereas conflict reward "
+                   f"leaves {c['count_wrong_state']}/{c['n_inputs']} outputs failing at the state stage. "
+                   f"Full reward reduces the latter fraction to {full['count_wrong_state']}/{full['n_inputs']}, "
+                   "but part of that change reflects more outputs failing earlier at the answer stage "
+                   f"({full['count_wrong_answer']} versus {c['count_wrong_answer']}). "
+                   "A lower unconditional state-error count alone therefore does not establish better state reasoning.\n")
+        text_path.write_text(passage)
+
+
 def latex_tables(out, methods, splits):
     for split in splits:
+        (out / f'order_results_{split}.tex').write_text(order_table(methods, split))
         rows = [r for r in methods if r['split'] == split and r['subset'] == 'all']
         lines = [r'\begin{tabular}{lrrrr}', r'\toprule', r'Method & Runs & A & C & V \\', r'\midrule']
         for method in METHODS:
@@ -212,7 +371,8 @@ def latex_tables(out, methods, splits):
         ab = {r['method']: r for r in rows if r['method'] in AB_METHODS}
         if len(ab) == 3 and all(r['n_seeds'] == 3 for r in ab.values()):
             a, c, v = (ab[m] for m in AB_METHODS)
-            text = (f"Across three seeds, answer reward achieves {100*a['accuracy_mean']:.2f}\\% A and "
+            split_label = 'Development set' if split == 'dev' else 'Held-out test set'
+            text = (f"\\paragraph{{{split_label}.}} Across three seeds, answer reward achieves {100*a['accuracy_mean']:.2f}\\% A and "
                     f"{100*a['verif_strict_mean']:.2f}\\% V. Adding conflict supervision yields "
                     f"{100*c['consistency_mean']:.2f}\\% C and {100*c['verif_strict_mean']:.2f}\\% V. "
                     f"The full explanation reward achieves {100*v['accuracy_mean']:.2f}\\% A, "
@@ -340,8 +500,12 @@ def run_analysis(root, out, evaluations, splits, allow_incomplete, n_resamples, 
     write_csv(out / 'evaluation_coverage.csv', coverage); write_csv(out / 'per_run.csv', per_run)
     write_csv(out / 'method_summary.csv', methods); write_csv(out / 'paired_comparisons.csv', comparisons)
     write_csv(out / 'per_output_diagnostics.csv.gz', all_diags)
+    write_csv(out / 'order_diagnostics_per_run.csv', [order_diagnostics(by_run[entry['run'], split], entry, split)
+              for split in splits for entry in entries if (entry['run'], split) in by_run])
     write_csv(out / 'learning_curves.csv', curves)
-    latex_tables(out, methods, splits); plot_ab(out, curves)
+    latex_tables(out, methods, splits)
+    write_error_tables(out, per_run, splits)
+    plot_ab(out, curves)
     denominators = {split: {'all_pairs': len(examples), 'all_inputs': len(items),
                            'explicit_pairs': sum(any(g['contra'] for g in ex['gold_states'].values()) for ex in examples.values())}
                     for split, (examples, items) in data.items()}
@@ -363,6 +527,8 @@ def run_analysis(root, out, evaluations, splits, allow_incomplete, n_resamples, 
     dump_json(out / 'provenance.json', provenance)
     notes = ['Final analysis interface', f"Status: {provenance['status']}; {len(sources)}/{len(coverage)} model/split evaluations available.",
              'per_run.csv: full coverage, exact score cross-check, story-pair bootstrap intervals and subsets.',
+             'error_breakdown_per_run.csv / error_breakdown_by_method.csv: disjoint first-failure counts; pooled counts repeat each ordered story per seed. Attribute percentages use state failures (C=1,V=0), not all C successes. Entity/value categories are conditional on earlier checks passing.',
+             'order_diagnostics_per_run.csv / order_results_{dev,test}.tex: answer-letter counts and success on both display orders. Pair metrics require both responses to pass; they do not require identical explanation strings.',
              'method_summary.csv: seed means and sample SD; trained methods require 3 seeds. Base is a single deterministic evaluation with no seed SD.',
              'paired_comparisons.csv: second method minus first; story-paired CI holds observed seeds fixed, seed SD is separate.',
              'learning_curves.csv and ab_learning_curves.pdf: thin individual trajectories; thick means and SD bands only where all three seeds exist.',

@@ -1,0 +1,62 @@
+{
+  "name": "ipc_check_tiered_s2",
+  "model": "checkpoints/ipc_check_tiered_s2/hf_step200",
+  "mode": "full",
+  "split": "dev",
+  "thinking": false,
+  "n": 644,
+  "seconds": 15.3,
+  "accuracy": 0.5,
+  "consistency": 0.2841614906832298,
+  "verif_lenient": 0.16149068322981366,
+  "verif_strict": 0.13819875776397517,
+  "parse_fail": 0.0,
+  "truncated": 0.0,
+  "mean_tokens": 36.399068322981364,
+  "mean_think_chars": 0.0,
+  "frac_pred_A": 0.0,
+  "pair_acc_both_orders": 0.0,
+  "status": "complete",
+  "evaluation_config": {
+    "protocol_sha256": "75af668d39b74cb0b6dbdaaa522b3d45d3d5d4f06f68486608e9fccef97e503d",
+    "run": "ipc_check_tiered_s2",
+    "model": "checkpoints/ipc_check_tiered_s2/hf_step200",
+    "model_files": {
+      "config.json": {
+        "size": 2700,
+        "sha256": "616fe3a7d92e57c9b281b4bcb6d687ade5ea1cd6fdc0f462f69b833aa89bfeb4"
+      },
+      "generation_config.json": {
+        "size": 205,
+        "sha256": "54a3d86ff862ec89091dd2a7e05ed60289726579863a5cda4cd60baae4729688"
+      },
+      "model.safetensors": {
+        "size": 4426558864,
+        "sha256": "804dece707525445abe0efb95c98a64220136e0be701681f99ce4debcbb44684"
+      },
+      "processor_config.json": {
+        "size": 1191,
+        "sha256": "d89ef49ce9cd37fbf510158e13c1ef063d9286411c1ec9049932dbe0487143b1"
+      },
+      "tokenizer.json": {
+        "size": 19989325,
+        "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523"
+      },
+      "tokenizer_config.json": {
+        "size": 1164,
+        "sha256": "7488550a894dcf741616126e322ea31d66cf9457b59ec5825f4c7efdced421f8"
+      }
+    },
+    "backend": "vllm",
+    "tp": 1,
+    "greedy": true,
+    "thinking": false,
+    "max_tokens": 512,
+    "max_model_len": 16384,
+    "split": "dev"
+  },
+  "predictions_sha256": "fd13c507a158084668b0fb685beb127e45d8bb6f939adfb7c162dc0f5c875052",
+  "complete_pair_coverage": true,
+  "rescoring_mismatches": 0,
+  "completed_at_utc": "2026-10-31T20:14:18.779412+00:00"
+}

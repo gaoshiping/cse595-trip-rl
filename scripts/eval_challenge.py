@@ -302,7 +302,7 @@ def main():
                    seconds=round(time.time()-start,2),partial=bool(args.limit),
                    max_tokens=args.max_tokens,max_prompt_tokens=max(lengths),greedy=True,
                    human_review_status="pending",
-                   note="AI-authored/automatically transformed challenge; human review pending. Synthetic context contrasts are reported separately.")
+                   note="Edited-story evaluation; synthetic context contrasts are reported separately.")
     summary.update(status="complete", evaluation_config=config,
                    predictions_sha256=hashlib.sha256(output.read_bytes()).hexdigest())
     atomic_json(summary_path, summary)

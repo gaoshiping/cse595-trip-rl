@@ -12,91 +12,91 @@
       "run": "ipc_check_answer_s1",
       "method": "answer",
       "seed": 1,
-      "model": "/data3/shiping/595nlp_final/checkpoints/ipc_check_answer_s1/hf_step200"
+      "model": "checkpoints/ipc_check_answer_s1/hf_step200"
     },
     {
       "run": "ipc_check_answer_s2",
       "method": "answer",
       "seed": 2,
-      "model": "/data3/shiping/595nlp_final/checkpoints/ipc_check_answer_s2/hf_step200"
+      "model": "checkpoints/ipc_check_answer_s2/hf_step200"
     },
     {
       "run": "ipc_check_answer_s3",
       "method": "answer",
       "seed": 3,
-      "model": "/data3/shiping/595nlp_final/checkpoints/ipc_check_answer_s3/hf_step200"
+      "model": "checkpoints/ipc_check_answer_s3/hf_step200"
     },
     {
       "run": "ipc_check_conflict_s1",
       "method": "conflict",
       "seed": 1,
-      "model": "/data3/shiping/595nlp_final/checkpoints/ipc_check_conflict_s1/hf_step200"
+      "model": "checkpoints/ipc_check_conflict_s1/hf_step200"
     },
     {
       "run": "ipc_check_conflict_s2",
       "method": "conflict",
       "seed": 2,
-      "model": "/data3/shiping/595nlp_final/checkpoints/ipc_check_conflict_s2/hf_step200"
+      "model": "checkpoints/ipc_check_conflict_s2/hf_step200"
     },
     {
       "run": "ipc_check_conflict_s3",
       "method": "conflict",
       "seed": 3,
-      "model": "/data3/shiping/595nlp_final/checkpoints/ipc_check_conflict_s3/hf_step200"
+      "model": "checkpoints/ipc_check_conflict_s3/hf_step200"
     },
     {
       "run": "ipc_check_tiered_s1",
       "method": "tiered",
       "seed": 1,
-      "model": "/data3/shiping/595nlp_final/checkpoints/ipc_check_tiered_s1/hf_step200"
+      "model": "checkpoints/ipc_check_tiered_s1/hf_step200"
     },
     {
       "run": "ipc_check_tiered_s2",
       "method": "tiered",
       "seed": 2,
-      "model": "/data3/shiping/595nlp_final/checkpoints/ipc_check_tiered_s2/hf_step200"
+      "model": "checkpoints/ipc_check_tiered_s2/hf_step200"
     },
     {
       "run": "ipc_check_tiered_s3",
       "method": "tiered",
       "seed": 3,
-      "model": "/data3/shiping/595nlp_final/checkpoints/ipc_check_tiered_s3/hf_step200"
+      "model": "checkpoints/ipc_check_tiered_s3/hf_step200"
     },
     {
       "run": "formal_sft_s1",
       "method": "sft",
       "seed": 1,
-      "model": "/data3/shiping/595nlp_final/checkpoints/formal_sft_s1/hf_model"
+      "model": "checkpoints/formal_sft_s1/hf_model"
     },
     {
       "run": "formal_sft_s2",
       "method": "sft",
       "seed": 2,
-      "model": "/data3/shiping/595nlp_final/checkpoints/formal_sft_s2/hf_model"
+      "model": "checkpoints/formal_sft_s2/hf_model"
     },
     {
       "run": "formal_sft_s3",
       "method": "sft",
       "seed": 3,
-      "model": "/data3/shiping/595nlp_final/checkpoints/formal_sft_s3/hf_model"
+      "model": "checkpoints/formal_sft_s3/hf_model"
     },
     {
       "run": "ipc_check_sft_answer_s1",
       "method": "sft_answer",
       "seed": 1,
-      "model": "/data3/shiping/595nlp_final/checkpoints/ipc_check_sft_answer_s1/hf_step200"
+      "model": "checkpoints/ipc_check_sft_answer_s1/hf_step200"
     },
     {
       "run": "ipc_check_sft_answer_s2",
       "method": "sft_answer",
       "seed": 2,
-      "model": "/data3/shiping/595nlp_final/checkpoints/ipc_check_sft_answer_s2/hf_step200"
+      "model": "checkpoints/ipc_check_sft_answer_s2/hf_step200"
     },
     {
       "run": "ipc_check_sft_answer_s3",
       "method": "sft_answer",
       "seed": 3,
-      "model": "/data3/shiping/595nlp_final/checkpoints/ipc_check_sft_answer_s3/hf_step200"
+      "model": "checkpoints/ipc_check_sft_answer_s3/hf_step200"
     }
   ],
   "model_selection": "Use every listed seed; fixed RL step200 and SFT epoch3. No model, seed, checkpoint, prompt or metric selection using test results.",

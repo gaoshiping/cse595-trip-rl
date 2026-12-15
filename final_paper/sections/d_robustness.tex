@@ -1,25 +1,6 @@
-\section{Robustness to Changes in the Story}
+\subsection{When the story changes}
 \label{sec:d-robustness}
+We test whether a correct explanation stays correct after an edit that keeps the answer, and whether the model adjusts when a different ending requires a different state. Section~\ref{sec:setup-data} describes the edited stories.
 
-A model can attach a frequent explanation to a familiar story pattern. We ask whether that explanation survives an edit that preserves the answer, and whether the model adjusts when a later event changes the required physical state. This follows contrast-set evaluation \citep{gardner2020contrast}, using the answer and state checks defined in Section~\ref{sec:ab-metrics}.
-
-\paragraph{A frozen diagnostic set.}
-We use 360 story pairs: 100 original development pairs, one local paraphrase and one irrelevant-event insertion for each original, and 60 newly authored context pairs. The originals come from 54 underlying story families. Paraphrases preserve entities and events through conservative wording changes. Insertions describe an unrelated activity elsewhere; we adjust the conflict indices and preserve the source annotations. Both A/B orders give 720 inputs per model. The corpus was frozen before challenge-model evaluation and remains separate from the final TRIP test split.
-
-\paragraph{When the continuation changes the answer.}
-The 60 context pairs form 30 groups, each with two versions. Within a group, the differing earlier events in stories A and B stay fixed. The later event, shared by A and B, changes between versions and reverses the correct choice. For example, A establishes that water is liquid and B that it is frozen into one ice cube. A shared continuation in which the water is poured into a bottle makes A plausible. Replacing that continuation with lifting the contents as a solid ice cube makes B plausible. A bridge sentence states that the water does not change in between. The model must connect the earlier state to the requirement of the particular continuation, rather than always preferring melting or freezing.
-
-These AI-authored examples use nine physical properties and five sentences per story, with conflict positions fixed at sentences 2 and 4. Their scope is controlled context sensitivity; varying sentence positions is a further test.
-
-\paragraph{Metrics and comparison.}
-We apply the same nested $A$, $C$, and $V$ checks to the 16 models in the final protocol. We report means and sample standard deviations across training seeds, with the same greedy decoding and 512-token limit as the main evaluation.
-
-For paraphrases and insertions, we measure the fraction of original $V$ successes retained after the edit, matching each source and display order. This rate is undefined when no original explanation passes. For the context groups, \emph{both-context success} requires $V$ on both versions at a fixed display order, giving 60 group--order units. Requiring both versions in both orders gives 30 stricter group units. A constant A/B choice fails these paired checks.
-
-\input{generated/d_results.tex}
-\input{generated/d_findings.tex}
-
-\paragraph{Semantic review and sensitivity.}
-Every pair has an item-level AI review record; human review is still pending. Of the 100 source pairs, 32 were flagged for plausible alternative readings of the story-level label, three for state-annotation concerns, and two for the selected conflict pair. These 37 sources affect 111 original or edited pairs. The flags identify cases for adjudication, with attention to TRIP's ordinary-use and state-persistence assumptions.
-
-The primary results retain all frozen labels and examples. We repeat the comparison after excluding the 32 label-ambiguous sources and, separately, all 37 flagged sources. These subsets contain 264 and 249 pairs; all 60 synthetic context pairs remain. Every model receives the same masks. The AI review followed earlier aggregate evaluations and was not blind. Appendix Table~\ref{tab:challenge-sensitivity} shows how the flagged cases affect the comparison.
+\input{frozen/challenge.tex}
+\input{frozen/story_change_body.tex}

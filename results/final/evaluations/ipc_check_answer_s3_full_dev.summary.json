@@ -1,0 +1,62 @@
+{
+  "name": "ipc_check_answer_s3",
+  "model": "checkpoints/ipc_check_answer_s3/hf_step200",
+  "mode": "full",
+  "split": "dev",
+  "thinking": false,
+  "n": 644,
+  "seconds": 16.5,
+  "accuracy": 0.8385093167701864,
+  "consistency": 0.36024844720496896,
+  "verif_lenient": 0.003105590062111801,
+  "verif_strict": 0.0,
+  "parse_fail": 0.0,
+  "truncated": 0.0,
+  "mean_tokens": 48.70496894409938,
+  "mean_think_chars": 0.0,
+  "frac_pred_A": 0.5496894409937888,
+  "pair_acc_both_orders": 0.7204968944099379,
+  "status": "complete",
+  "evaluation_config": {
+    "protocol_sha256": "75af668d39b74cb0b6dbdaaa522b3d45d3d5d4f06f68486608e9fccef97e503d",
+    "run": "ipc_check_answer_s3",
+    "model": "checkpoints/ipc_check_answer_s3/hf_step200",
+    "model_files": {
+      "config.json": {
+        "size": 2700,
+        "sha256": "616fe3a7d92e57c9b281b4bcb6d687ade5ea1cd6fdc0f462f69b833aa89bfeb4"
+      },
+      "generation_config.json": {
+        "size": 205,
+        "sha256": "54a3d86ff862ec89091dd2a7e05ed60289726579863a5cda4cd60baae4729688"
+      },
+      "model.safetensors": {
+        "size": 4426558864,
+        "sha256": "4454e06175c012d4b70642928dc87a802285caad0073ed949be47d56c5567eb7"
+      },
+      "processor_config.json": {
+        "size": 1191,
+        "sha256": "d89ef49ce9cd37fbf510158e13c1ef063d9286411c1ec9049932dbe0487143b1"
+      },
+      "tokenizer.json": {
+        "size": 19989325,
+        "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523"
+      },
+      "tokenizer_config.json": {
+        "size": 1164,
+        "sha256": "7488550a894dcf741616126e322ea31d66cf9457b59ec5825f4c7efdced421f8"
+      }
+    },
+    "backend": "vllm",
+    "tp": 1,
+    "greedy": true,
+    "thinking": false,
+    "max_tokens": 512,
+    "max_model_len": 16384,
+    "split": "dev"
+  },
+  "predictions_sha256": "f8e416b38fbd42380cfe13392bf2c1d0d1710af86bfcd6787746d750148cdf0d",
+  "complete_pair_coverage": true,
+  "rescoring_mismatches": 0,
+  "completed_at_utc": "2026-10-31T23:31:48.607542+00:00"
+}

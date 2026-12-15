@@ -1,0 +1,14 @@
+\begin{table*}[t]\centering\small\setlength{\tabcolsep}{5pt}
+\begin{tabular*}{0.93\linewidth}{@{\extracolsep{\fill}}lrrrrr}\toprule
+& & & \multicolumn{3}{c}{Correct explanation stays correct after} \\\cmidrule(lr){4-6}
+Method & All $A$ & Original $V$ & Paraphrase & Inserted sentence & New ending \\\midrule
+Base (zero-shot) & 50.0 & 2.5 & 100.0 & 40.0 & 0.0 \\
+Base + Answer RL & $84.2 \pm 4.0$ & $0.0 \pm 0.0$ & -- & -- & -- \\
+Base + Answer + Conflict RL & $77.6 \pm 5.6$ & $2.3 \pm 4.0$ & 71.4 & 71.4 & 0.0 \\
+Base + Full Explanation RL & $67.7 \pm 18.4$ & $21.3 \pm 12.8$ & $96.4 \pm 4.1$ & $82.8 \pm 9.6$ & $17.4 \pm 24.6$ \\
+SFT & $91.2 \pm 2.8$ & $47.8 \pm 3.5$ & $97.2 \pm 1.0$ & $93.1 \pm 2.2$ & $38.7 \pm 18.5$ \\
+SFT + Answer RL & $87.7 \pm 5.9$ & $45.8 \pm 1.0$ & $96.0 \pm 2.2$ & $83.7 \pm 1.5$ & $34.6 \pm 18.4$ \\
+SFT + Answer + Conflict RL & $89.9 \pm 2.0$ & $48.0 \pm 2.8$ & $93.1 \pm 2.3$ & $92.6 \pm 3.1$ & $29.8 \pm 2.3$ \\
+SFT + Full Explanation RL & $89.3 \pm 1.5$ & $46.5 \pm 3.5$ & $94.3 \pm 0.5$ & $89.2 \pm 1.3$ & $31.1 \pm 7.6$ \\
+\bottomrule\end{tabular*}
+\caption{Results on the edited stories (\%, seed mean $\pm$ SD). All $A$ covers 720 inputs; original $V$ uses 200. The last three columns take the inputs whose explanation passes $V$ and report the share whose edited version also passes $V$: a paraphrase or an inserted irrelevant sentence (same answer), or the other ending of the pair (answer reversed, so the explanation must change). Seeds without any correct explanation are left out of the mean; -- marks a method with none.}\label{tab:expanded-challenge}\end{table*}

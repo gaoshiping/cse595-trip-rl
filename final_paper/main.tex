@@ -18,30 +18,22 @@ Reward Design, Retention, and Robustness on TRIP}
   Group 2\\
   University of Michigan}
 
+% Many floats per page: let columns end unevenly instead of stretching gaps between paragraphs.
+\raggedbottom
 \begin{document}
 \maketitle
 \begin{abstract}
-\InputIfFileExists{generated/abstract.tex}{}{%
-Rewarding a correct answer leaves open whether the model's accompanying
-explanation is correct. We study this distinction on TRIP, where a plausibility
-choice can be checked against conflicting sentences and physical-state
-annotations. We compare answer rewards with rewards that also score conflict
-localization and state explanations, then test whether supervised explanations
-survive subsequent answer-reward training. A separate diagnostic set measures
-robustness to wording changes, irrelevant events, and continuations that reverse
-the correct choice. We use a fixed output schema and checkpoint rule, repeated
-training seeds, both story orders, and a held-out final test. An item-level audit
-examines where automatic state matching and semantic correctness disagree.
-The experiments distinguish learning an explanation, retaining it, and adapting
-it when the story changes.}
+\input{frozen/abstract.tex}
 \end{abstract}
 
 \input{sections/introduction}
 \input{sections/related_work}
 \input{sections/data_setup}
+\input{sections/setup}
 \input{sections/ab_results}
 \input{sections/c_retention}
 \input{sections/d_robustness}
+\input{sections/metric_validity}
 \input{sections/discussion}
 \input{sections/work_division}
 

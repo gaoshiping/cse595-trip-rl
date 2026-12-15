@@ -1,0 +1,504 @@
+{
+  "frozen_at_utc": "2026-12-01T17:14:03.381920+00:00",
+  "status": "fixed_before_weight_sensitivity_training",
+  "study": "Local coefficient sensitivity after SFT, two seeds and 50 updates",
+  "parent_protocol_sha256": "19c0763485e78d696e72a8629612c03dded486f7c721892aeb0feaedea877a56",
+  "prior_test_results_already_seen": true,
+  "interpretation": "Exploratory study added after main Dev/Test results. All seven configurations and both seeds are reported; no new Test evaluation or weight selection.",
+  "initialization": "Existing SFT seeds 1 and 2 chosen by ascending seed ID, shared across all seven configurations.",
+  "models": [
+    {
+      "run": "weights_default_s1",
+      "method": "default",
+      "seed": 1,
+      "model": "checkpoints/weights_default_s1/hf_step50",
+      "weights": [
+        1.0,
+        0.1,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "run": "weights_explain_low_s1",
+      "method": "explain_low",
+      "seed": 1,
+      "model": "checkpoints/weights_explain_low_s1/hf_step50",
+      "weights": [
+        1.0,
+        0.1,
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "run": "weights_explain_high_s1",
+      "method": "explain_high",
+      "seed": 1,
+      "model": "checkpoints/weights_explain_high_s1/hf_step50",
+      "weights": [
+        1.0,
+        0.1,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "run": "weights_conflict_heavy_s1",
+      "method": "conflict_heavy",
+      "seed": 1,
+      "model": "checkpoints/weights_conflict_heavy_s1/hf_step50",
+      "weights": [
+        1.0,
+        0.1,
+        0.75,
+        0.25
+      ]
+    },
+    {
+      "run": "weights_state_heavy_s1",
+      "method": "state_heavy",
+      "seed": 1,
+      "model": "checkpoints/weights_state_heavy_s1/hf_step50",
+      "weights": [
+        1.0,
+        0.1,
+        0.25,
+        0.75
+      ]
+    },
+    {
+      "run": "weights_no_format_s1",
+      "method": "no_format",
+      "seed": 1,
+      "model": "checkpoints/weights_no_format_s1/hf_step50",
+      "weights": [
+        1.0,
+        0.0,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "run": "weights_more_format_s1",
+      "method": "more_format",
+      "seed": 1,
+      "model": "checkpoints/weights_more_format_s1/hf_step50",
+      "weights": [
+        1.0,
+        0.2,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "run": "weights_default_s2",
+      "method": "default",
+      "seed": 2,
+      "model": "checkpoints/weights_default_s2/hf_step50",
+      "weights": [
+        1.0,
+        0.1,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "run": "weights_explain_low_s2",
+      "method": "explain_low",
+      "seed": 2,
+      "model": "checkpoints/weights_explain_low_s2/hf_step50",
+      "weights": [
+        1.0,
+        0.1,
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "run": "weights_explain_high_s2",
+      "method": "explain_high",
+      "seed": 2,
+      "model": "checkpoints/weights_explain_high_s2/hf_step50",
+      "weights": [
+        1.0,
+        0.1,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "run": "weights_conflict_heavy_s2",
+      "method": "conflict_heavy",
+      "seed": 2,
+      "model": "checkpoints/weights_conflict_heavy_s2/hf_step50",
+      "weights": [
+        1.0,
+        0.1,
+        0.75,
+        0.25
+      ]
+    },
+    {
+      "run": "weights_state_heavy_s2",
+      "method": "state_heavy",
+      "seed": 2,
+      "model": "checkpoints/weights_state_heavy_s2/hf_step50",
+      "weights": [
+        1.0,
+        0.1,
+        0.25,
+        0.75
+      ]
+    },
+    {
+      "run": "weights_no_format_s2",
+      "method": "no_format",
+      "seed": 2,
+      "model": "checkpoints/weights_no_format_s2/hf_step50",
+      "weights": [
+        1.0,
+        0.0,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "run": "weights_more_format_s2",
+      "method": "more_format",
+      "seed": 2,
+      "model": "checkpoints/weights_more_format_s2/hf_step50",
+      "weights": [
+        1.0,
+        0.2,
+        0.5,
+        0.5
+      ]
+    }
+  ],
+  "primary_metrics": [
+    "accuracy",
+    "consistency",
+    "verif_strict"
+  ],
+  "evaluation": {
+    "dev_pairs": 322,
+    "test_pairs": 351,
+    "orders_per_pair": 2,
+    "backend": "vllm",
+    "tp": 1,
+    "greedy": true,
+    "thinking": false,
+    "max_tokens": 512,
+    "max_model_len": 16384
+  },
+  "training": {
+    "seeds": [
+      1,
+      2
+    ],
+    "steps": 50,
+    "kl_loss_coef": 0.001,
+    "kl_loss_type": "low_var_kl",
+    "param_offload": false,
+    "optimizer_offload": false,
+    "gpus_per_job": 2,
+    "learning_rate": 1e-06,
+    "rollouts_per_prompt": 8,
+    "validation_every": 25,
+    "response_max_tokens": 512,
+    "reward_coefficients": "Specified separately for each model in weights, ordered A/F/C/V."
+  },
+  "supervised_training": {
+    "epochs": 3,
+    "learning_rate": 2e-05,
+    "microbatch": 1,
+    "gradient_accumulation": 16,
+    "save_rule": "final",
+    "seeds": [
+      1,
+      2,
+      3
+    ]
+  },
+  "rewards": {
+    "default": [
+      1.0,
+      0.1,
+      0.5,
+      0.5
+    ],
+    "explain_low": [
+      1.0,
+      0.1,
+      0.25,
+      0.25
+    ],
+    "explain_high": [
+      1.0,
+      0.1,
+      1.0,
+      1.0
+    ],
+    "conflict_heavy": [
+      1.0,
+      0.1,
+      0.75,
+      0.25
+    ],
+    "state_heavy": [
+      1.0,
+      0.1,
+      0.25,
+      0.75
+    ],
+    "no_format": [
+      1.0,
+      0.0,
+      0.5,
+      0.5
+    ],
+    "more_format": [
+      1.0,
+      0.2,
+      0.5,
+      0.5
+    ]
+  },
+  "model_selection": "Fixed final step 50 for every configuration. No best-checkpoint or best-seed selection.",
+  "kl_reference": "The corresponding existing SFT checkpoint; coefficient 0.001.",
+  "test_requires_training_markers": [],
+  "frozen_source_hashes": {
+    "scripts/trip_common.py": "eeefe63183cd4b2d2578271bb317676af224ac142da0705faf9440da5238aa3e",
+    "scripts/trip_data.py": "766f12be8ba5ddbe844c55b5a10ccba661c3d2631e8ced23f5fe004a9080898d",
+    "scripts/verl_reward_trip.py": "53c5eb9ff1667a96778c6d4819259c3dc862e84d77f3fc67b80e7b29dcc4f0f4",
+    "scripts/run_eval.py": "62c13d27432c8be476e378023128a0d5db1d077701c2abd5c46042bae7cdf837",
+    "scripts/run_final_eval.py": "f7fb659a683fa11aecd4dee2eac8e4d974f8d70680fa3a1dc1d86d5cc70c5530",
+    "scripts/patches/ipc_namespace.py": "9aae3560bdff9d4858af039c4b4fa49523e62477d36a336f15b4948c2d943034",
+    "scripts/patches/sitecustomize.py": "f07683cfa7ad810aab60af386a8baa7f0d58774f9ba432d39ba2c50728943dfc",
+    "data/orig/www_2s_new.json": "de38580617e0d9ecd7d2414bb979b781ee299c96f1281138c9614f23cddb297b",
+    "data/rl/train.parquet": "da9d44b6faec89a6a50aa806c165c35999d5da171ce015bda3d10f0d8e8b1faa",
+    "data/rl/dev.parquet": "b821c7ef38459746902ca6ae23d5717170d0c0b0bf2d33c29baf287857f2e664",
+    "data/challenge/challenge_v1.jsonl": "8430e24f0dab361a884d154e89905897fbb828051777ab1c7e2f50ed916ebc98",
+    "scripts/run_sft.py": "242b8fa55a79780cffed6d4c776731f9b62c24a60564a76256d06030e7b297a8",
+    "scripts/run_sft_formal.sh": "7945ffdce3e4562fb1fa2a4f87e1d867a00003e16033a75f3ab33f0d96ddc13e",
+    "scripts/run_final_rl.py": "01e24de183ca1935bc725af29f58b1fa585ed483e20ba5a9ccbff8d27a4f6bde",
+    "scripts/run_grpo.sh": "0a2056052f878125f32eeb3699d3e9f6547cdef35b046087edd2994d4aa9a5e0",
+    "scripts/prepare_sft_retry.py": "7e56d84a8b03bd6d97b0c82b0c3e9f24a99f1e5beb0dbb09cc3969bb54e44451",
+    "data/sft/train.jsonl": "325399a1c7e26402221d76c4447cd99c6a00e19c21d0e64f305a8747278843d1",
+    "data/sft/dev.jsonl": "0710f8ba39d0cc886f5bee2824a7c27b330b3cea01f6debd90d6af8c6ce07d8f",
+    "data/sft/manifest.json": "374be1de226d5466e754cec8432a5bf6836b9456b0073a11ac209e7044f9a363",
+    "scripts/run_sft_conflict_rl.py": "62a580346185d0c8bc0fa1301836af2d70920fa3ac9475b2e8628c0e423f1d0c",
+    "scripts/weighted_reward_trip.py": "462d1b10adb51296441b5491502353d10376440ec5edb0b9c836413ca976247a",
+    "scripts/weight_study_config.py": "281a90c4bfaac8b5392c47304e0fb6a18913fccf17b3364a3dc45e271eb1633a",
+    "scripts/run_weight_study.py": "49828240745b3dae10682934c11e728ef060fc3d409408e8198dd7c57ea15585",
+    "scripts/final_scratch.py": "ea38ef0bd1b4005fe74ebe1f1965670897e862e9a3dd7a7cbb5bccef17279571"
+  },
+  "statistics": "Mean and sample SD across 3 seeds; paired story bootstrap keeps both orders and matched model seeds together.",
+  "allowed_gpus": [
+    0,
+    1,
+    2
+  ],
+  "execution": {
+    "host": "rldl11",
+    "root": ".",
+    "gpus": [
+      0,
+      1,
+      2
+    ],
+    "environment": {
+      "host": "rldl11",
+      "source_host": "rldl18",
+      "source_root": ".",
+      "execution_root": ".",
+      "original_protocol_sha256": "40e5712633a00d5e8d22f8b708d4b92460f0bf126403c5fdfbb09b9016407ce9",
+      "requested_by_user": true,
+      "prepared_at_utc": "2026-11-30T21:55:51.695709+00:00",
+      "note": "Only remaining jobs migrate. AMD/software numerical differences are possible; do not claim bitwise equivalence.",
+      "launcher_changes": "Project and temporary directory prefixes; vLLM memory fraction 0.35 to 0.40; env.sh selects the existing ROCm venv and HIP visibility.",
+      "runtime_memory_adjustment": {
+        "old_fraction": 0.35,
+        "new_fraction": 0.4,
+        "reason": "At 0.35, the 32 GB cards provide 243 Mamba blocks, below the unchanged max_num_seqs=256."
+      },
+      "training_run": "supp_sft_answer_s3",
+      "gpu_models": "3 x AMD Radeon AI PRO R9700 (32 GB)",
+      "packages": {
+        "torch": "2.13.0+rocm10.0.0",
+        "vllm": "0.33.0+rocm100",
+        "transformers": "5.20.2",
+        "verl": "0.9.0",
+        "flash-linear-attention": "0.5.2"
+      },
+      "environment_note": "Existing shared venv has ROCm visibility, tied-weight transfer and FlashAttention length-bucketing patches; see environment snapshot."
+    },
+    "gpu_memory_fraction": 0.4
+  },
+  "comparison_protocol": "experiments/sft_full_protocol.json",
+  "initializations": [
+    {
+      "seed": 1,
+      "run": "supp_sft_s1",
+      "model": "checkpoints/supp_sft_s1/hf_model",
+      "model_files": {
+        "config.json": {
+          "size": 2624,
+          "sha256": "c2a91fbcacfc51377c52d55c7f9c6e0d91a5e333203c3c49363b1791e19794e8"
+        },
+        "generation_config.json": {
+          "size": 116,
+          "sha256": "9dec65a86d712b56f1d049911c916dc97c8580fdbe77fee45e163f99a58ceecd"
+        },
+        "model-00001-of-00002.safetensors": {
+          "size": 3998841832,
+          "sha256": "bbf26dd86032d170785d4795858a4993faaeae408f023e28b8dcdbb2df6f3801"
+        },
+        "model-00002-of-00002.safetensors": {
+          "size": 427716600,
+          "sha256": "0ba7bf9c4224f44a2745f58f75634f3cebdf2432cbd0546f5ef97becd8ab5496"
+        },
+        "model.safetensors.index.json": {
+          "size": 55772,
+          "sha256": "b00205f9fd4f31ec50ca7d08d90466235f158c6e0fcd3d09f47175cf0b330a7f"
+        },
+        "processor_config.json": {
+          "size": 1191,
+          "sha256": "d89ef49ce9cd37fbf510158e13c1ef063d9286411c1ec9049932dbe0487143b1"
+        },
+        "sft_training_manifest.json": {
+          "size": 3180,
+          "sha256": "ec9aeb00adfd3a3de9d696b9caf66dae0dd942e9464dde808b9953c4b8ca31e1"
+        },
+        "tokenizer.json": {
+          "size": 19989325,
+          "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523"
+        },
+        "tokenizer_config.json": {
+          "size": 1124,
+          "sha256": "f842671db16546726c2818d71390d4b7cd2f7761b208818476473499e03e9883"
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "run": "supp_sft_s2",
+      "model": "checkpoints/supp_sft_s2/hf_model",
+      "model_files": {
+        "config.json": {
+          "size": 2624,
+          "sha256": "c2a91fbcacfc51377c52d55c7f9c6e0d91a5e333203c3c49363b1791e19794e8"
+        },
+        "generation_config.json": {
+          "size": 116,
+          "sha256": "9dec65a86d712b56f1d049911c916dc97c8580fdbe77fee45e163f99a58ceecd"
+        },
+        "model-00001-of-00002.safetensors": {
+          "size": 3998841832,
+          "sha256": "a647b57e7bb6c8e3f1fafe85f80d44edff63c366b5876e93e5d956d8244847d9"
+        },
+        "model-00002-of-00002.safetensors": {
+          "size": 427716600,
+          "sha256": "0ba7bf9c4224f44a2745f58f75634f3cebdf2432cbd0546f5ef97becd8ab5496"
+        },
+        "model.safetensors.index.json": {
+          "size": 55772,
+          "sha256": "b00205f9fd4f31ec50ca7d08d90466235f158c6e0fcd3d09f47175cf0b330a7f"
+        },
+        "processor_config.json": {
+          "size": 1191,
+          "sha256": "d89ef49ce9cd37fbf510158e13c1ef063d9286411c1ec9049932dbe0487143b1"
+        },
+        "sft_training_manifest.json": {
+          "size": 3180,
+          "sha256": "0f1d283c55dc62534db920b855c77780f5017dcbdfae494c1a5ac7e208659090"
+        },
+        "tokenizer.json": {
+          "size": 19989325,
+          "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523"
+        },
+        "tokenizer_config.json": {
+          "size": 1124,
+          "sha256": "f842671db16546726c2818d71390d4b7cd2f7761b208818476473499e03e9883"
+        }
+      }
+    }
+  ],
+  "evaluation_splits": [
+    "dev"
+  ],
+  "analysis": {
+    "metrics": [
+      "accuracy",
+      "consistency",
+      "verif_strict",
+      "format_ok",
+      "average"
+    ],
+    "average": "(A+C+V)/3; descriptive",
+    "comparisons": "Each non-default configuration minus the fresh default, paired by seed and story.",
+    "uncertainty": "Two seed values and sample SD; paired story bootstrap holds these seeds fixed.",
+    "decision": "Report ranking, tradeoffs, and paired changes without claiming optimal coefficients or equivalence from non-significance.",
+    "scope": "Short-horizon sensitivity; not a 200-step convergence or new-model robustness study."
+  },
+  "saved_rollout_diagnostic": {
+    "runs": [
+      "supp_sft_tiered_s1",
+      "supp_sft_tiered_s2"
+    ],
+    "steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "note": "Reweight the same sampled outputs; this measures reward/advantage sensitivity, not retrained policy performance."
+  }
+}

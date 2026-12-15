@@ -1,0 +1,17 @@
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{0.93\linewidth}{@{\extracolsep{\fill}}lrrrrr}\toprule
+Method & Seed & A & C & V & Avg. \\\midrule
+SFT & 1 & 90.88 & 73.22 & 51.14 & 71.75 \\
+SFT & 2 & 89.74 & 72.93 & 48.29 & 70.32 \\
+SFT & 3 & 89.03 & 73.50 & 50.85 & 71.13 \\
+SFT + A & 1 & 88.46 & 72.65 & 49.00 & 70.04 \\
+SFT + A & 2 & 83.90 & 67.09 & 45.87 & 65.62 \\
+SFT + A & 3 & 92.88 & 73.65 & 47.72 & 71.42 \\
+SFT + AC & 1 & 90.17 & 75.50 & 50.00 & 71.89 \\
+SFT + AC & 2 & 88.18 & 72.51 & 45.44 & 68.71 \\
+SFT + AC & 3 & 93.02 & 78.35 & 48.43 & 73.27 \\
+SFT + Full & 1 & 92.31 & 79.34 & 52.71 & 74.79 \\
+SFT + Full & 2 & 85.19 & 71.08 & 48.72 & 68.33 \\
+SFT + Full & 3 & 90.88 & 77.07 & 49.57 & 72.51 \\
+\bottomrule\end{tabular*}
+\caption{Per-seed Test results of SFT and the three RL runs after it (\%, 702 inputs per run). Each RL run with seed $s$ starts from SFT seed $s$. A and AC abbreviate Answer RL and Answer + Conflict RL.}\label{tab:rerun-seeds}\end{table}

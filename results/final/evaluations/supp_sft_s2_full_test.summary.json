@@ -1,0 +1,74 @@
+{
+  "name": "supp_sft_s2",
+  "model": "checkpoints/supp_sft_s2/hf_model",
+  "mode": "full",
+  "split": "test",
+  "thinking": false,
+  "n": 702,
+  "seconds": 23.3,
+  "accuracy": 0.8974358974358975,
+  "consistency": 0.7293447293447294,
+  "verif_lenient": 0.5541310541310541,
+  "verif_strict": 0.4829059829059829,
+  "parse_fail": 0.0,
+  "truncated": 0.0,
+  "mean_tokens": 49.616809116809115,
+  "mean_think_chars": 0.0,
+  "frac_pred_A": 0.4829059829059829,
+  "pair_acc_both_orders": 0.8262108262108262,
+  "status": "complete",
+  "evaluation_config": {
+    "protocol_sha256": "432189a795283ec9986fdaaf9e50397f62bfb1a080b59e052b602dd6dc46d28c",
+    "run": "supp_sft_s2",
+    "model": "checkpoints/supp_sft_s2/hf_model",
+    "model_files": {
+      "config.json": {
+        "size": 2624,
+        "sha256": "c2a91fbcacfc51377c52d55c7f9c6e0d91a5e333203c3c49363b1791e19794e8"
+      },
+      "generation_config.json": {
+        "size": 116,
+        "sha256": "9dec65a86d712b56f1d049911c916dc97c8580fdbe77fee45e163f99a58ceecd"
+      },
+      "model-00001-of-00002.safetensors": {
+        "size": 3998841832,
+        "sha256": "a647b57e7bb6c8e3f1fafe85f80d44edff63c366b5876e93e5d956d8244847d9"
+      },
+      "model-00002-of-00002.safetensors": {
+        "size": 427716600,
+        "sha256": "0ba7bf9c4224f44a2745f58f75634f3cebdf2432cbd0546f5ef97becd8ab5496"
+      },
+      "model.safetensors.index.json": {
+        "size": 55772,
+        "sha256": "b00205f9fd4f31ec50ca7d08d90466235f158c6e0fcd3d09f47175cf0b330a7f"
+      },
+      "processor_config.json": {
+        "size": 1191,
+        "sha256": "d89ef49ce9cd37fbf510158e13c1ef063d9286411c1ec9049932dbe0487143b1"
+      },
+      "sft_training_manifest.json": {
+        "size": 3180,
+        "sha256": "0f1d283c55dc62534db920b855c77780f5017dcbdfae494c1a5ac7e208659090"
+      },
+      "tokenizer.json": {
+        "size": 19989325,
+        "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523"
+      },
+      "tokenizer_config.json": {
+        "size": 1124,
+        "sha256": "f842671db16546726c2818d71390d4b7cd2f7761b208818476473499e03e9883"
+      }
+    },
+    "backend": "vllm",
+    "tp": 1,
+    "greedy": true,
+    "thinking": false,
+    "max_tokens": 512,
+    "max_model_len": 16384,
+    "split": "test"
+  },
+  "predictions_sha256": "3dfa68f730a2cb0cd423fd85daf9965364e03ac43a6a3668d12ab078772d01fb",
+  "complete_pair_coverage": true,
+  "rescoring_mismatches": 0,
+  "completed_at_utc": "2026-12-01T02:39:44.784528+00:00"
+}

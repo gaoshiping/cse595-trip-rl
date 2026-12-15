@@ -1,0 +1,13 @@
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{4pt}
+\resizebox{0.93\linewidth}{!}{\begin{tabular}{lrrrr}\toprule
+& \multicolumn{2}{c}{$V$} & \multicolumn{2}{c}{Judge agrees} \\\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Method & Full & Partial & Full & Partial \\\midrule
+Base & 0.4 & 3.5 & 0.0 & 42.9 \\
+Base + AC & $1.3 \pm 2.2$ & $5.3 \pm 8.0$ & 73.7 & 46.9 \\
+Base + Full & $23.3 \pm 15.5$ & $17.7 \pm 9.4$ & 75.2 & 36.8 \\
+SFT & $64.7 \pm 1.9$ & $13.5 \pm 1.7$ & 72.9 & 65.4 \\
+SFT + A & $61.0 \pm 1.4$ & $13.7 \pm 2.9$ & 72.3 & 58.5 \\
+SFT + AC & $62.0 \pm 3.7$ & $12.7 \pm 2.8$ & 72.1 & 56.6 \\
+SFT + Full & $55.2 \pm 0.4$ & $38.2 \pm 7.6$ & 74.7 & 47.6 \\
+\bottomrule\end{tabular}}
+\caption{Test results on fully annotated (Full, 502 inputs) and partially annotated stories (Partial, 200 inputs). $V$: full-explanation accuracy (\%, seed mean $\pm$ SD). Judge agrees: share of the outputs that pass $V$ which the LLM judge also accepts (\%, pooled over seeds). Base + Answer RL has no $V$ passes and is omitted.}\label{tab:expanded-subsets}\end{table}

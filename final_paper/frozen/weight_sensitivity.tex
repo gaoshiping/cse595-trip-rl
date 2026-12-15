@@ -1,0 +1,49 @@
+\paragraph{Coefficient variations.}
+
+We compare the default with six alternatives that vary explanation strength, redistribute the conflict/state bonuses, or change the format bonus (Table~\ref{tab:weight-grid}).
+
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{3pt}\begin{tabular*}{0.93\linewidth}{@{\extracolsep{\fill}}lrrrr}\toprule
+
+Condition & $w_A$ & $w_F$ & $w_C$ & $w_V$ \\\midrule
+
+Default & 1 & 0.1 & 0.5 & 0.5 \\
+
+Half C/V bonuses & 1 & 0.1 & 0.25 & 0.25 \\
+
+Double C/V bonuses & 1 & 0.1 & 1 & 1 \\
+
+More C reward & 1 & 0.1 & 0.75 & 0.25 \\
+
+More V reward & 1 & 0.1 & 0.25 & 0.75 \\
+
+No format bonus & 1 & 0 & 0.5 & 0.5 \\
+
+Double format bonus & 1 & 0.2 & 0.5 & 0.5 \\
+
+\bottomrule\end{tabular*}\caption{Coefficient settings for reweighting the same saved responses. Changing explanation strength and reallocating a fixed explanation bonus probe different effects.}\label{tab:weight-grid}\end{table}
+
+\paragraph{Reweighting saved responses.}
+
+We rescore the 25,600 responses sampled during the first 50 updates of two SFT + Full Explanation RL runs (seeds 1 and 2), and reweight the same 3,200 prompt groups of eight responses under every setting. We use two seeds and 50 updates to keep this auxiliary analysis small while retaining thousands of response groups. The seeds are the first two by numerical ID, and the window is a contiguous prefix containing every response from those updates, so neither is chosen by reward or evaluation score. The format indicator is constant within 99.84\% of groups. A constant format bonus cancels when GRPO centers rewards within a group. For groups with two reward levels, positive changes preserving the levels give the same normalized advantage direction; multi-level groups can change. Only 459/3,200 groups have nonzero default advantages. Table~\ref{tab:weight-signals} measures changes in the fixed sampled responses.
+
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{3pt}\begin{tabular*}{0.93\linewidth}{@{\extracolsep{\fill}}lrrr}\toprule
+
+Condition & Reversals & Same (\%) & Cosine \\\midrule
+
+Default & 0 & 100.00 & 1.0000 \\
+
+Half C/V bonuses & 0 & 95.86 & 0.9996 \\
+
+Double C/V bonuses & 0 & 95.86 & 0.9995 \\
+
+More C reward & 0 & 91.50 & 0.9979 \\
+
+More V reward & 0 & 91.50 & 0.9976 \\
+
+No format bonus & 0 & 99.35 & 0.9978 \\
+
+Double format bonus & 0 & 99.56 & 1.0000 \\
+
+\bottomrule\end{tabular*}\caption{Reward sensitivity on saved responses. Same denotes the percentage of unchanged advantage directions; Cosine is their mean cosine similarity. Direction statistics use groups with a nonzero default advantage; a newly zero advantage is counted as changed, with cosine zero. Strict reversals count response pairs whose ordering flips.}\label{tab:weight-signals}\end{table}
+
+Across the tested coefficient changes, no strict reward-order reversal occurs, and mean advantage-direction cosine similarity ranges from 0.9976 to 1.0000.

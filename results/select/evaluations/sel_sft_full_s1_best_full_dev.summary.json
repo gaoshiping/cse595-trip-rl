@@ -1,0 +1,23 @@
+{
+  "name": "sel_sft_full_s1_best",
+  "model": "checkpoints/sel_sft_full_s1/hf_step100",
+  "mode": "full",
+  "split": "dev",
+  "thinking": false,
+  "n": 644,
+  "seconds": 16.8,
+  "accuracy": 0.9363354037267081,
+  "consistency": 0.8105590062111802,
+  "verif_lenient": 0.5916149068322981,
+  "verif_strict": 0.5124223602484472,
+  "parse_fail": 0.0,
+  "truncated": 0.0,
+  "mean_tokens": 49.71739130434783,
+  "mean_think_chars": 0.0,
+  "frac_pred_A": 0.47360248447204967,
+  "pair_acc_both_orders": 0.8819875776397516,
+  "best_step": 100,
+  "selection_metric": "verif_strict",
+  "predictions_sha256": "bbf0f578e210d1a411b3018d549f940e5fdc3738ca78ab41e6f4c7807b0f42f2",
+  "completed_at_utc": "2026-12-03T17:50:11.852823+00:00"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "sel_sft_full_s3_best",
+  "model": "/tmp/shiping_595/595nlp_final/checkpoints/sel_sft_full_s3/hf_step100",
+  "mode": "full",
+  "split": "dev",
+  "thinking": false,
+  "n": 644,
+  "seconds": 6.7,
+  "accuracy": 0.9130434782608695,
+  "consistency": 0.7795031055900621,
+  "verif_lenient": 0.577639751552795,
+  "verif_strict": 0.5062111801242236,
+  "parse_fail": 0.0,
+  "truncated": 0.0,
+  "mean_tokens": 49.62888198757764,
+  "mean_think_chars": 0.0,
+  "frac_pred_A": 0.5652173913043478,
+  "pair_acc_both_orders": 0.8354037267080745,
+  "best_step": 100,
+  "selection_metric": "verif_strict",
+  "predictions_sha256": "a92b108d5614782473e8883461fc7bd664402bc1e5d59a0a13451f355de8ad05",
+  "completed_at_utc": "2026-12-03T21:49:03.380229+00:00"
+}

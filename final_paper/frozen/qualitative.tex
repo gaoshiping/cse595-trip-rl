@@ -1,0 +1,24 @@
+\begin{table*}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{0.93\linewidth}{@{\extracolsep{\fill}}lcclc}\toprule
+Method & Choice & Pair & Entity / attribute: after $\rightarrow$ required & $V$ \\\midrule
+\multicolumn{5}{l}{\emph{Example 1} (gold choice B)} \\
+Base (zero-shot) & B & 4,5 & radio / power: powered $\rightarrow$ unpowered & 0 \\
+Base + Answer RL & B & 4,5 & Tom / h\_wet: w $\rightarrow$ f & 0 \\
+Base + Answer + Conflict RL & B & 4,5 & radio / action: smashed $\rightarrow$ given to wife & 0 \\
+Base + Full Explanation RL & B & 4,5 & radio / functional: broken $\rightarrow$ functional & 1 \\
+SFT & B & 4,5 & radio / functional: broken $\rightarrow$ functional & 1 \\
+SFT + Answer RL & B & 4,5 & radio / functional: broken $\rightarrow$ functional & 1 \\
+SFT + Answer + Conflict RL & B & 4,5 & radio / functional: broken $\rightarrow$ functional & 1 \\
+SFT + Full Explanation RL & B & 4,5 & radio / functional: broken $\rightarrow$ functional & 1 \\
+\midrule
+\multicolumn{5}{l}{\emph{Example 2} (gold choice A)} \\
+Base (zero-shot) & B & 2,3 & soap / hygiene: dirty $\rightarrow$ clean & 0 \\
+Base + Answer RL & A & 2,3 & Ryan / h\_wet: w $\rightarrow$ f & 0 \\
+Base + Answer + Conflict RL & A & 2,3 & soap / location: dropped in the toilet $\rightarrow$ used to wash & 1 \\
+Base + Full Explanation RL & A & 2,3 & soap / location: empty $\rightarrow$ location & 1 \\
+SFT & A & 2,3 & soap / exist: nonexistent $\rightarrow$ existent & 0 \\
+SFT + Answer RL & A & 2,3 & soap / exist: nonexistent $\rightarrow$ existent & 0 \\
+SFT + Answer + Conflict RL & A & 2,3 & soap / exist: nonexistent $\rightarrow$ existent & 0 \\
+SFT + Full Explanation RL & A & 2,3 & soap / location: toilet $\rightarrow$ outside the toilet & 1 \\
+\bottomrule\end{tabular*}
+\caption{Test outputs for two examples (original story order; seed 1 for trained methods). Example 1, implausible story A: (4) Tom picked up the radio and smashed it on the floor. (5) Tom turned on the radio and sat down to relax. Example 2, implausible story B: (2) Ryan dropped the soap in the toilet. (3) Ryan washed himself all over with soap. Models received both full stories; the excerpts show the annotated conflict.}\label{tab:qualitative}\end{table*}

@@ -1,0 +1,62 @@
+{
+  "name": "exp_sft_conflict_s2",
+  "model": "checkpoints/exp_sft_conflict_s2/hf_step200",
+  "mode": "full",
+  "split": "test",
+  "thinking": false,
+  "n": 702,
+  "seconds": 18.2,
+  "accuracy": 0.8817663817663818,
+  "consistency": 0.7250712250712251,
+  "verif_lenient": 0.5313390313390314,
+  "verif_strict": 0.4544159544159544,
+  "parse_fail": 0.0,
+  "truncated": 0.0,
+  "mean_tokens": 49.47435897435897,
+  "mean_think_chars": 0.0,
+  "frac_pred_A": 0.4188034188034188,
+  "pair_acc_both_orders": 0.7891737891737892,
+  "status": "complete",
+  "evaluation_config": {
+    "protocol_sha256": "fcca961364b65c03a2cb9058faed5db8cb01b7738d4ebf1c10e5f3a0758b2633",
+    "run": "exp_sft_conflict_s2",
+    "model": "checkpoints/exp_sft_conflict_s2/hf_step200",
+    "model_files": {
+      "config.json": {
+        "size": 2700,
+        "sha256": "616fe3a7d92e57c9b281b4bcb6d687ade5ea1cd6fdc0f462f69b833aa89bfeb4"
+      },
+      "generation_config.json": {
+        "size": 116,
+        "sha256": "9dec65a86d712b56f1d049911c916dc97c8580fdbe77fee45e163f99a58ceecd"
+      },
+      "model.safetensors": {
+        "size": 4426558864,
+        "sha256": "2664e24c338c0235d8ea01996b56d080fae2b6a07a0841a444e034412fc8de5f"
+      },
+      "processor_config.json": {
+        "size": 1191,
+        "sha256": "d89ef49ce9cd37fbf510158e13c1ef063d9286411c1ec9049932dbe0487143b1"
+      },
+      "tokenizer.json": {
+        "size": 19989325,
+        "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523"
+      },
+      "tokenizer_config.json": {
+        "size": 1164,
+        "sha256": "7488550a894dcf741616126e322ea31d66cf9457b59ec5825f4c7efdced421f8"
+      }
+    },
+    "backend": "vllm",
+    "tp": 1,
+    "greedy": true,
+    "thinking": false,
+    "max_tokens": 512,
+    "max_model_len": 16384,
+    "split": "test"
+  },
+  "predictions_sha256": "4b7293c4c4a23e5eee7414327e0b1a9c67e60237994b641d00eec8fb18fc8903",
+  "complete_pair_coverage": true,
+  "rescoring_mismatches": 0,
+  "completed_at_utc": "2026-12-02T14:37:39.386132+00:00"
+}

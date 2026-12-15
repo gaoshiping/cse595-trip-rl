@@ -1,0 +1,19 @@
+{
+ "name": "sweep_sft50_s1",
+ "model": "checkpoints/sweep_sft50_s1/hf_model",
+ "mode": "full",
+ "split": "test",
+ "thinking": false,
+ "n": 702,
+ "seconds": 18.1,
+ "accuracy": 0.8433048433048433,
+ "consistency": 0.6623931623931624,
+ "verif_lenient": 0.49572649572649574,
+ "verif_strict": 0.44017094017094016,
+ "parse_fail": 0.0,
+ "truncated": 0.0,
+ "mean_tokens": 49.55698005698006,
+ "mean_think_chars": 0.0,
+ "frac_pred_A": 0.5170940170940171,
+ "pair_acc_both_orders": 0.7293447293447294
+}

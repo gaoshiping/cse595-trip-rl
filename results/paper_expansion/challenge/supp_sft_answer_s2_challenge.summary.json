@@ -1,0 +1,221 @@
+{
+  "by_variant": {
+    "original": {
+      "n_inputs": 200,
+      "accuracy": 0.875,
+      "consistency": 0.71,
+      "verif_strict": 0.455,
+      "format_ok": 1.0,
+      "parsed": 1.0,
+      "truncated": 0.0,
+      "n_pairs": 100,
+      "accuracy_both_orders": 0.75,
+      "consistency_both_orders": 0.59,
+      "verif_strict_both_orders": 0.38,
+      "cluster_bootstrap_95pct": {
+        "accuracy": [
+          0.8315789473684211,
+          0.9183673469387755
+        ],
+        "consistency": [
+          0.6238095238095238,
+          0.7871287128712872
+        ],
+        "verif_strict": [
+          0.355,
+          0.5555555555555556
+        ]
+      }
+    },
+    "paraphrase": {
+      "n_inputs": 200,
+      "accuracy": 0.87,
+      "consistency": 0.7,
+      "verif_strict": 0.465,
+      "format_ok": 1.0,
+      "parsed": 1.0,
+      "truncated": 0.0,
+      "n_pairs": 100,
+      "accuracy_both_orders": 0.74,
+      "consistency_both_orders": 0.57,
+      "verif_strict_both_orders": 0.39,
+      "cluster_bootstrap_95pct": {
+        "accuracy": [
+          0.8258426966292135,
+          0.9120879120879121
+        ],
+        "consistency": [
+          0.6138613861386139,
+          0.7794117647058824
+        ],
+        "verif_strict": [
+          0.3598130841121495,
+          0.5663265306122449
+        ]
+      }
+    },
+    "distractor": {
+      "n_inputs": 200,
+      "accuracy": 0.83,
+      "consistency": 0.625,
+      "verif_strict": 0.41,
+      "format_ok": 1.0,
+      "parsed": 1.0,
+      "truncated": 0.0,
+      "n_pairs": 100,
+      "accuracy_both_orders": 0.66,
+      "consistency_both_orders": 0.48,
+      "verif_strict_both_orders": 0.33,
+      "cluster_bootstrap_95pct": {
+        "accuracy": [
+          0.7830188679245284,
+          0.875
+        ],
+        "consistency": [
+          0.5380952380952381,
+          0.705
+        ],
+        "verif_strict": [
+          0.31,
+          0.5106382978723404
+        ]
+      }
+    },
+    "context_contrast": {
+      "n_inputs": 120,
+      "accuracy": 0.6583333333333333,
+      "consistency": 0.6583333333333333,
+      "verif_strict": 0.48333333333333334,
+      "format_ok": 1.0,
+      "parsed": 1.0,
+      "truncated": 0.0,
+      "n_pairs": 60,
+      "accuracy_both_orders": 0.31666666666666665,
+      "consistency_both_orders": 0.31666666666666665,
+      "verif_strict_both_orders": 0.15,
+      "cluster_bootstrap_95pct": {
+        "accuracy": [
+          0.6166666666666667,
+          0.7
+        ],
+        "consistency": [
+          0.6166666666666667,
+          0.7
+        ],
+        "verif_strict": [
+          0.4166666666666667,
+          0.55
+        ]
+      }
+    }
+  },
+  "paired_perturbations": {
+    "paraphrase": {
+      "n_paired_inputs": 200,
+      "accuracy": {
+        "change": -0.005,
+        "both_correct": 0.855,
+        "retained_given_original_correct": 0.9771428571428571,
+        "original_correct_denominator": 175
+      },
+      "consistency": {
+        "change": -0.01,
+        "both_correct": 0.68,
+        "retained_given_original_correct": 0.9577464788732394,
+        "original_correct_denominator": 142
+      },
+      "verif_strict": {
+        "change": 0.01,
+        "both_correct": 0.44,
+        "retained_given_original_correct": 0.967032967032967,
+        "original_correct_denominator": 91
+      }
+    },
+    "distractor": {
+      "n_paired_inputs": 200,
+      "accuracy": {
+        "change": -0.045,
+        "both_correct": 0.825,
+        "retained_given_original_correct": 0.9428571428571428,
+        "original_correct_denominator": 175
+      },
+      "consistency": {
+        "change": -0.085,
+        "both_correct": 0.595,
+        "retained_given_original_correct": 0.8380281690140845,
+        "original_correct_denominator": 142
+      },
+      "verif_strict": {
+        "change": -0.045,
+        "both_correct": 0.385,
+        "retained_given_original_correct": 0.8461538461538461,
+        "original_correct_denominator": 91
+      }
+    }
+  },
+  "context_contrasts": {
+    "n_groups": 30,
+    "n_group_order_units": 60,
+    "accuracy_both_versions": 0.31666666666666665,
+    "accuracy_both_versions_both_orders": 0.0,
+    "consistency_both_versions": 0.31666666666666665,
+    "consistency_both_versions_both_orders": 0.0,
+    "verif_strict_both_versions": 0.1,
+    "verif_strict_both_versions_both_orders": 0.0
+  },
+  "name": "supp_sft_answer_s2",
+  "model": "checkpoints/supp_sft_answer_s2/hf_step200",
+  "n_inputs": 720,
+  "corpus_sha256": "8430e24f0dab361a884d154e89905897fbb828051777ab1c7e2f50ed916ebc98",
+  "seconds": 431.94,
+  "partial": false,
+  "max_tokens": 512,
+  "max_prompt_tokens": 625,
+  "greedy": true,
+  "human_review_status": "pending",
+  "note": "AI-authored/automatically transformed challenge; human review pending. Synthetic context contrasts are reported separately.",
+  "status": "complete",
+  "evaluation_config": {
+    "name": "supp_sft_answer_s2",
+    "model": "checkpoints/supp_sft_answer_s2/hf_step200",
+    "backend": "vllm",
+    "tp": 1,
+    "max_tokens": 512,
+    "max_model_len": 2048,
+    "gpu_memory_utilization": 0.8,
+    "batch_size": 16,
+    "limit": null,
+    "data": "data/challenge/challenge_v1.jsonl",
+    "corpus_sha256": "8430e24f0dab361a884d154e89905897fbb828051777ab1c7e2f50ed916ebc98",
+    "greedy": true,
+    "enable_thinking": false,
+    "prompt_mode": "full",
+    "local_model_files": {
+      "config.json": {
+        "size": 2700,
+        "mtime_ns": 1796047634906982403
+      },
+      "generation_config.json": {
+        "size": 116,
+        "mtime_ns": 1796047634910982475
+      },
+      "model.safetensors": {
+        "size": 4426558864,
+        "mtime_ns": 1796047637411027440
+      },
+      "processor_config.json": {
+        "size": 1191,
+        "mtime_ns": 1796047642267114781
+      },
+      "tokenizer.json": {
+        "size": 19989325,
+        "mtime_ns": 1796047642443117948
+      },
+      "tokenizer_config.json": {
+        "size": 1164,
+        "mtime_ns": 1796047642267114781
+      }
+    }
+  },
+  "predictions_sha256": "f858da7b2b7241caeef1300add56da0c63c2db65f64d53b8988fe7982fd2c6c5"
+}

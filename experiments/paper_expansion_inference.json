@@ -1,0 +1,110 @@
+{
+  "created_before_new_inference": true,
+  "fewshot_examples": [
+    {
+      "example_id": "200-C1",
+      "swap": 1,
+      "gold_letter": "A",
+      "prompt": "Story A:\n1. Tom put a stick of butter in the microwave until it melted.\n2. Tom then placed the melted butter from the cup into the cake mixture.\n3. Tom took a spoon and stirred the cake mixture.\n4. Tom then put a baked potato on the counter.\n5. Tom put the cake mixture into the oven.\n\nStory B:\n1. Tom put a stick of butter in the microwave until it melted.\n2. Tom sliced a sliver of butter.\n3. Tom took a spoon and stirred the cake mixture.\n4. Tom then put a baked potato on the counter.\n5. Tom put the cake mixture into the oven.\n\nOne of the two stories is physically implausible: at some sentence j, something happens that conflicts with the physical state of the world established by an earlier sentence i.\n\nAnswer with a single JSON object and nothing else:\n{\"plausible\": \"A\" or \"B\",\n \"conflict\": [i, j],\n \"state\": {\"entity\": \"...\", \"attribute\": \"...\", \"after_i\": \"...\", \"needed_by_j\": \"...\"}}\n\n- \"plausible\": the story that is physically plausible.\n- \"conflict\": sentence numbers in the IMPLAUSIBLE story; i < j, and j is the sentence where the story breaks.\n- \"state\": the entity whose physical state causes the conflict, the attribute, the state of the entity after sentence i (\"after_i\"), and the state that sentence j requires (\"needed_by_j\").\n- \"attribute\" must be one of the following, and \"after_i\" / \"needed_by_j\" must be one of the two listed values:\n- h_location: (free text, e.g. where the entity is)\n- conscious: unconscious / conscious\n- wearing: undressed / dressed\n- h_wet: dry / wet\n- hygiene: dirty / clean\n- location: (free text, e.g. where the entity is)\n- exist: nonexistent / existent\n- clean: dirty / clean\n- power: unpowered / powered\n- functional: broken / functional\n- pieces: whole / in pieces\n- wet: dry / wet\n- open: closed / open\n- temperature: cold / hot\n- solid: fluid / solid\n- contain: empty / occupied\n- running: turned off / turned on\n- moveable: stuck / moveable\n- mixed: separated / mixed\n- edible: inedible / edible",
+      "target": "{\"plausible\": \"A\", \"conflict\": [1, 2], \"state\": {\"entity\": \"butter\", \"attribute\": \"solid\", \"after_i\": \"fluid\", \"needed_by_j\": \"solid\"}}"
+    },
+    {
+      "example_id": "385-C1",
+      "swap": 1,
+      "gold_letter": "B",
+      "prompt": "Story A:\n1. John left the open water bottle on the bench.\n2. John picked up the bottle and drank all the water.\n3. A boy threw a football that knocked the water bottle over.\n4. The water bottle splashed water all over the bench.\n5. John wiped the bench with his towel.\n\nStory B:\n1. John left the open water bottle on the bench.\n2. John went to the swings at the playground.\n3. A boy threw a football that knocked the water bottle over.\n4. The water bottle splashed water all over the bench.\n5. John wiped the bench with his towel.\n\nOne of the two stories is physically implausible: at some sentence j, something happens that conflicts with the physical state of the world established by an earlier sentence i.\n\nAnswer with a single JSON object and nothing else:\n{\"plausible\": \"A\" or \"B\",\n \"conflict\": [i, j],\n \"state\": {\"entity\": \"...\", \"attribute\": \"...\", \"after_i\": \"...\", \"needed_by_j\": \"...\"}}\n\n- \"plausible\": the story that is physically plausible.\n- \"conflict\": sentence numbers in the IMPLAUSIBLE story; i < j, and j is the sentence where the story breaks.\n- \"state\": the entity whose physical state causes the conflict, the attribute, the state of the entity after sentence i (\"after_i\"), and the state that sentence j requires (\"needed_by_j\").\n- \"attribute\" must be one of the following, and \"after_i\" / \"needed_by_j\" must be one of the two listed values:\n- h_location: (free text, e.g. where the entity is)\n- conscious: unconscious / conscious\n- wearing: undressed / dressed\n- h_wet: dry / wet\n- hygiene: dirty / clean\n- location: (free text, e.g. where the entity is)\n- exist: nonexistent / existent\n- clean: dirty / clean\n- power: unpowered / powered\n- functional: broken / functional\n- pieces: whole / in pieces\n- wet: dry / wet\n- open: closed / open\n- temperature: cold / hot\n- solid: fluid / solid\n- contain: empty / occupied\n- running: turned off / turned on\n- moveable: stuck / moveable\n- mixed: separated / mixed\n- edible: inedible / edible",
+      "target": "{\"plausible\": \"B\", \"conflict\": [2, 4], \"state\": {\"entity\": \"water\", \"attribute\": \"exist\", \"after_i\": \"nonexistent\", \"needed_by_j\": \"existent\"}}"
+    },
+    {
+      "example_id": "173-C2",
+      "swap": 1,
+      "gold_letter": "A",
+      "prompt": "Story A:\n1. Mary was taking her daughter to the park.\n2. Mary got out her duffel bag and put a jacket and a water bottle in it.\n3. Mary and her daughter arrived at the park and Mary parked near a high fence.\n4. Mary watched as her daughter ran towards the swings screaming with delight.\n5. Mary took the water bottle out of the bag and drank some water.\n\nStory B:\n1. Mary was taking her daughter to the park.\n2. Mary took an empty duffel bag with them.\n3. Mary and her daughter arrived at the park and Mary parked near a high fence.\n4. Mary watched as her daughter ran towards the swings screaming with delight.\n5. Mary took the water bottle out of the bag and drank some water.\n\nOne of the two stories is physically implausible: at some sentence j, something happens that conflicts with the physical state of the world established by an earlier sentence i.\n\nAnswer with a single JSON object and nothing else:\n{\"plausible\": \"A\" or \"B\",\n \"conflict\": [i, j],\n \"state\": {\"entity\": \"...\", \"attribute\": \"...\", \"after_i\": \"...\", \"needed_by_j\": \"...\"}}\n\n- \"plausible\": the story that is physically plausible.\n- \"conflict\": sentence numbers in the IMPLAUSIBLE story; i < j, and j is the sentence where the story breaks.\n- \"state\": the entity whose physical state causes the conflict, the attribute, the state of the entity after sentence i (\"after_i\"), and the state that sentence j requires (\"needed_by_j\").\n- \"attribute\" must be one of the following, and \"after_i\" / \"needed_by_j\" must be one of the two listed values:\n- h_location: (free text, e.g. where the entity is)\n- conscious: unconscious / conscious\n- wearing: undressed / dressed\n- h_wet: dry / wet\n- hygiene: dirty / clean\n- location: (free text, e.g. where the entity is)\n- exist: nonexistent / existent\n- clean: dirty / clean\n- power: unpowered / powered\n- functional: broken / functional\n- pieces: whole / in pieces\n- wet: dry / wet\n- open: closed / open\n- temperature: cold / hot\n- solid: fluid / solid\n- contain: empty / occupied\n- running: turned off / turned on\n- moveable: stuck / moveable\n- mixed: separated / mixed\n- edible: inedible / edible",
+      "target": "{\"plausible\": \"A\", \"conflict\": [2, 5], \"state\": {\"entity\": \"duffel bag\", \"attribute\": \"contain\", \"after_i\": \"empty\", \"needed_by_j\": \"occupied\"}}"
+    },
+    {
+      "example_id": "253-C1",
+      "swap": 0,
+      "gold_letter": "B",
+      "prompt": "Story A:\n1. John filled the bathtub with water.\n2. John did not have any more detergent.\n3. John put the blanket in the tub.\n4. John put his socks in the tub.\n5. John used the blanket to keep him warm.\n\nStory B:\n1. John filled the bathtub with water.\n2. John did not have any more detergent.\n3. John put the blanket in the tub.\n4. John put his socks in the tub.\n5. John washed the clothes with regular soap.\n\nOne of the two stories is physically implausible: at some sentence j, something happens that conflicts with the physical state of the world established by an earlier sentence i.\n\nAnswer with a single JSON object and nothing else:\n{\"plausible\": \"A\" or \"B\",\n \"conflict\": [i, j],\n \"state\": {\"entity\": \"...\", \"attribute\": \"...\", \"after_i\": \"...\", \"needed_by_j\": \"...\"}}\n\n- \"plausible\": the story that is physically plausible.\n- \"conflict\": sentence numbers in the IMPLAUSIBLE story; i < j, and j is the sentence where the story breaks.\n- \"state\": the entity whose physical state causes the conflict, the attribute, the state of the entity after sentence i (\"after_i\"), and the state that sentence j requires (\"needed_by_j\").\n- \"attribute\" must be one of the following, and \"after_i\" / \"needed_by_j\" must be one of the two listed values:\n- h_location: (free text, e.g. where the entity is)\n- conscious: unconscious / conscious\n- wearing: undressed / dressed\n- h_wet: dry / wet\n- hygiene: dirty / clean\n- location: (free text, e.g. where the entity is)\n- exist: nonexistent / existent\n- clean: dirty / clean\n- power: unpowered / powered\n- functional: broken / functional\n- pieces: whole / in pieces\n- wet: dry / wet\n- open: closed / open\n- temperature: cold / hot\n- solid: fluid / solid\n- contain: empty / occupied\n- running: turned off / turned on\n- moveable: stuck / moveable\n- mixed: separated / mixed\n- edible: inedible / edible",
+      "target": "{\"plausible\": \"B\", \"conflict\": [3, 5], \"state\": {\"entity\": \"blanket\", \"attribute\": \"wet\", \"after_i\": \"wet\", \"needed_by_j\": \"dry\"}}"
+    }
+  ],
+  "fewshot_selection": "seed595; training-only; four distinct stories and attributes; two A and two B",
+  "baselines": {
+    "fewshot": {
+      "model": "Qwen/Qwen3.5-2B",
+      "thinking": false,
+      "max_tokens": 512,
+      "temperature": 0
+    },
+    "thinking": {
+      "model": "Qwen/Qwen3.5-2B",
+      "thinking": true,
+      "max_tokens": 4096,
+      "temperature": 0
+    },
+    "larger": {
+      "model": "Qwen/Qwen3.5-9B",
+      "thinking": false,
+      "max_tokens": 512,
+      "temperature": 0
+    }
+  },
+  "challenge_models": [
+    {
+      "run": "supp_sft_s1",
+      "method": "sft",
+      "seed": 1,
+      "model": "checkpoints/supp_sft_s1/hf_model"
+    },
+    {
+      "run": "supp_sft_s2",
+      "method": "sft",
+      "seed": 2,
+      "model": "checkpoints/supp_sft_s2/hf_model"
+    },
+    {
+      "run": "supp_sft_s3",
+      "method": "sft",
+      "seed": 3,
+      "model": "checkpoints/supp_sft_s3/hf_model"
+    },
+    {
+      "run": "supp_sft_tiered_s1",
+      "method": "sft_tiered",
+      "seed": 1,
+      "model": "checkpoints/supp_sft_tiered_s1/hf_step200"
+    },
+    {
+      "run": "supp_sft_answer_s1",
+      "method": "sft_answer",
+      "seed": 1,
+      "model": "checkpoints/supp_sft_answer_s1/hf_step200"
+    },
+    {
+      "run": "supp_sft_tiered_s2",
+      "method": "sft_tiered",
+      "seed": 2,
+      "model": "checkpoints/supp_sft_tiered_s2/hf_step200"
+    },
+    {
+      "run": "supp_sft_answer_s2",
+      "method": "sft_answer",
+      "seed": 2,
+      "model": "checkpoints/supp_sft_answer_s2/hf_step200"
+    },
+    {
+      "run": "supp_sft_tiered_s3",
+      "method": "sft_tiered",
+      "seed": 3,
+      "model": "checkpoints/supp_sft_tiered_s3/hf_step200"
+    },
+    {
+      "run": "supp_sft_answer_s3",
+      "method": "sft_answer",
+      "seed": 3,
+      "model": "checkpoints/supp_sft_answer_s3/hf_step200"
+    }
+  ]
+}

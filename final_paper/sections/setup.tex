@@ -1,0 +1,26 @@
+\section{Experimental Setup}
+\label{sec:ab-methods}
+
+\subsection{Data}
+\label{sec:setup-data}
+We use the Cloze story pairs of TRIP with their original splits: 799 training, 322 Dev, and 351 Test pairs. Showing each pair in both story orders (A/B and B/A) yields 1,598 training prompts, 644 Dev inputs, and 702 Test inputs. We train on the training split, use Dev to choose settings and plot training curves, and report final results on Test. The SFT target rules of Section~\ref{sec:sft-setup} retain 429 of the 799 training pairs (53.69\%), yielding 858 SFT examples, and 171 Dev pairs, which we use only to monitor the SFT loss.
+
+\paragraph{Edited stories.}
+To test whether explanations follow the story, we built 360 edited story pairs from Dev stories, which no model trains on. We take 100 original Dev pairs (built on 54 distinct plausible stories) and make two edits of each that keep the answer: a \emph{paraphrase}, which rewords the sentences, and an \emph{inserted irrelevant sentence}, which adds one sentence about an unrelated activity. We also wrote, with LLM assistance, 30 groups of story pairs in which only the ending changes and the change flips the answer. For example, story A establishes that water is liquid and story B that it is frozen into one ice cube; a middle sentence says the water does not change. If the ending pours the water into a bottle, A is plausible; if it lifts the contents out as a solid cube, B is plausible. The model must connect the earlier state to what the ending requires. These 60 pairs cover nine physical properties; every story has five sentences, with the conflict in sentences 2 and 4. Showing each pair in both story orders gives 720 inputs per model.
+
+\subsection{Models and training}
+We use the released Qwen3.5-2B checkpoint \citep{qwen2026model,qwen2026family} as the base model. It is an instruction-tuned multimodal model; we use text only and disable its thinking mode. RL is implemented in verl/HybridFlow \citep{sheng2024hybridflow}. Appendix~\ref{app:reproducibility} gives runtime and hardware details.
+
+Each RL run uses 200 updates, 32 prompts per update, eight responses per prompt, temperature 1.0, learning rate $10^{-6}$, and minibatch size 16. The reference-policy KL coefficient is 0.001. Prompt and response limits are 1,024 and 512 tokens. We evaluate the step-200 checkpoint and record Dev trajectories at initialization and every 25 updates. Each trained method uses three seeds.
+
+SFT uses the same prompt and JSON schema as RL. Next-token loss covers the response and end-of-turn token. We update all language parameters and freeze the unused vision parameters. Three epochs give 162 optimizer updates, with learning rate $2\times10^{-5}$, microbatch size one, gradient accumulation 16, AdamW weight decay 0.01, a linear schedule with 3\% warmup, gradient clipping 1.0, and bfloat16 precision. We use the final checkpoint.
+
+\subsection{Evaluation}
+\label{sec:ab-statistics}
+Evaluations use the final checkpoint, greedy decoding, and a 512-token response limit. The four-shot baseline uses four training targets with distinct stories and attributes, balanced between answer letters and selected with seed 595. Qwen3.5-9B supplies a larger-model zero-shot comparison with the same format and 512-token budget.
+We report $A$, $C$, and $V$ (Section~\ref{sec:ab-metrics}) over all inputs in both story orders, together with Avg., the mean $(A+C+V)/3$. Trained methods are reported as mean $\pm$ sample SD over three seeds; inference baselines are evaluated once.
+
+\paragraph{Comparing the same inputs.}
+For RL after SFT, each run starts from one SFT checkpoint, so we also compare the two models input by input: how many inputs SFT explains correctly ($V=1$) but the RL model does not, and the reverse. This shows whether an unchanged score keeps the same correct examples.
+
+For the edited stories, we ask how often a correct explanation stays correct. For a paraphrase or an inserted sentence, we take the inputs where the original story passes $V$ and report the share whose edited version also passes $V$. For two endings, we take the inputs where one ending passes $V$ and report the share where the other ending also passes $V$. The explanation must then change, because the other ending requires a different state.

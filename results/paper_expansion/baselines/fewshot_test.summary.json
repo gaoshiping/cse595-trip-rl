@@ -1,0 +1,20 @@
+{
+  "status": "complete",
+  "variant": "fewshot",
+  "split": "test",
+  "n": 702,
+  "model": "Qwen/Qwen3.5-2B",
+  "config": {
+    "model": "Qwen/Qwen3.5-2B",
+    "thinking": false,
+    "max_tokens": 512,
+    "temperature": 0
+  },
+  "protocol_sha256": "e079747f2890d89cf29780b2c300fa435942935ab807c4c03e7d1e841b1b643d",
+  "predictions_sha256": "626171119e4e48d3204e7f6d55f145e09db7bf839ff72f7888c34238987ab04b",
+  "seconds": 23.776657581329346,
+  "accuracy": 0.5,
+  "consistency": 0.26638176638176636,
+  "verif_strict": 0.027065527065527065,
+  "truncated": 0.0
+}

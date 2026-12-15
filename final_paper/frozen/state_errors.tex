@@ -1,0 +1,13 @@
+\begin{table*}[t]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{0.93\linewidth}{@{\extracolsep{\fill}}lrrrrrr}\toprule
+Method & State errors & Missing & Attribute & Entity & Values & Attribute (\%) \\\midrule
+Base (zero-shot) & 111 & 0 & 93 & 6 & 12 & 83.8 \\
+Base + Answer RL & 424 & 0 & 420 & 0 & 4 & 99.1 \\
+Base + Answer + Conflict RL & 1,237 & 0 & 1,097 & 89 & 51 & 88.7 \\
+Base + Full Explanation RL & 563 & 0 & 466 & 62 & 35 & 82.8 \\
+SFT & 487 & 0 & 336 & 97 & 54 & 69.0 \\
+SFT + Answer RL & 497 & 0 & 365 & 76 & 56 & 73.4 \\
+SFT + Answer + Conflict RL & 579 & 0 & 413 & 83 & 83 & 71.3 \\
+SFT + Full Explanation RL & 537 & 0 & 457 & 47 & 33 & 85.1 \\
+\bottomrule\end{tabular*}
+\caption{Test state errors after a correct answer and conflict pair. Counts pool three seeds per trained method. Categories assign the first failure in the order missing state, attribute, entity, then values; attribute percentages use State errors as their denominator.}\label{tab:error-test}\end{table*}

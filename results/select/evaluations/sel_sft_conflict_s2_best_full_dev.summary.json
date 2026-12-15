@@ -1,0 +1,23 @@
+{
+  "name": "sel_sft_conflict_s2_best",
+  "model": "/tmp/shiping_595/595nlp_final/checkpoints/sel_sft_conflict_s2/hf_step100",
+  "mode": "full",
+  "split": "dev",
+  "thinking": false,
+  "n": 644,
+  "seconds": 6.7,
+  "accuracy": 0.9409937888198758,
+  "consistency": 0.8214285714285714,
+  "verif_lenient": 0.5838509316770186,
+  "verif_strict": 0.4673913043478261,
+  "parse_fail": 0.0,
+  "truncated": 0.0,
+  "mean_tokens": 49.42701863354037,
+  "mean_think_chars": 0.0,
+  "frac_pred_A": 0.5031055900621118,
+  "pair_acc_both_orders": 0.8944099378881988,
+  "best_step": 100,
+  "selection_metric": "consistency",
+  "predictions_sha256": "31ddc3b4d3a031cce9f1226578f597b103909bdb3b830015287d9333dd38f520",
+  "completed_at_utc": "2026-12-03T19:38:19.231494+00:00"
+}

@@ -1,27 +1,15 @@
 \section{Reproducibility and Evaluation Details}
 \label{app:reproducibility}
 
-The frozen final protocol specifies 16 checkpoints: the starting
-model, three seeds for each reward condition, three SFT checkpoints, and their
-three answer-reward continuations. RL uses the final step-200 checkpoint and
-SFT the final third epoch. Independent development and test generation use
-vLLM, tensor parallelism one, greedy decoding, no thinking, and at most 512 new
-tokens. Both presentation orders are scored for every story pair. Parse and
-explanation failures remain in the denominator rather than being discarded.
-The evaluation wrapper checks full identity coverage, recomputes metrics from
-raw text, and records model and prediction hashes.
+RL uses the step-200 checkpoint and SFT the checkpoint after the third epoch. Evaluation uses vLLM \citep{kwon2023pagedattention}, greedy decoding, thinking disabled, and at most 512 new tokens. Both story orders are scored, and outputs that fail to parse count as failures.
 
-An earlier parallel-training implementation reused weight-transfer socket
-addresses across independent Ray jobs. The corrected implementation gives
-each experiment a separate address namespace. The final protocol requires
-repeats from the prescribed initializations under this isolation and excludes
-the earlier affected runs from the main comparison. Earlier outputs remain
-as exploratory diagnostics, including the historical 120-output semantic audit.
+Training uses Ray \citep{moritz2018ray} for distributed execution and vLLM for generation. Most RL runs use two GPUs; SFT and evaluation use one. SFT + Answer + Conflict RL uses one NVIDIA A40 per run with CPU parameter and optimizer offloading, retaining the global batch size and optimization settings below. Most runs used NVIDIA A40 GPUs (PyTorch 2.13.0 with CUDA, vLLM 0.28.0, Transformers 5.15.1). One SFT + Answer RL run (seed 3) and the Test and edited-story evaluations of SFT, SFT + Answer RL, and SFT + Full Explanation RL ran on AMD Radeon AI PRO R9700 GPUs (PyTorch 2.13.0 with ROCm, vLLM 0.33.0, Transformers 5.20.2) with the same training and decoding settings.
+SFT + Answer RL seed 3 encountered non-finite gradients from update 75 onward; its final checkpoint is included in the reported scores.
 
 \begin{table}[h]
 \centering
 \small
-\begin{tabular}{lr}
+\begin{tabular*}{0.93\linewidth}{@{\extracolsep{\fill}}lr}
 \toprule
 RL setting & Value\\
 \midrule
@@ -33,23 +21,31 @@ Optimization minibatch & 16\\
 Sampling temperature & 1.0\\
 KL coefficient & 0.001\\
 Prompt/response token caps & 1,024 / 512\\
-Development interval & 25 updates\\
+Dev evaluation interval & 25 updates\\
 \bottomrule
-\end{tabular}
-\caption{Settings shared by the direct reward comparison and SFT-to-RL
-continuations. The corresponding initialization also supplies the KL reference.}
+\end{tabular*}
+\caption{RL settings, shared by RL from the base model and RL from SFT. The KL reference is the model each run starts from.}
 \end{table}
 
-\section{Challenge Sensitivity Analysis}
+\section{Edited Stories: Flagged Pairs}
 \label{app:challenge}
-Table~\ref{tab:challenge-sensitivity} compares the full diagnostic set with
-the two shared exclusion masks described in Section~\ref{sec:d-robustness}.
-\input{generated/d_sensitivity.tex}
+Table~\ref{tab:challenge-sensitivity} compares results on all edited stories with two reduced sets. An LLM reviewed the 100 original pairs and flagged 32 whose plausibility label has another reasonable reading, three with questionable state annotations, and two with a questionable conflict pair. The first reduced set removes the 32 label-ambiguous originals with their paraphrased and inserted-sentence versions (264 pairs remain); the second removes all 37 flagged originals (249 pairs remain). The 60 changed-ending pairs are kept. The repository contains every LLM review used in this paper, each with a story-specific reason.
+\input{frozen/challenge_sensitivity.tex}
 
-\section{Review Records}
-The repository contains assistant reviews of all 120 historical outputs and
-360 challenge pairs, with concrete reasons and unchanged original labels. The
-historical output sample was stratified by method, training stage, and error
-category; its review frequencies are not population error estimates. The
-challenge sensitivity masks apply uniformly across evaluated models and keep
-each source's original, paraphrase, and distractor versions together.
+\section{Detailed Test Error Counts}
+\label{app:error-counts}
+Table~\ref{tab:error-test} splits the state errors of Table~\ref{tab:expanded-errors} by the first field that fails to match: a missing state, the attribute, the entity, or the values.
+\input{frozen/state_errors.tex}
+
+\section{Per-Seed Results After SFT}
+\label{app:matched-rerun-results}
+Table~\ref{tab:rerun-seeds} reports each seed of SFT and of the three RL runs after it, and Table~\ref{tab:rerun-contrasts} gives paired contrasts between methods with 95\% bootstrap intervals over story pairs.
+\input{frozen/per_seed.tex}
+\input{frozen/contrasts.tex}
+
+\clearpage
+\section{Reward-Coefficient Sensitivity}
+\label{app:reward-weights}
+Section~\ref{sec:ab-rewards} explains the default coefficients. Here we test how much the training signal depends on them.
+
+\input{frozen/weight_sensitivity.tex}

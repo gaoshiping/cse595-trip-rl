@@ -1,24 +1,24 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\paragraph{Learning an explanation and keeping one are different questions.}
-The direct-RL and supervised-initialization experiments distinguish acquisition from retention. Weak explanations throughout training indicate that the objective did not develop the skill under our settings. A decrease from an SFT checkpoint would indicate loss of a measured ability, while stable or improved scores would support retention. Section~\ref{sec:retention} makes this comparison within each seed and includes the effect of the SFT-initialized KL reference.
+\paragraph{Why answer rewards remove the explanation.}
+Under Answer RL the reward sees only the choice and the output format. Any well-formed state record earns the same reward, so nothing separates a relevant state from a fixed one, and the policy settles on a repeated template. Leaving a field unrewarded does not leave it unchanged. The same holds one level up: rewarding the conflict pair improves the pair and leaves the state record wrong. After SFT, the state record starts out correct on about half the inputs; rewards that leave it unscored do not collapse it, but they wear it down.
 
-\paragraph{Local stability and context sensitivity.}
-Wording changes test whether explanations survive a local edit. The context groups test a different ability: adapting to a new physical situation. Requiring success on both continuations distinguishes that adaptation from a fixed preference for one earlier event. These measures can therefore reveal different strengths even when models have similar scores on the original stories.
+\paragraph{Why the full reward is hard to learn from the base model.}
+$V$ is nested: the state is checked only after a correct choice and a correct conflict pair. The base model passes $V$ on about 1\% of inputs and answers with a fixed letter, so the state bonus is rarely earned early in training. One seed never leaves the single-letter solution, which explains much of the seed variation of Base + Full Explanation RL. SFT removes this obstacle by starting RL from a model that already produces all three parts.
 
-\paragraph{What the explanation metric establishes.}
-The assistant audit in Section~\ref{sec:ab-state-audit} shows why aggregate $V$ should be read alongside concrete outputs. It identifies both accepted but irrelevant states and meaningful alternatives rejected by the matcher. Keeping the scorer fixed supports method comparisons, while these examples identify specific annotation and matching rules that need improvement.
+\paragraph{What RL optimizes after SFT.}
+After SFT, Full Explanation RL keeps the number of correct explanations but changes which ones are correct, for two reasons. First, SFT never trained on partially annotated stories (Section~\ref{sec:sft-setup}), so it rarely explains them. RL trains on every story, and only the full reward scores the state there: Answer + Conflict RL sees the same stories and does not improve on them (Table~\ref{tab:expanded-subsets}). The state reward thus reaches stories that SFT never covered. Second, $V$ is easier to pass on these stories, and the judge rejects more of the new passes there than on fully annotated stories. Part of the gain therefore reflects what the check accepts rather than a correct state, as in other cases of proxy over-optimization \citep{gao2023scaling}. Meanwhile, the full reward loses some correct states that SFT had, so its unchanged total combines losses on fully annotated stories with gains on partially annotated ones.
 
-\paragraph{Scope and next steps.}
-The study covers one model, a fixed training budget and a compact structured explanation. Human adjudication of the assistant-reviewed cases, varied conflict positions and additional starting models are useful next steps. These extensions would test whether the measured patterns persist beyond the present annotations and model.
+\paragraph{Stable explanations are not adaptive explanations.}
+\input{frozen/discussion_story_change.tex}
+
+\paragraph{What we learned.}
+We learned to follow the unscored parts of a response: answer accuracy can improve while the model repeats an irrelevant state template. Paired losses and gains reveal changes hidden by an average, and separating fully from partially annotated stories shows where a reward's gains come from. These comparisons changed our view of what Full Explanation RL preserves after SFT.
 
 \section{Conclusion}
 \label{sec:conclusion}
+\input{frozen/conclusion.tex}
 
-We organize the study around acquiring explanations, retaining learned explanations and applying them when a story changes. Matched reward conditions isolate which output components receive supervision, while paired evaluations connect aggregate scores to individual successes and failures.
-
-% Final empirical takeaways are generated only from the audited completed cohort.
-\InputIfFileExists{generated/final_takeaways.tex}{}{}
-
-Answer accuracy, annotated evidence and responses to story changes provide complementary tests of explanation quality.
+\section*{Limitations}
+Our trained comparisons use one starting model, three seeds, and 200 RL updates. $V$ measures agreement with annotations; Section~\ref{sec:ab-state-audit} checks its passes with an LLM judge and by annotation type. The edited stories were written and reviewed with LLM assistance.

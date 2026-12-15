@@ -1,181 +1,240 @@
-# TRIP × RL — CSE595 小组项目
+# Correct Answers and Their Explanations: Reward Design, Retention, and Robustness on TRIP
 
-我们研究：**只奖励模型答对，它会学会解释为什么吗？如果先教会解释，这项能力又能保留多少？**
+**CSE 595 (Natural Language Processing) Final Project — Group 2, University of Michigan**  
+Annie Huang, Chengxuan Chen, Harry Jieliang Liuson, Shiping Gao
 
-TRIP 每道题给出两段相近的故事，其中一段被标注为不合理。模型先选出合理故事，再指出另一段内部互相冲突的两句话，最后说明相关物体的状态。例如，剪刀已经坏了，后面却直接用同一把剪刀剪纸。冲突发生在一段故事内部，不是指 A/B 两段之间文字不同的地方。
+Paper: [`final_paper/main.pdf`](final_paper/main.pdf) (LaTeX source in [`final_paper/`](final_paper/))
 
-| 小组任务 | 研究内容 | 代码与操作说明 |
-|---|---|---|
-| A | 观察训练过程中解释怎样变化，分析错误与重复模板 | [训练过程与错误分析](docs/A_ANALYSIS.md) |
-| B | 比较只奖励答案、再奖励冲突、再奖励物理状态 | [三种奖励比较](docs/B_REWARDS.md) |
-| C | 先监督学习正确解释，再继续答案奖励训练 | [监督学习与解释保留](docs/C_SFT.md) |
-| D | 检查改写、无关内容和新后续情节下的表现 | [故事变化评测](docs/D_CHALLENGE.md) |
+---
 
-<!-- final-study:start -->
-## 最终重复实验与 Test 结果
+## Overview
 
-已完成修复通信隔离后的关键重复实验：三种奖励各 3 个种子，SFT 及其答案奖励继续训练各 3 个种子；另评测初始模型。
+Does rewarding a language model for choosing the right answer also teach it to explain *why* the other option fails? And if a model already knows how to produce structured explanations from supervised fine-tuning (SFT), what happens to those explanations during subsequent reinforcement learning?
 
-16 个模型均完成独立开发集、最终 Test 和故事变化评测。Test 为 351 对故事、702 个双顺序输入；表中为百分比均值 ± 样本标准差。
+We study these questions on the Cloze split of **Tiered Reasoning for Intuitive Physics (TRIP)** ([Storks et al., 2021](https://aclanthology.org/2021.findings-emnlp.151/)). Given two short stories (Story A and Story B), one of which is physically implausible, the model outputs a single JSON object containing:
+1. **`plausible`**: which story is physically plausible (`"A"` or `"B"`),
+2. **`conflict`**: the 1-indexed conflicting sentence pair `[i, j]` in the implausible story, and
+3. **`state`**: the entity, physical attribute, state `after_i`, and state `needed_by_j`.
 
-| 方法 | A：答案 | C：答案＋冲突 | V：完整检查 |
-|---|---:|---:|---:|
-| 初始模型 | 50.14 | 17.09 | 1.28 |
-| 只奖励答案 | 86.09 ± 4.85 | 20.13 ± 15.74 | 0.00 ± 0.00 |
-| 再奖励冲突 | 80.15 ± 5.67 | 61.16 ± 6.17 | 2.42 ± 3.83 |
-| 再奖励状态 | 68.38 ± 19.05 | 48.43 ± 21.26 | 21.70 ± 13.74 |
-| 监督学习解释 | 90.31 ± 2.24 | 73.69 ± 1.71 | 49.43 ± 1.73 |
-| SFT 后继续答案奖励 | 92.17 ± 1.36 | 73.22 ± 3.15 | 41.98 ± 5.76 |
+Each prediction is evaluated by three nested binary checks over all inputs in both presentation orders (A/B and B/A):
+- **$A$ (Choice accuracy)**: `plausible` matches the gold story.
+- **$C$ (Conflict accuracy)**: $A = 1$ and `conflict` matches an annotated conflict sentence pair.
+- **$V$ (Full-explanation accuracy)**: $C = 1$ and `state` matches TRIP's physical-state annotation for that pair.
 
-完整解释奖励相对答案奖励的 V 差为 **+21.70 个百分点**。SFT 继续训练前后 V 为 **49.43% → 41.98%**。
+Using `Qwen/Qwen3.5-2B` (text-only, thinking disabled), we train GRPO policies under three rewards—**Answer RL** ($A + 0.1F$), **Answer + Conflict RL** ($A + 0.1F + 0.5C$), and **Full Explanation RL** ($A + 0.1F + 0.5C + 0.5V$)—starting either from the base checkpoint or from 3-epoch SFT checkpoints, with 3 seeds per trained condition. We further evaluate robustness on 360 edited story pairs (paraphrases, inserted irrelevant sentences, and changed endings that flip the answer) and audit all $V$-passing Test outputs with an independent LLM judge (`GPT-OSS-120B`).
 
-V 是本项目固定评分器的通过率。旧并行通信存在问题的 RL 运行未混入此表；逐条语义审阅仍标记为助手审阅。
+### Main Test Results (702 inputs = 351 pairs × 2 orders)
 
-论文为独立文档，proposal 保持独立。分工按小组要求保留 A–D；最终提交前由小组共同通读。
-
-[独立论文 PDF](final_paper/main.pdf) · [Overleaf 上传包](final_paper/downloads/CSE595_Group2_FinalPaper_Overleaf.zip) · [最终实验说明](docs/FINAL_STUDY.md)
-
-[独立 Overleaf 论文项目](https://www.overleaf.com/project/6ae65207374fe1802dbdf3c5)；分工保留 A–D。
-<!-- final-study:end -->
-
-## 历史实验收尾报告 · 2026-10-31（追加重复实验前）
-
-原计划 **15 个模型的训练、16 次 D 评测均已完成**。并行训练通信问题修复后，三种奖励各追加了一次从头训练；本次又完成这三个模型的 D 评测，以及 C 中两个尚未独立检查的导出模型评测。
-
-本次交付包括三个部分：**结果复核、逐条样本审阅、补充评测与结果归档**。A 的 120 条历史输出和 D 的 360 对故事均已由助手逐条审阅并记录具体理由；这不是同学签署的真人审核。
-
-所有主实验使用 Qwen3.5-2B。完整开发集为 322 对故事，每对交换一次 A/B 顺序，共 644 个输入。最终 Test 的 351 对故事尚未使用。
-
-| 分数 | 满足的条件 |
-|---|---|
-| A：答案正确率 | 选对合理故事 |
-| C：答案＋冲突正确率 | A 正确，而且不合理故事中的冲突句对正确 |
-| V：完整检查通过率 | C 正确，而且实体、属性和状态通过本项目评分器 |
-
-三个比例都以全部评测输入为分母。V 使用项目适配的 TRIP 状态匹配规则，不是独立语义审阅的通过率；具体差异见下面的样本审阅。
-
-### 一、结果复核：奖励什么，就主要改善什么
-
-已重新核对 **18 个模型、11,592 条最终开发集输出**：按故事与展示顺序对齐，从原始回答重新解析和评分，保存的分数全部吻合。三条追加运行与各自原运行的训练参数匹配，训练数据、评分代码和冻结挑战集的哈希也匹配。[逐项审计](reports/closeout/b/integrity_audit.json) · [逐模型结果](reports/closeout/b/run_audit.csv)
-
-此前并行 RL 的权重传输地址可能冲突，已按实验隔离修复。下面主表仅展示**修复后各一次、相同随机种子的独立训练**；旧三次重复结果单独归档，不混算均值。重算分数一致能够确认已保存输出的分数，不能追溯证明旧训练完全未受通信问题影响。[运行问题与复核记录](reports/runtime_integrity_note.txt)
-
-三种方式都保留相同的格式奖励（0.1）和 KL 约束（0.001）；区别在于是否额外奖励冲突与状态正确。
-
-| 奖励方式 | A：答案 | C：答案＋冲突 | V：完整检查 |
-|---|---:|---:|---:|
-| 只奖励答案 | 88.51% | 33.85% | **0.00%** |
-| 同时奖励冲突句 | 84.32% | 68.32% | **5.43%** |
-| 同时奖励物理状态 | 90.68% | 70.65% | **40.84%** |
-
-![三种奖励在完整开发集上的比较](reports/closeout/b/post_fix_comparison.png)
-
-只奖励答案时，答案已经能做对近九成，完整解释却没有通过；奖励冲突定位后，冲突分数明显提高，但状态仍是短板；继续奖励状态才带来较大的完整通过率提升。这次完整解释奖励的答案正确率也最高，因此当前证据不支持“改善解释一定牺牲答案准确率”。这些是每种奖励一次复跑的结果，尚不是修复后的三次重复验证。[新旧分表](reports/closeout/b/post_fix_comparison.csv)
-
-**C：先学会解释之后，并没有全部忘掉。** 三次独立 SFT 的 V 为 53.26%、51.71%、52.64%，平均 **52.54%**。SFT 使用 429 对带完整解释标注的训练故事，两种顺序共 858 条，固定训练三轮；它使用了额外的解释监督。
-
-接着只奖励答案，每条运行自己的第 0 步与第 200 步对比如下：
-
-| 运行 | 继续训练前 V | 继续训练后 V | 独立加载最终模型再评测 V |
-|---|---:|---:|---:|
-| 第一次 | 53.26% | 50.78% | 50.62% |
-| 第二次 | 51.55% | 45.65% | 45.50% |
-| 第三次 | 52.33% | 44.88% | 44.72% |
-
-同一评测入口的平均 V 从 **52.38% 降到 47.10%**，下降 5.28 个百分点。独立加载三个导出模型后，V 与各自在线末尾均只差 1/644，确认最终模型仍具有相当一部分解释能力。这些继续训练包含通信修复前阶段，不能把全部分数变化归因于答案奖励；独立加载复查确认的是最终模型能力。继续训练也使用以对应 SFT 模型为参考的 KL 约束。[C 的三层证据与配置核对](reports/closeout/c/report_zh.txt)
-
-### 二、逐条审阅：解释错误在哪里，分数会漏掉什么
-
-**A：训练过程和错误案例。** 历史 25 条训练轨迹的 225 个验证文件，共 144,900 条输出已经分析；修复后的三条轨迹另有 27 个验证文件、17,388 条输出，单独生成曲线。
-
-修复后的答案奖励模型，A 从 **50.47% 升到 88.51%**，V 从 **1.40% 降到 0%**。因为起点解释能力就很弱，这条曲线主要说明“学会选答案，并没有顺带学会解释”；C 的高起点实验则用于观察已经学会的解释能保留多少。
-
-这条答案奖励运行的最终 644 条输出全部选择“湿润程度”属性，其中 643 条状态值固定成无意义的 `w → f`，实体名仍随题目变化。这是状态字段退化的直接例子；不能把它说成 643 条完整解释逐字相同。[真实前后输出](reports/closeout/a/current/before_after_cases.txt)
-
-![修复后三种奖励的训练过程](reports/closeout/a/current/learning_curves.png)
-
-120 条审阅样本来自历史 pilot 的不同方法、阶段和错误类别，每条都留下故事、模型原文和审阅理由。几个容易理解的例子：
-
-| 例子 | 模型给出的内容 | 审阅发现 |
-|---|---|---|
-| 打印机墨水已耗尽，后面却打印彩色图片 | 答案选对，但状态写的是 Mary 的穿着和湿润程度 | 解释对象完全无关；选对答案不代表知道冲突原因 |
-| 盒子已被扔掉，后面却又撕这个盒子 | `box: functional → functional` | 项目评分通过，但“两边都可用”没有解释矛盾 |
-| 烤箱停电，后面却烤蛋糕 | `oven: turned off → turned on` | 有解释意义，但金标要求 `power`，使用 `running` 属性未通过严格匹配 |
-
-在这 120 条分层样本中，15 条通过项目 V；其中 8 条的状态解释在助手审阅中被认为没有解释矛盾。另外有 1 条语义替代表达被严格匹配拒绝。**这些样本不是随机抽样，不能把频数当作全开发集错误率，也不能当作新模型的语义通过率。** [逐条审阅表](reports/closeout/a/assistant_review.tsv) · [审阅总结](reports/closeout/a/assistant_review_report_zh.txt)
-
-评分局限没有改变本次奖励排序：在至少有一组明确矛盾状态标注的 214 对故事上，三种奖励最终 V 分别为 **0%、4.21%、43.93%**。当前这三个最终模型在该子集中的 V 通过项，其实际选择的句对也都有明确矛盾状态；完整子集和所选句对来源计数保留在[附表](reports/closeout/a/current/final_by_subset.csv)。
-
-**D：故事和标注的语义检查。** 360 对故事均已审读：100 原题、100 改写、100 插入无关事件、60 新编情境。100 个原题来源中有 **37 个建议进一步讨论**：32 个涉及合理性或指代歧义，3 个涉及状态标注，2 个涉及部分冲突句对。例如，“把衣物放进未通电的烘干机”并不要求机器正在运转。这里的“建议讨论”不等于确认官方标签错误，TRIP 也包含日常用途和隐含状态持续的约定。
-
-这些疑点随来源传播到改写与干扰版本，共涉及 111 对。未发现这次改写或无关句插入另行引入的语义改变。原冻结故事、原标签和真人审阅表均保留；额外对所有模型使用同一份排除列表做敏感性分析。[360 对审阅记录](reports/closeout/d/assistant_review.tsv) · [具体理由](reports/closeout/d/review_report_zh.txt)
-
-### 三、补充评测与归档：文字变化能应对，新情境仍困难
-
-本次为修复后的三个模型各补做 720 个输入的 D 评测。连同原计划 16 个模型，共 **19 个模型、13,680 条预测**，全部通过题目覆盖、双顺序、哈希、原始文本重新解析和评分检查。
-
-下表是新增三个模型的 V，每种奖励各一次训练；每列单独计算，不把不同题型混成一个总分。
-
-| 奖励方式 | 原题（200 输入） | 改写（200） | 加无关事件（200） | 新后续情节（120） |
+| Method | $A$ (%) | $C$ (%) | $V$ (%) | Avg. (%) |
 |---|---:|---:|---:|---:|
-| 只奖励答案 | 0.00% | 0.00% | 0.00% | 0.00% |
-| 再奖励冲突 | 7.00% | 5.50% | 7.00% | 0.83% |
-| 再奖励状态 | **36.00%** | **38.00%** | **34.00%** | **19.17%** |
+| Base (zero-shot) | 50.14 | 17.09 | 1.28 | 22.84 |
+| Base (4-shot) | 50.00 | 26.64 | 2.71 | 26.45 |
+| Qwen3.5-9B (zero-shot) | 68.66 | 51.00 | 19.37 | 46.34 |
+| Base + Answer RL | 86.09 ± 4.85 | 20.13 ± 15.74 | 0.00 ± 0.00 | 35.41 ± 3.96 |
+| Base + Answer + Conflict RL | 80.15 ± 5.67 | 61.16 ± 6.17 | 2.42 ± 3.83 | 47.91 ± 4.94 |
+| Base + Full Explanation RL | 68.38 ± 19.05 | 48.43 ± 21.26 | 21.70 ± 13.74 | 46.17 ± 17.92 |
+| SFT | 89.89 ± 0.93 | 73.22 ± 0.28 | 50.09 ± 1.57 | 71.07 ± 0.71 |
+| SFT + Answer RL | 88.41 ± 4.49 | 71.13 ± 3.53 | 47.53 ± 1.58 | 69.03 ± 3.03 |
+| SFT + Answer + Conflict RL | 90.46 ± 2.43 | 75.45 ± 2.92 | 47.96 ± 2.32 | 71.29 ± 2.34 |
+| SFT + Full Explanation RL | 89.46 ± 3.77 | 75.83 ± 4.27 | 50.33 ± 2.10 | 71.87 ± 3.28 |
 
-![故事变化与排除歧义题后的对照](reports/closeout/d/ipc_fixed_challenge_v.png)
+Trained conditions report mean ± sample SD across 3 seeds (`step 200` for RL, `epoch 3` for SFT).
 
-排除 32 个合理性歧义来源后，完整解释奖励的原题、改写、干扰 V 为 **38.24%、41.18%、35.29%**，相对其他两种奖励的改善方向保持。此时每类保留 68 对故事、136 个输入；60 对新情境没有被排除。排除全部 37 个标记来源的结果也已附上，主表仍保留全量原标签。[敏感性分析](reports/closeout/d/sensitivity_comparison.csv)
+---
 
-新情境有 30 组，每组改变后续事件，让合理故事随之变化。完整解释奖励模型在**同一展示顺序下两个情境都完整通过**的比例仅为 **6.67%**（4/60 个“情境组×展示顺序”单位）。所以现在可以说：解释奖励的改善能应对部分文字变化，但对新的状态要求仍不稳定。新编题的冲突位置固定为第 2、4 句，不能用它声称模型学会了新的冲突位置定位。[完整 D 结果](reports/closeout/d/results_report_zh.txt)
+## Repository Structure
 
-本次同步包括以上报告、曲线、逐条审阅、开发集最终预测、19 组 D 预测，以及分析脚本。原三次重复结果保留在 `reports/formal/` 和 `reports/challenge/`；修复后的单次结果在 `reports/closeout/` 和 `reports/challenge_clean/`。[全部文件索引](reports/README.md) · [快照来源与哈希](reports/snapshot.json)
-
-## 第一次使用
-
-仓库是私有的，需要先接受成员邀请，再克隆：
-
-```bash
-git clone git@github.com:gaoshiping/cse595-trip-rl.git
-cd cse595-trip-rl
+```text
+├── data/
+│   └── challenge/                   # Frozen 360-pair edited-story benchmark & templates
+├── experiments/                     # Protocol configs, few-shot prompts, and reward grids
+├── final_paper/                     # Compiled PDF (main.pdf) and ACL LaTeX sources
+├── results/
+│   ├── final/
+│   │   ├── evaluations/             # Saved Dev (644) & Test (702) predictions for all runs
+│   │   └── challenge_eval/          # Edited-story predictions for Base & Base + RL runs
+│   ├── paper_expansion/
+│   │   ├── baselines/               # 4-shot and Qwen3.5-9B Dev & Test predictions
+│   │   ├── challenge/               # Edited-story predictions for SFT & SFT + RL runs
+│   │   ├── judge*_verdicts.jsonl    # GPT-OSS-120B verdicts on all V-passing outputs
+│   │   └── training_trajectories.csv# Dev trajectories recorded every 25 GRPO updates
+│   ├── challenge_review/            # Item-level review flags & sensitivity masks (Appendix B)
+│   ├── reward_weights/              # Saved-rollout reward reweighting audit (Appendix E)
+│   ├── select/evaluations/          # Supplementary: Dev-selected RL checkpoint evaluations
+│   └── sweep/evaluations/           # Supplementary: 10/25/50% SFT data-fraction evaluations
+├── scripts/
+│   ├── download_data.py             # Download & SHA-256 verify original TRIP dataset
+│   ├── trip_data.py                 # Load TRIP Cloze splits and extract gold state records
+│   ├── trip_common.py               # Prompt templates, JSON parser, and A/C/V scorer
+│   ├── verl_reward_trip.py          # GRPO reward functions (answer, answer_conflict, tiered)
+│   ├── weighted_reward_trip.py      # Parameterized reward for coefficient sensitivity
+│   ├── prep_rl_data.py              # Build verl parquet files (1,598 train / 644 dev prompts)
+│   ├── prep_sft_data.py             # Build 858 response-masked SFT examples from 429 pairs
+│   ├── run_sft.py                   # Response-only SFT trainer (bfloat16, frozen vision tower)
+│   ├── run_sft_formal.sh            # SFT wrapper with retry handling & Dev evaluation
+│   ├── run_grpo.sh                  # Core verl GRPO launcher
+│   ├── run_formal_rl.sh             # Matched 200-step GRPO launcher + FSDP->HF export
+│   ├── run_eval.py                  # Standalone vLLM / HF greedy evaluator for Dev & Test
+│   ├── run_expansion_baseline.py    # 4-shot and Qwen3.5-9B baseline evaluator
+│   ├── build_challenge.py           # Deterministic builder for the 360 edited story pairs
+│   ├── validate_challenge.py        # Provenance and oracle/constant-guess checks for challenge set
+│   ├── eval_challenge.py            # Evaluator for the 720-input edited-story benchmark
+│   ├── judge_final_outputs.py       # Method-blind LLM judge runner
+│   ├── audit_weight_signals.py      # Reweight saved GRPO rollouts across 7 coefficient sets
+│   ├── reproduce_paper.py           # Recompute all paper tables & figures from saved outputs (CPU)
+│   ├── run_select_rl.py             # Supplementary: SFT + RL with Dev checkpoint selection
+│   ├── run_sft_sweep.py             # Supplementary: SFT data-fraction sweep (10/25/50%) + RL
+│   ├── patches/                     # Qwen3.5 / verl 0.9 compatibility & Ray ZMQ IPC isolation
+│   └── test_*.py                    # Unit tests for rewards, SFT masking, IPC isolation, challenge
+├── requirements.txt                 # Lightweight CPU dependencies for data prep & reproduction
+└── environment-tested.txt           # Tested GPU package versions (PyTorch, vLLM, verl, Ray)
 ```
 
-只读代码、报告和已有预测不需要 GPU。D 的数据完整性检查只需要 Python 标准库：
+---
 
-```bash
-python scripts/eval_challenge.py --model Qwen/Qwen3.5-2B --name check --dry_run
-```
+## Quick Start: Reproducing All Paper Tables & Figures (CPU Only)
 
-正常输出包含 `pairs: 360`、`prompts: 720`、`partial: false`，不会运行模型。需要分析或准备训练数据时，在自己的 Python 3.12 环境安装 CPU 依赖：
+No GPU is required to verify the dataset, run the unit tests, re-score every saved prediction from raw model text, and regenerate all LaTeX tables and PDF figures in `final_paper/`.
+
+### 1. Install CPU dependencies and download TRIP
+
+Requires Python 3.10+ (tested with Python 3.12):
 
 ```bash
 python -m pip install -r requirements.txt
 python scripts/download_data.py
-python scripts/validate_challenge.py
 ```
 
-原始 TRIP 文件约 39 MB，下载器会核对哈希。GPU 环境见[环境说明](docs/SETUP.md)；数据来源见[数据说明](docs/DATA.md)。
+`download_data.py` fetches `www_2s_new.json` (~39 MB) from the official TRIP repository (`sled-group/Verifiable-Coherent-NLU`) and verifies its SHA-256 digest (`de385806...ddb297b`).
 
-## 代码在哪里
+### 2. Run integrity checks and unit tests
 
-```text
-scripts/trip_data.py           原始 TRIP 标注读取
-scripts/trip_common.py         提示词、解析、A/C/V 评分
-scripts/verl_reward_trip.py    三种主要奖励
-scripts/run_formal_rl.sh       B 的统一训练入口，也用于 C 的继续训练
-scripts/run_sft_formal.sh      C 的监督学习与开发集评测
-scripts/eval_challenge.py      D 的单模型评测
-scripts/analyze_*.py           训练过程、保留情况与故事变化分析
-scripts/audit_result_integrity.py  已保存结果的配置与评分复核
-data/challenge/                冻结的 D 数据及原真人审阅表
-experiments/                   参数与实验命令清单
-docs/                         四项任务的运行说明
-reports/                      可直接阅读的结果、图表和逐条审阅
+```bash
+python scripts/validate_challenge.py --out /tmp/challenge_validation.json
+PYTHONPATH=.:scripts python -m unittest \
+  scripts/test_formal_rewards.py scripts/test_ipc_namespace.py \
+  scripts/test_challenge_portability.py scripts/test_challenge_recovery.py \
+  scripts/test_sft_retry.py
 ```
 
-[实验说明](docs/EXPERIMENTS.md)解释统一设置和评分细节。模型权重、完整中间训练输出与本机环境不放入 Git；需要重新生成历史分析时，应使用相应的原实验目录。
+### 3. Recompute all paper tables and figures from saved predictions
 
-## 小组协作
+```bash
+python scripts/reproduce_paper.py
+```
 
-每位同学用自己的分支，例如 `git switch -c d/challenge-analysis`。新实验使用独立名称，准备共享的图、表和案例放到 `reports/` 的新子目录，写清数据版本和模型。
+`reproduce_paper.py` loads all 22 trained/base endpoints, the 4-shot and 9B baselines, the 22 edited-story evaluations, and the 4,798 LLM judge verdicts, verifies every stored prediction hash and raw-text score, and regenerates the `.tex` tables and `.pdf` plots in `final_paper/frozen/` and `final_paper/generated/`.
 
-服务器上的相对路径只对同一文件系统、且有目录权限的人有效。GitHub 克隆适用于不同服务器；已有模型权重需要另行约定共享目录。
+To recompile the PDF afterward, run `pdflatex` + `bibtex` (or `tectonic main.tex`) inside `final_paper/`.
+
+---
+
+## Training and Evaluating From Scratch (GPU)
+
+### GPU Environment
+
+Full package versions used for our runs are listed in [`environment-tested.txt`](environment-tested.txt) (`Python 3.12`, `torch 2.13.0`, `transformers 5.15.1`, `vllm 0.28.0`, `verl 0.9.0`, `ray 2.58.0`, `flash-linear-attention 0.5.2`). Because `verl 0.9.0` predates an internal attribute rename in `transformers 5.15`'s Qwen3.5 modeling file and can collide on ZMQ weight-transfer sockets when multiple independent Ray jobs share a machine, `scripts/patches/sitecustomize.py` applies lightweight import hooks automatically whenever `scripts/patches` is on `PYTHONPATH` (handled by all training entrypoints).
+
+Activate your GPU environment and source `scripts/env.sh`:
+
+```bash
+source scripts/env.sh
+```
+
+### 1. Prepare RL and SFT Data
+
+```bash
+python scripts/download_data.py
+python scripts/prep_rl_data.py
+python scripts/prep_sft_data.py
+```
+
+- `prep_rl_data.py` writes `data/rl/train.parquet` (1,598 prompts = 799 pairs × 2 orders) and `data/rl/dev.parquet` (644 prompts = 322 pairs × 2 orders).
+- `prep_sft_data.py` filters the 799 training pairs for conflicts with explicit bilateral non-location state annotations (retaining 429 pairs = 858 prompts) and writes tokenized, prompt-masked targets to `data/sft/train.jsonl` and `data/sft/dev.jsonl`.
+
+### 2. RL From the Base Model (Section 5.2)
+
+Each standard RL run uses 2 GPUs (e.g., 2 × NVIDIA A40 48 GB), 200 GRPO updates, 32 prompts per update, 8 rollouts per prompt, learning rate `1e-6`, and KL coefficient `0.001`:
+
+```bash
+# Quick 2-step smoke check
+CUDA_VISIBLE_DEVICES=0,1 bash scripts/run_formal_rl.sh --exp smoke_check --mode answer --seed 1 --smoke
+
+# Full 200-step runs (modes: answer, answer_conflict, tiered; seeds: 1, 2, 3)
+for seed in 1 2 3; do
+  CUDA_VISIBLE_DEVICES=0,1 bash scripts/run_formal_rl.sh --exp base_answer_s${seed}   --mode answer          --seed ${seed}
+  CUDA_VISIBLE_DEVICES=0,1 bash scripts/run_formal_rl.sh --exp base_conflict_s${seed} --mode answer_conflict --seed ${seed}
+  CUDA_VISIBLE_DEVICES=0,1 bash scripts/run_formal_rl.sh --exp base_tiered_s${seed}   --mode tiered          --seed ${seed}
+done
+```
+
+At step 200, `run_formal_rl.sh` merges the FSDP shards into a standalone Hugging Face checkpoint at `checkpoints/<exp>/hf_step200`.
+
+### 3. Supervised Explanation Training and RL After SFT (Section 5.3)
+
+SFT runs on 1 GPU for 3 epochs (162 updates, batch size 1 × grad accum 16, learning rate `2e-5`, vision parameters frozen):
+
+```bash
+for seed in 1 2 3; do
+  CUDA_VISIBLE_DEVICES=0 bash scripts/run_sft_formal.sh supp_sft_s${seed} --seed ${seed} --epochs 3 --lr 2e-5
+done
+```
+
+Continue from each SFT checkpoint (which also serves as the KL reference policy) under the three RL rewards:
+
+```bash
+for seed in 1 2 3; do
+  SFT_CKPT="$PWD/checkpoints/supp_sft_s${seed}/hf_model"
+  CUDA_VISIBLE_DEVICES=0,1 bash scripts/run_formal_rl.sh --exp supp_sft_answer_s${seed}   --mode answer          --seed ${seed} --model "$SFT_CKPT"
+  CUDA_VISIBLE_DEVICES=0,1 bash scripts/run_formal_rl.sh --exp supp_sft_conflict_s${seed} --mode answer_conflict --seed ${seed} --model "$SFT_CKPT"
+  CUDA_VISIBLE_DEVICES=0,1 bash scripts/run_formal_rl.sh --exp supp_sft_tiered_s${seed}   --mode tiered          --seed ${seed} --model "$SFT_CKPT"
+done
+```
+
+### 4. Evaluation (Dev, Test, Baselines, Edited Stories, and LLM Judge)
+
+```bash
+# Evaluate any checkpoint on TRIP Dev or Test (greedy, 512 max tokens, thinking disabled)
+python scripts/run_eval.py --model Qwen/Qwen3.5-2B --name base --split test --mode full --max_tokens 512 --out_dir results/final/evaluations
+python scripts/run_eval.py --model checkpoints/supp_sft_s1/hf_model --name supp_sft_s1 --split test --mode full --max_tokens 512 --out_dir results/final/evaluations
+
+# Evaluate 4-shot and Qwen3.5-9B zero-shot baselines
+python scripts/run_expansion_baseline.py --variant fewshot
+python scripts/run_expansion_baseline.py --variant larger
+
+# Evaluate on the 360-pair (720-input) edited-story challenge set
+python scripts/eval_challenge.py --model checkpoints/supp_sft_s1/hf_model --name supp_sft_s1 --out_dir results/paper_expansion/challenge
+
+# Optional: run method-blind LLM judge on V-passing outputs (requires an OpenAI-compatible endpoint)
+export JUDGE_API_URL="https://your-endpoint/v1"
+export JUDGE_API_KEY="your-api-key"
+python scripts/judge_final_outputs.py --calibrate
+python scripts/judge_final_outputs.py --batch judge --workers 8
+```
+
+---
+
+## Supplementary Post-Paper Scripts
+
+Two follow-up experiments explored after freezing the paper manuscript are also included:
+
+1. **Dev Checkpoint Selection for SFT + RL (`scripts/run_select_rl.py`)**  
+   Saves checkpoints every 50 GRPO updates (`50, 100, 150, 200`), selects the best step on Dev according to the metric targeted by each reward ($A$ for Answer RL, $C$ for Answer + Conflict RL, $V$ for Full Explanation RL), and evaluates the selected checkpoint on Dev and Test (saved outputs in `results/select/evaluations/`):
+   ```bash
+   python scripts/run_select_rl.py --method full --seed 1 --scratch-root ./scratch_sel --gpus 1 --offload --low-mem
+   ```
+
+2. **SFT Data-Fraction Sweep (`scripts/run_sft_sweep.py`)**  
+   Trains SFT on nested `10%`, `25%`, and `50%` story-pair subsets of the 858 SFT examples, followed by 200 updates of Full Explanation RL (saved SFT subset evaluations in `results/sweep/evaluations/`):
+   ```bash
+   python scripts/run_sft_sweep.py --frac 25 --seed 1 --scratch-root ./scratch_sel --gpus 1 --offload --low-mem
+   ```
+
+---
+
+## Division of Work
+
+- **Annie Huang**: Training-dynamics analysis, learning curves, error breakdown, and LLM output review.
+- **Chengxuan Chen**: Reward design, three-reward GRPO comparisons, and main results tables.
+- **Harry Jieliang Liuson**: SFT data construction and training, SFT + RL continuation runs, and paired transition analysis.
+- **Shiping Gao**: Edited-story challenge benchmark construction, evaluation, and sensitivity analysis.

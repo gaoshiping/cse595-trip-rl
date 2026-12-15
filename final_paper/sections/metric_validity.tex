@@ -1,0 +1,14 @@
+\subsection{Checking full-explanation accuracy}
+\label{sec:ab-state-audit}
+$V$ is computed by matching TRIP annotations. We check it in three ways: an LLM judge reads every Test output that passes $V$, we compare fully and partially annotated stories, and we remove edited stories whose annotations an LLM review flagged.
+
+\paragraph{An LLM judge.}
+We used GPT-OSS-120B \citep{openai2025gptoss} to review all 4,798 Test outputs that pass $V$, from the ten models in Table~\ref{tab:final-test}. The judge received both ordered stories and the candidate explanation, with method names, rewards, gold labels, and automatic scores withheld. It checked the plausible choice, whether the cited sentences establish a conflict, and whether the entity and state values explain that conflict; all three must pass. The judge rejects 1,429 of the 4,798 outputs. For the four SFT methods it accepts 68.9--72.3\% of the outputs that pass $V$, and SFT has the most outputs that both $V$ and the judge accept (36.2\% of all inputs; Table~\ref{tab:semantic-review}).
+\input{frozen/judge.tex}
+
+\paragraph{Fully and partially annotated stories.}
+\input{frozen/subsets.tex}
+On Test, 502 inputs are fully annotated and 200 partially annotated (Section~\ref{sec:ab-metrics}). SFT and the two RL models that leave the state unscored pass $V$ on 61.0--64.7\% of fully annotated inputs and 12.7--13.7\% of partially annotated ones (Table~\ref{tab:expanded-subsets}). SFT + Full Explanation RL passes 55.2\% and 38.2\%: it trades correct explanations on fully annotated stories for passes on partially annotated ones, while its total $V$ stays at the SFT level. The judge accepts 74.7\% of its passes on fully annotated stories but only 47.6\% on partially annotated ones, against 65.4\% for SFT on partially annotated stories.
+
+\paragraph{Flagged edited stories.}
+\input{frozen/validity_flagged.tex}

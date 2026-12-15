@@ -1,0 +1,16 @@
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\resizebox{0.93\linewidth}{!}{\begin{tabular}{lrrrr}\toprule
+Reward after SFT & Seed & Lost & Gained & Still correct (\%) \\\midrule
+Answer & 1 & 55 & 40 & 84.7 \\
+Answer & 2 & 74 & 57 & 78.2 \\
+Answer & 3 & 49 & 27 & 86.3 \\
+\midrule
+Answer + Conflict & 1 & 59 & 51 & 83.6 \\
+Answer + Conflict & 2 & 69 & 49 & 79.6 \\
+Answer + Conflict & 3 & 66 & 49 & 81.5 \\
+\midrule
+Full Explanation & 1 & 89 & 100 & 75.2 \\
+Full Explanation & 2 & 73 & 76 & 78.5 \\
+Full Explanation & 3 & 97 & 88 & 72.8 \\
+\bottomrule\end{tabular}}
+\caption{Input-by-input comparison with the SFT checkpoint each run starts from (Test, 702 inputs per seed). Lost: inputs SFT explains correctly ($V=1$) but the RL model does not; Gained: the reverse. Still correct: share of the correct explanations of SFT that remain correct after RL.}\label{tab:main-transitions}\end{table}

@@ -1,0 +1,23 @@
+{
+  "name": "sel_sft_answer_s2_best",
+  "model": "/tmp/shiping_595/595nlp_final/checkpoints/sel_sft_answer_s2/hf_step200",
+  "mode": "full",
+  "split": "test",
+  "thinking": false,
+  "n": 702,
+  "seconds": 7.3,
+  "accuracy": 0.9131054131054132,
+  "consistency": 0.7492877492877493,
+  "verif_lenient": 0.5740740740740741,
+  "verif_strict": 0.5,
+  "parse_fail": 0.0,
+  "truncated": 0.0,
+  "mean_tokens": 49.497150997150996,
+  "mean_think_chars": 0.0,
+  "frac_pred_A": 0.47293447293447294,
+  "pair_acc_both_orders": 0.8575498575498576,
+  "best_step": 200,
+  "selection_metric": "accuracy",
+  "predictions_sha256": "d5c08385e1a05d25ac14b80aecbb6346faf0e72dfd6ee11f18b6f9e64403af7d",
+  "completed_at_utc": "2026-12-03T19:38:56.635967+00:00"
+}

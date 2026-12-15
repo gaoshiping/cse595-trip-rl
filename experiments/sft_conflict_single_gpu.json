@@ -1,0 +1,106 @@
+{
+  "created_at": "2026-12-01T22:37:08.579934+00:00",
+  "models": [
+    {
+      "run": "exp_sft_conflict_s1",
+      "method": "sft_conflict",
+      "seed": 1,
+      "initial_model": "checkpoints/supp_sft_s1/hf_model",
+      "model": "checkpoints/exp_sft_conflict_s1/hf_step200",
+      "weights": [
+        1.0,
+        0.1,
+        0.5,
+        0.0
+      ],
+      "kl": 0.001,
+      "steps": 200,
+      "replaces": "supp_sft_conflict_s1",
+      "gpus": 1
+    },
+    {
+      "run": "exp_sft_conflict_s2",
+      "method": "sft_conflict",
+      "seed": 2,
+      "initial_model": "checkpoints/supp_sft_s2/hf_model",
+      "model": "checkpoints/exp_sft_conflict_s2/hf_step200",
+      "weights": [
+        1.0,
+        0.1,
+        0.5,
+        0.0
+      ],
+      "kl": 0.001,
+      "steps": 200,
+      "replaces": "supp_sft_conflict_s2",
+      "gpus": 1
+    },
+    {
+      "run": "exp_sft_conflict_s3",
+      "method": "sft_conflict",
+      "seed": 3,
+      "initial_model": "checkpoints/supp_sft_s3/hf_model",
+      "model": "checkpoints/exp_sft_conflict_s3/hf_step200",
+      "weights": [
+        1.0,
+        0.1,
+        0.5,
+        0.0
+      ],
+      "kl": 0.001,
+      "steps": 200,
+      "replaces": "supp_sft_conflict_s3",
+      "gpus": 1
+    }
+  ],
+  "prior_test_results_already_seen": true,
+  "purpose": "Only SFT + Answer + Conflict RL, three seeds, scheduled one GPU per seed on rldl18/rldl11.",
+  "parent_weight_protocol_sha256": "601d01ce19c02b07e29cf7e3ed153986c742a84f3dfc167c3b2f4bd0edd72ce1",
+  "recovery_reason": {
+    "supp_sft_answer_s3": "non-finite gradient/loss at updates 75-200",
+    "supp_sft_conflict_s1": "non-finite gradient/loss at updates 18-117; host reboot interrupted run"
+  },
+  "runtime_overrides": [
+    "actor_rollout_ref.actor.fsdp_config.param_offload=true",
+    "actor_rollout_ref.actor.fsdp_config.optimizer_offload=true",
+    "actor_rollout_ref.actor.ppo_max_token_len_per_gpu=2048",
+    "actor_rollout_ref.rollout.log_prob_max_token_len_per_gpu=2048",
+    "actor_rollout_ref.rollout.gpu_memory_utilization=0.20",
+    "actor_rollout_ref.rollout.max_num_seqs=64",
+    "actor_rollout_ref.rollout.max_num_batched_tokens=4096",
+    "actor_rollout_ref.ref.fsdp_config.param_offload=true",
+    "actor_rollout_ref.ref.log_prob_max_token_len_per_gpu=2048"
+  ],
+  "runtime_rationale": "Single-GPU execution uses any idle card. Keep global prompt batch 32, 8 responses per prompt, optimization minibatch 16, learning rate 1e-6, KL 0.001, and 200 updates; offload parameters and optimizer to CPU.",
+  "frozen_source_hashes": {
+    "scripts/run_additional_rl.py": "404413418efa4427c79df554adde6a5e9d6c01cb2fc73aaf5fc2b95ec28c8765",
+    "scripts/weighted_reward_trip.py": "462d1b10adb51296441b5491502353d10376440ec5edb0b9c836413ca976247a",
+    "scripts/verl_reward_trip.py": "53c5eb9ff1667a96778c6d4819259c3dc862e84d77f3fc67b80e7b29dcc4f0f4",
+    "scripts/trip_common.py": "eeefe63183cd4b2d2578271bb317676af224ac142da0705faf9440da5238aa3e",
+    "scripts/trip_data.py": "766f12be8ba5ddbe844c55b5a10ccba661c3d2631e8ced23f5fe004a9080898d",
+    "scripts/run_final_eval.py": "f7fb659a683fa11aecd4dee2eac8e4d974f8d70680fa3a1dc1d86d5cc70c5530",
+    "scripts/run_eval.py": "62c13d27432c8be476e378023128a0d5db1d077701c2abd5c46042bae7cdf837",
+    "scripts/patches/sitecustomize.py": "f07683cfa7ad810aab60af386a8baa7f0d58774f9ba432d39ba2c50728943dfc",
+    "scripts/patches/ipc_namespace.py": "9aae3560bdff9d4858af039c4b4fa49523e62477d36a336f15b4948c2d943034",
+    "data/rl/train.parquet": "da9d44b6faec89a6a50aa806c165c35999d5da171ce015bda3d10f0d8e8b1faa",
+    "data/rl/dev.parquet": "b821c7ef38459746902ca6ae23d5717170d0c0b0bf2d33c29baf287857f2e664",
+    "scripts/run_scoped_rl.py": "cbfb552592bfdd453bfa3261a19c2dbd53844ad6f7e309f572650125c0c87d45",
+    "scripts/final_scratch.py": "2b7bc886ef50ac937c80cacec8fbcafdcfe95e00b2ce862d555a511daaf99fd9"
+  },
+  "test_requires_training_markers": [],
+  "execution_parent_sha256": "e03585066443a3476f297a6fcfa2e560d00d7d7ea4b02a377a1d95f808246405",
+  "execution_revision": "v2: reduce decode concurrency to 128; v1 could not initialize its 256-entry Mamba cache at 0.35 memory fraction",
+  "parent_training_protocol": {
+    "path": "experiments/paper_expansion_training_v2.json",
+    "sha256": "ee8abd48b26d5385add20cfcba4a67864a1173747a3b6947f2e400d3f29390b3"
+  },
+  "runtime_change_reason": "SFT + Answer + Conflict RL initialization exhausted AMD VRAM before any training update. Reduce rollout memory and offload the reference parameters; retain initialization, reward, optimizer, batch size, seeds and update count.",
+  "evaluation": {
+    "backend": "vllm",
+    "tp": 1,
+    "greedy": true,
+    "thinking": false,
+    "max_tokens": 512,
+    "max_model_len": 16384
+  }
+}

@@ -170,6 +170,25 @@ def compare_predictions(before, after):
     return row, pair_ids, paired_differences
 
 
+def fixed_pair_state_comparison(before, after):
+    """Hold inputs, correct answers and selected gold conflict pairs fixed."""
+    if before.keys() != after.keys():
+        raise ValueError('Before and after input identities differ')
+    selected = []
+    for key in before:
+        if not (before[key]['consistency'] and after[key]['consistency']):
+            continue
+        pairs = []
+        for endpoint in (before[key], after[key]):
+            pred = extract_json(split_thinking(endpoint['raw'])[1])
+            pairs.append(tuple(int(pred['conflict'][k]) for k in (0, 1)))
+        if pairs[0] == pairs[1]:
+            selected.append(key)
+    return dict(same_correct_pair_n=len(selected),
+                same_correct_pair_V_before=sum(before[k]['verif_strict'] for k in selected),
+                same_correct_pair_V_after=sum(after[k]['verif_strict'] for k in selected))
+
+
 def bootstrap_changes(seed_differences, samples=2000, seed=595):
     """Sample story pairs jointly across metrics and fixed trained seeds."""
     if samples < 1:
@@ -198,6 +217,7 @@ def collect_split(split, run_names, evaluation_dir, context, bootstrap_samples, 
             rows.append({'seed': seed, 'run': continuation, 'split': split, 'status': 'pending'})
             continue
         changes, pair_ids, differences = compare_predictions(before, after)
+        changes.update(fixed_pair_state_comparison(before, after))
         if common_pairs is not None and pair_ids != common_pairs:
             raise ValueError('The three seeds have different story sets')
         common_pairs = pair_ids
@@ -270,6 +290,25 @@ def latex_table(summaries):
     return '\n'.join(lines) + '\n'
 
 
+def transition_table(rows, split):
+    if len(rows) != 3 or {r['seed'] for r in rows} != {1, 2, 3} or any(r['status'] != 'complete' for r in rows):
+        return r'\emph{Paired transitions await all three seeds.}' + '\n'
+    lines = [r'\begin{table}[t]', r'\centering\small', r'\begin{tabular}{rrrrr}', r'\toprule',
+             r'Seed & Initial $V$ & Lost & Gained & Retention (\%)\\', r'\midrule']
+    for r in sorted(rows, key=lambda r: r['seed']):
+        initial = round(r['verif_strict_before'] * r['n'])
+        lost, gained = r['verif_strict_lost'], r['verif_strict_gained']
+        retained = r['verif_strict_retained_given_correct']
+        rate = f'{100*retained:.1f}' if retained is not None else '--'
+        lines.append(f"{r['seed']} & {initial} & {lost} & {gained} & {rate}" + r' \\')
+    lines += [r'\bottomrule\end{tabular}',
+              r'\caption{Paired SFT-to-RL transitions on ' + str(rows[0]['n']) + f' {split} inputs per seed. '
+              r'Initial $V$, Lost and Gained are output counts. Retention is the fraction of initial $V$ successes '
+              r'that still pass after continuation; newly gained successes are excluded from its numerator.}'
+              r'\label{tab:c-transitions-' + split + '}', r'\end{table}']
+    return '\n'.join(lines) + '\n'
+
+
 def plot_training(out, rows):
     if any(not {0, 200}.issubset({row['step'] for row in rows if row['seed'] == seed}) for seed in (1, 2, 3)):
         return False
@@ -324,11 +363,13 @@ def main(argv=None):
                                       args.bootstrap_samples, args.bootstrap_seed)
         summaries[split] = summary
         write_csv(args.out / f'{split}_retention.csv', rows)
+        (args.out / f'c_transitions_{split}.tex').write_text(transition_table(rows, split))
     if args.include_test and 'test' not in contexts:
         summaries['test'] = {'split': 'test', 'complete_seeds': 0, 'required_seeds': 3,
                              'status': 'pending', 'reason': 'No final test evaluations exist; test annotations not loaded'}
         write_csv(args.out / 'test_retention.csv', [{'seed': seed, 'run': run, 'split': 'test', 'status': 'pending'}
                                                   for seed, run in sorted(run_names.items())])
+        (args.out / 'c_transitions_test.tex').write_text(r'\emph{Paired transitions await all three seeds.}' + '\n')
     curves, curve_issues = collect_training_curves(run_names, contexts['dev'])
     write_csv(args.out / 'training_curves_dev.csv', curves)
     table = latex_table(summaries)

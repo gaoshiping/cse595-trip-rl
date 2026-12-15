@@ -1,0 +1,10 @@
+\begin{table*}[t]\centering\small
+\resizebox{0.93\linewidth}{!}{\begin{tabular}{lrrr}\toprule
+Comparison & $\Delta A$ [95\% CI] & $\Delta C$ [95\% CI] & $\Delta V$ [95\% CI] \\\midrule
+Answer RL $-$ SFT & -1.47 [-2.80, -0.14] & -2.09 [-3.94, -0.24] & -2.56 [-4.46, -0.66] \\
+Answer + Conflict RL $-$ SFT & +0.57 [-0.81, +1.95] & +2.23 [+0.00, +4.27] & -2.14 [-4.65, +0.24] \\
+Full Explanation RL $-$ SFT & -0.43 [-1.80, +1.04] & +2.61 [+0.33, +4.99] & +0.24 [-3.14, +3.80] \\
+Full Explanation RL $-$ Answer RL & +1.04 [-0.19, +2.33] & +4.70 [+2.47, +7.08] & +2.80 [-0.57, +6.36] \\
+Full Explanation RL $-$ Answer + Conflict RL & -1.00 [-2.14, +0.19] & +0.38 [-1.42, +2.33] & +2.37 [-1.28, +6.13] \\
+\bottomrule\end{tabular}}
+\caption{Paired Test contrasts between the RL runs after SFT, in percentage points. Differences average the three same-seed comparisons; 95\% intervals use 2,000 bootstrap resamples of story pairs, keeping both story orders of a pair together.}\label{tab:rerun-contrasts}\end{table*}
