@@ -9,6 +9,6 @@ Using Qwen3.5-2B \citep{qwen2026model}, we compare three GRPO rewards that score
 
 Rewarding only the answer improves the choice and removes the explanation. Test choice accuracy rises from 50.14\% to 86.09\%, but full-explanation accuracy $V$, which also requires the correct conflict sentences and physical state, falls to zero in all three seeds. Adding a conflict reward raises conflict accuracy from 20.13\% to 61.16\%, and rewarding states raises $V$ to 21.70\%.
 
-After SFT, only the reward that scores the state keeps the state. Answer RL and Answer + Conflict RL lower Test $V$ by 2.56 and 2.14 points, while Full Explanation RL keeps it at the SFT level (50.33\% versus 50.09\%) and obtains the highest average $(A+C+V)/3$ of the four SFT methods, 71.87\% on Test. Its nearly unchanged $V$ conceals substantial losses and gains on individual examples.
+After SFT, only the reward that scores the state keeps the state. Answer RL and Answer + Conflict RL lower Test $V$ by 2.56 and 2.14 points, while Full Explanation RL keeps it at the SFT level (50.33\% versus 50.09\%) and obtains the highest average $(A+C+V)/3$ of the four SFT methods, 71.87\% on Test. Its nearly unchanged $V$ conceals substantial losses and gains on individual examples. The correct states come from SFT: with a tenth of the SFT data, Full Explanation RL still raises choice accuracy to 84.43\%, but $V$ only to 27.54\%.
 
 \input{frozen/intro_story_change.tex}

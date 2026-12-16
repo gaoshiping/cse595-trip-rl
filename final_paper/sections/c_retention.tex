@@ -26,5 +26,27 @@ The losses come from the state record. Both rewards that score the conflict pair
 \label{fig:current-retention}\end{figure}
 Under all three rewards, Dev $V$ stays within a few points of its starting value (Figure~\ref{fig:current-retention}). Full Explanation RL loses $V$ during the first 50 updates and recovers it, while Answer RL and Answer + Conflict RL drift downward after an early peak.
 
+\paragraph{Less SFT data.}
+\begin{table}[t]
+\centering
+\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Model & A & C & V \\\midrule
+Base & 50.14 & 17.09 & 1.28 \\
+\ + Full RL & $68.38 \pm 19.05$ & $48.43 \pm 21.26$ & $21.70 \pm 13.74$ \\\midrule
+SFT 10\% & $49.67 \pm 0.46$ & $25.59 \pm 2.23$ & $9.31 \pm 1.43$ \\
+\ + Full RL & $84.43 \pm 0.30$ & $59.40 \pm 3.36$ & $27.54 \pm 3.16$ \\\midrule
+SFT 25\% & $52.85 \pm 4.81$ & $34.90 \pm 2.99$ & $18.38 \pm 0.62$ \\
+\ + Full RL & $81.43 \pm 6.42$ & $64.43 \pm 7.48$ & $35.99 \pm 6.34$ \\\midrule
+SFT 50\% & $84.81 \pm 3.58$ & $67.19 \pm 1.09$ & $44.68 \pm 0.81$ \\
+\ + Full RL & $86.70 \pm 6.13$ & $69.94 \pm 5.10$ & $45.06 \pm 3.42$ \\\midrule
+SFT 100\% & $89.89 \pm 0.93$ & $73.22 \pm 0.28$ & $50.09 \pm 1.57$ \\
+\ + Full RL & $89.46 \pm 3.77$ & $75.83 \pm 4.27$ & $50.33 \pm 2.10$ \\
+\bottomrule\end{tabular}
+\caption{Test results with less SFT data (\%, mean $\pm$ SD over three seeds). SFT $k$\% trains on $k$\% of the 429 SFT story pairs. Full RL is Full Explanation RL. The Base and SFT 100\% rows repeat Table~\ref{tab:final-test}.}
+\label{tab:sft-size}
+\end{table}
+Table~\ref{tab:sft-size} repeats SFT and Full Explanation RL with less SFT data. With 10\% or 25\% of the SFT pairs, SFT stays near chance on $A$, and three of its six models answer with the same letter on almost every input. Full Explanation RL then raises $A$ to 81--84\% and $C$ to 59--64\%, but $V$ reaches only 27.54\% and 35.99\%. From 50\% of the pairs, SFT alone reaches 44.68\% $V$, and RL changes $V$ by less than half a point, as it does with all the pairs. $V$ after RL rises with each larger SFT set, from 21.70\% without SFT to 50.33\% with all of it. RL recovers the answer from a small SFT set, but the correct state comes from SFT.
+
 \paragraph{Summary.}
-RL after SFT changes which explanations are correct rather than adding correct ones. Section~\ref{sec:ab-state-audit} examines the new correct explanations.
+RL after SFT changes which explanations are correct rather than adding correct ones. With less SFT data, RL recovers the answer but not the state. Section~\ref{sec:ab-state-audit} examines the new correct explanations.

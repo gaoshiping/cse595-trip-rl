@@ -15,6 +15,8 @@ Each RL run uses 200 updates, 32 prompts per update, eight responses per prompt,
 
 SFT uses the same prompt and JSON schema as RL. Next-token loss covers the response and end-of-turn token. We update all language parameters and freeze the unused vision parameters. Three epochs give 162 optimizer updates, with learning rate $2\times10^{-5}$, microbatch size one, gradient accumulation 16, AdamW weight decay 0.01, a linear schedule with 3\% warmup, gradient clipping 1.0, and bfloat16 precision. We use the final checkpoint.
 
+To measure how much SFT data RL after SFT needs, we also run SFT on random subsets of 10\%, 25\%, and 50\% of the 429 SFT story pairs (43, 107, and 214 pairs, each in both story orders; every subset contains the smaller ones). With the same settings, three epochs give 18, 42, and 81 optimizer updates. From each of these SFT models we run Full Explanation RL with the settings above, three seeds per subset.
+
 \subsection{Evaluation}
 \label{sec:ab-statistics}
 Evaluations use the final checkpoint, greedy decoding, and a 512-token response limit. The four-shot baseline uses four training targets with distinct stories and attributes, balanced between answer letters and selected with seed 595. Qwen3.5-9B supplies a larger-model zero-shot comparison with the same format and 512-token budget.

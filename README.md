@@ -1,7 +1,7 @@
 # Correct Answers and Their Explanations: Reward Design, Retention, and Robustness on TRIP
 
 **CSE 595 (Natural Language Processing) Final Project — Group 2, University of Michigan**  
-Annie Huang, Chengxuan Chen, Harry Jieliang Liuson, Shiping Gao
+Annie Huang, Chengxuan Chen, Harry Liuson, Shiping Gao
 
 Paper: [`final_paper/main.pdf`](final_paper/main.pdf) (LaTeX source in [`final_paper/`](final_paper/))
 
@@ -236,5 +236,5 @@ Two follow-up experiments explored after freezing the paper manuscript are also 
 
 - **Annie Huang**: Training-dynamics analysis, learning curves, error breakdown, and LLM output review.
 - **Chengxuan Chen**: Reward design, three-reward GRPO comparisons, and main results tables.
-- **Harry Jieliang Liuson**: SFT data construction and training, SFT + RL continuation runs, and paired transition analysis.
+- **Harry Liuson**: SFT data construction and training, SFT + RL continuation runs, and paired transition analysis.
 - **Shiping Gao**: Edited-story challenge benchmark construction, evaluation, and sensitivity analysis.
